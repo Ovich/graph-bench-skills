@@ -1,0 +1,32 @@
+# Runs: run, wait, resume, show
+
+Open this to run a graph, follow a run, resume an interrupt, or read a run.
+
+A run is one execution of a graph, addressed `<graph_id>/<run>`: `r<n>`, its label, or `@last` (`research_py/r2`).
+
+## Run
+
+1. `gbench show <graph_id>`: its server, nodes and edges, its runs. `--input-example` gives a first input; `--read schema` its whole input schema.
+2. `gbench run <graph_id> --input '@example'` (or `'@last'`, or JSON): starts a run and waits up to 90 s. In a shell, give JSON from a file (`--input-file <path>`) or stdin (`--input -`), never inline.
+3. The exit code says how it ended: 0 done, 1 failed, 3 still running, 6 interrupted.
+
+`--label <name>` names the run. `--interrupt-before <node,…>` or `--interrupt-after <node,…>` stops it there. `--background` returns at once (exit 3).
+
+## Wait
+
+`gbench wait <graph_id>/<run>`: wait on a run still running (exit 3), up to `--for` seconds. Exit 4: no progress.
+
+## Resume
+
+A run that exits 6 is interrupted: its thread waits on a resume.
+
+1. `gbench show '@interrupted'`: the threads waiting.
+2. `gbench resume <graph_id>/thread:<id> --value <text|json>` (or `--value-file <path>`, `--value -`). Text that is not JSON is sent as a JSON string.
+
+## Read a run
+
+`gbench show <graph_id>/<run>`: its nodes per namespace, its calls, its interrupt or error. `--checkpoints` lists its checkpoints; `--read <path,…>` prints values at paths; `--max <tokens>` caps a long answer.
+
+Runs another client started (the developer's app, Studio) appear too; their calls hold only what the thread's state keeps. A run the bench starts records everything.
+
+Next: a run's calls, `calls.md`; its cost, `cost-cache.md`. Flags: `gbench run --help`, `gbench wait --help`, `gbench resume --help`, `gbench show --help`.

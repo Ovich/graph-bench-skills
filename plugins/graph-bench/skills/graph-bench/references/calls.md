@@ -1,0 +1,24 @@
+# Calls: a run's model calls, one call, one block
+
+Open this to read what a model call was sent and what it answered.
+
+A call is one model call inside a run, addressed `<graph_id>/<run>/<call>` (`0001`, `0002`, …, in run order), and one block of it `<graph_id>/<run>/<call>:<block>` (`research_py/r4/0004:messages[0].content[0]`).
+
+## Read
+
+1. `gbench show <graph_id>/<run>`: the run's calls in run order, with tools and custom events between them.
+2. `gbench show <graph_id>/<run>/<call>`: the call's header (node, model, timing, tokens, stop reason), its parameters, its context block by block, and its response.
+3. `gbench show '<graph_id>/<run>/<call>:<block>'`: that one block whole. `--read <path,…>` prints values at paths (`--read usage`).
+
+Quote a block address: its brackets mean something to the shell.
+
+## Find and copy
+
+- `gbench show '<call>[:<block>]' --find '<words>'`: the blocks holding the words, as `resend --patch` takes them.
+- `gbench show '<call>:<block>' --up-to`: the context up to that block as `{headers, body}`; `--check` says whether it is sendable, `--out <file>` writes it.
+
+## What a call cannot show
+
+The stream does not carry a call's tools, `tool_choice`, thinking or effort; the call says so. A run another client started has its calls as the state keeps them: model, usage, answer, no request. Calls made outside LangChain (a provider's SDK in a node) cannot be seen; `gbench doctor` says so.
+
+Next: their cost and cache, `cost-cache.md`; working one call, `labs.md`. Flags: `gbench show --help`.

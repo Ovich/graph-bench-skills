@@ -1,0 +1,12 @@
+{
+  "name": "graph-bench",
+  "owner": { "name": "Ovich" },
+  "description": "The skill that drives graph-bench, a local bench for LangGraph projects: runs, model calls, cost, prompt cache, call labs and experiments.",
+  "plugins": [
+    {
+      "name": "graph-bench",
+      "source": "./plugins/graph-bench",
+      "description": "Drive graph-bench from a coding agent: attach a LangGraph Agent Server, run its graphs, read each model call, its cost and cache, and experiment on a call under the person's mandate."
+    }
+  ]
+}

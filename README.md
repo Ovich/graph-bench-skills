@@ -1,3 +1,24 @@
 # graph-bench skills
 
-A Claude Code plugin marketplace: the skill that drives [graph-bench](https://www.npmjs.com/package/graph-bench). Being written.
+A Claude Code plugin marketplace with one plugin, `graph-bench`, holding one skill, `graph-bench`: it lets a coding agent install and drive [graph-bench](https://www.npmjs.com/package/graph-bench), the local bench for LangGraph projects (runs, model calls, cost, prompt cache, call labs, experiments).
+
+## Add it
+
+In Claude Code:
+
+```
+/plugin marketplace add Ovich/graph-bench-skills
+/plugin install graph-bench@graph-bench
+```
+
+The repository is private for now: only those with read access to `Ovich/graph-bench-skills` can add it. Claude Code clones it with your own git credentials and never prompts; for background updates, set up a credential helper (`gh auth login`, then `gh auth setup-git`).
+
+The skill needs Node (for `npx`) and nothing else installed: it runs the bench through `npx` at the exact version it pairs with.
+
+## The pairing rule
+
+The skill names the exact bench version it pairs with, once, in `SKILL.md`; the references write `gbench` and name no version. The plugin's version, in `plugins/graph-bench/.claude-plugin/plugin.json`, is kept loosely by hand: equal to the bench's when both release, bumped alone for a skill-only change. Every change users should get bumps it: a change pushed without a new version never reaches them.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
