@@ -14,10 +14,21 @@ A run is one execution of a graph, addressed `<graph_id>/<run>`: `r<n>`, its lab
 
 `gbench show <graph_id> --input-example` may answer "no example: a messages state needs its first message" (or name required fields with no default). It then writes a skeleton file and prints its path:
 
-1. Fill the skeleton (or read `gbench show <graph_id> --read schema` for the whole schema). A messages state takes its first message as `{"messages": [{"role": "user", "content": "<text>"}]}`.
-2. Give it with `gbench run <graph_id> --input-file <path>` (or `--input -`).
-
 **The message is the person's to give**: a run spends on their server. Ask for it, unless the task names it.
+
+**When the message is known**, give the input on stdin with `--input -`, which reads all of stdin as the JSON. A messages state takes its first message as `{"messages": [{"role": "user", "content": "<text>"}]}`:
+
+```sh
+printf '%s' '{"messages": [{"role": "user", "content": "<text>"}]}' | gbench run <graph_id> --input -
+```
+
+```powershell
+'{"messages": [{"role": "user", "content": "<text>"}]}' | gbench run <graph_id> --input -
+```
+
+Read the skeleton (or `gbench show <graph_id> --read schema`) only for the shape. The skeleton file lies outside the project, under the bench's home: edit it and run `--input-file <path>` only when you can write there.
+
+**Never start the run until the input is final**: write the input, then run, one command after the other, never side by side.
 
 `--label <name>` names the run. `--interrupt-before <node,…>` or `--interrupt-after <node,…>` stops it there. `--background` returns at once (exit 3).
 
