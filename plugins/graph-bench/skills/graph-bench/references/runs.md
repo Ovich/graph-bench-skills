@@ -10,6 +10,15 @@ A run is one execution of a graph, addressed `<graph_id>/<run>`: `r<n>`, its lab
 2. `gbench run <graph_id> --input '@example'` (or `'@last'`, or JSON): starts a run and waits up to 90 s. In a shell, give JSON from a file (`--input-file <path>`) or stdin (`--input -`), never inline.
 3. The exit code says how it ended: 0 done, 1 failed, 3 still running, 6 interrupted.
 
+### When there is no example
+
+`gbench show <graph_id> --input-example` may answer "no example: a messages state needs its first message" (or name required fields with no default). It then writes a skeleton file and prints its path:
+
+1. Fill the skeleton (or read `gbench show <graph_id> --read schema` for the whole schema). A messages state takes its first message as `{"messages": [{"role": "user", "content": "<text>"}]}`.
+2. Give it with `gbench run <graph_id> --input-file <path>` (or `--input -`).
+
+**The message is the person's to give**: a run spends on their server. Ask for it, unless the task names it.
+
 `--label <name>` names the run. `--interrupt-before <node,…>` or `--interrupt-after <node,…>` stops it there. `--background` returns at once (exit 3).
 
 ## Wait
