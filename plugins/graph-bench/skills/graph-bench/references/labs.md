@@ -17,3 +17,5 @@ A lab is a call taken out to its own folder, its request as plain files, one per
 Other forms: `gbench lab v:<variant> --as <name>` (a lab from a variant's files), `gbench lab --new <name> [--from <call>]` (a lab written by hand). A lab from a failed call has no baseline; it is sent once its files change.
 
 Next: `experiments.md`. Flags: `gbench lab --help`, `gbench resend --help`, `gbench show --help`.
+
+A lab from a `captured` call starts from the request bytes as sent, and `resend` sends them with your edits only. A lab from a call without capture says `request not captured` and is approximate: tools, `tool_choice` and thinking are unknown.

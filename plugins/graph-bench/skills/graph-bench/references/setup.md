@@ -19,6 +19,17 @@ One instance per project folder; run every verb from that folder. The instance s
 - `gbench attach <url>`: attach another Agent Server's graphs.
 - `gbench attach <graph_id> <url>`: re-point one graph to another server.
 
+## Exact capture (opt-in)
+
+Without it, a call is read from the server's stream: no tool definitions, `tool_choice`, thinking or effort, and labs are approximate. With it, every model call is recorded byte for byte inside the server's own process.
+
+- `gbench capture`: status. `gbench capture on`: shows exactly what it adds (Node: `NODE_OPTIONS` and `GBENCH_CAPTURE_DIR` lines in the server's env file, merged with an existing `NODE_OPTIONS`; Python: a `.pth` file in the project's venv and the `GBENCH_CAPTURE_DIR` line) and the "what it captures" text, then asks. Run it only on the person's yes, and show them that text; pass `--yes` only on their word. Restart the server afterwards.
+- `gbench capture off` removes exactly what `on` added. `gbench capture --dry-run` shows one record as it would be stored, the key redacted.
+- The hook records only model API calls, keeps an allowlist of headers (the key is never written), writes only to this folder's instance home, makes no network call, and does nothing in a process without `GBENCH_CAPTURE_DIR` or when `CI` is set. Development servers only.
+- `gbench doctor` says per server: `capture active`, `loaded, no model call yet`, `bypass: <reason>` or `off`, and `key redacted: yes`.
+- Captures are kept 7 days (`gbench capture --retention <days>`); `gbench purge [--all|<graph>]` deletes them.
+- **Captured requests hold the project's prompts and its users' data.** Reading a call brings that text into your context, and so to your model provider: read only what the work needs, and say so to the person when the data may be sensitive.
+
 ## Doctor
 
 `gbench doctor [--url <url|port>]`: a server's state, language and graphs, the instance, and the project's `langgraph.json` checks with what to change. Run it when the brief says nothing is attached, or a server reads unreachable or unhealthy (then see `troubleshooting.md`).

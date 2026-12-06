@@ -17,7 +17,9 @@ Quote a block address: its brackets mean something to the shell.
 - `gbench show '<call>[:<block>]' --find '<words>'`: the blocks holding the words, as `resend --patch` takes them.
 - `gbench show '<call>:<block>' --up-to`: the context up to that block as `{headers, body}`; `--check` says whether it is sendable, `--out <file>` writes it.
 
-## What a call cannot show
+A call recorded by exact capture (`setup.md`) is labelled `captured`: its request as sent (system, messages, tools with their definitions, `tool_choice`, thinking, effort, every cache marker) and its response as received; cost and cache read its usage and real cache markers.
+
+## What a call cannot show without capture
 
 The stream does not carry a call's tool definitions, `tool_choice`, thinking or effort; the call says so and lists the tool names seen in its tool_use blocks. A run another client started has its calls as the state keeps them: model, usage, answer, no request. Calls made outside LangChain (a provider's SDK in a node) cannot be seen; `gbench doctor` says so.
 
