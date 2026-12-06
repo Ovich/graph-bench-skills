@@ -9,12 +9,12 @@ graph-bench is a local bench for LangGraph projects. It attaches to a running Ag
 
 ## The command
 
-Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.7 …`. Node is all it needs.
+Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.8 …`. Node is all it needs.
 
 The first call, from the project's folder:
 
 ```sh
-npx -y graph-bench@0.1.7 http://localhost:2024
+npx -y graph-bench@0.1.8 http://localhost:2024
 ```
 
 It starts (or joins) this folder's instance, attaches the server, prints the page's link and the brief: the servers, their graphs, what happened since the last brief, and a `next:` line.
@@ -30,7 +30,7 @@ The work goes **run → show → lab → resend → experiment → verdict**: ru
 
 ## The rules
 
-1. **Install**: run the bench only as `npx -y graph-bench@0.1.7` (the pinned version); never install it globally unless the person asks.
+1. **Install**: run the bench only as `npx -y graph-bench@0.1.8` (the pinned version); never install it globally unless the person asks.
 2. **Keys**: never set or export `ANTHROPIC_API_KEY`, or any `ANTHROPIC_*` variable, in your own shell: Claude Code would bill that key instead of the person's subscription. The bench's own key is `GBENCH_ANTHROPIC_API_KEY`, and the person sets it. Never write it to a file, print it, or ask for it in chat.
 3. **Spend**: only `gbench resend` costs money. Outside an experiment, only the baseline's tries and asks are allowed. Every other send is a round of an experiment the person agreed to, and `--agreed` and `--answer` carry the person's words verbatim, never paraphrased or invented.
 4. **The page is the person's**: give them the link `gbench` prints. Their Pause is lifted (`--continue`) only on their word.
@@ -44,6 +44,7 @@ Open a reference only when the work reaches its part:
 - [references/setup.md](references/setup.md): before the first call, or when attaching another server, checking one with `doctor`, giving the person the page, or the key is needed.
 - [references/runs.md](references/runs.md): to run a graph, wait on it, resume an interrupt, or read a run.
 - [references/state.md](references/state.md): to see a run's or a thread's state, who changed a value, where a text appeared, whether the state matches its schema, or a call's context against the previous one.
+- [references/client.md](references/client.md): to see what a run received and what its nodes streamed to the client (custom stream events), and whether each UI change matches a state write.
 - [references/calls.md](references/calls.md): to read a run's model calls, one call, or one block of it.
 - [references/cost-cache.md](references/cost-cache.md): when asked what a run cost, or why the cache wrote instead of read.
 - [references/labs.md](references/labs.md): to take a call out as files, edit and resend it, compare variants, or ask a try why.

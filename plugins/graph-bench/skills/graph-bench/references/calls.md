@@ -6,7 +6,7 @@ A call is one model call inside a run, addressed `<graph_id>/<run>/<call>` (`000
 
 ## Read
 
-1. `gbench show <graph_id>/<run>`: the run's calls in run order, with tools and custom events between them (a node's consecutive custom events folded into one row).
+1. `gbench show <graph_id>/<run>`: the run's calls in run order, the trace: model calls and tool calls only, each marked `capture: exact|stream|state` and `streamed`/`not streamed` (first-token time only when streamed); custom events are counted with a pointer to `--client` (`client.md`).
 2. `gbench show <graph_id>/<run>/<call>`: the call's header (node, model, timing, tokens, stop reason), its parameters, its context block by block, and its response as the model gave it: one block per content block (text joined from the stream, a tool_use with its input parsed), ending with the stop reason and usage. Where the cached prefix ends is marked on its block, "inferred from token counts" when the markers are not visible.
 3. `gbench show '<graph_id>/<run>/<call>:<block>'`: that one block whole. `--read <path,…>` prints values at paths (`--read usage`).
 
