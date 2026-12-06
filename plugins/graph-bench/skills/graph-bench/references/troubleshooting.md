@@ -24,3 +24,12 @@ An instance started by an older or newer bench keeps running and answers the new
 ## The person is waited on (exit 7)
 
 Not an error: see `experiments.md`.
+
+## The project is not served, or a graph failed to import
+
+`gbench doctor` lists the `langgraph.json` problems (a missing file or export, a graph id, Python's `dependencies`). A server that does not answer is often a graph that failed to import: the person reads the server's own console. The README's *Connect your project* lists the usual causes (a loader for non-JS imports, one LangGraph copy, monorepos).
+
+## Two servers on port 2024
+
+A JS server listens on `[::1]`, a Python one often on `127.0.0.1`: both can hold port 2024. The brief prints the address it attached; serve each project on its own port when two run at once.
+

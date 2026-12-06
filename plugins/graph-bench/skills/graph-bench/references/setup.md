@@ -4,12 +4,15 @@ Open this before the first call, or when a server has to be attached, checked, o
 
 ## Start
 
-From the LangGraph project's folder, with its Agent Server running:
+From the LangGraph project's folder:
 
-1. `gbench <server url>` (for example `gbench http://localhost:2024`): starts this folder's instance, or joins the one already running, attaches the server's graphs, and prints the page's link and the brief.
-2. Bare `gbench` later: the brief again, with what happened since the last one (runs other clients started, threads interrupted), and a fresh link. With nothing attached it tries `localhost:2024`.
+1. Bare `gbench`: starts this folder's instance (or joins it) and prints the page's link and the brief.
+   - **A server already answers on port 2024** (`127.0.0.1` or `[::1]`): its graphs are attached.
+   - **Nothing served yet, a `langgraph.json` found** (this folder, or up to the git root): the brief names its graphs and prints the exact start command as `next:`. Serving is the person's: tell them the command. Start it yourself, in the background, only when the person says yes; the server takes its key from the project's own `.env`, never from your shell. The bench attaches by itself once the server answers.
+   - **No `langgraph.json`**: the project is not served by LangGraph's Agent Server yet. Propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
+2. `gbench <server url>`: attach a server on another address or port.
 
-One instance per project folder; run every verb from that folder.
+One instance per project folder; run every verb from that folder. The instance stops by itself once unused.
 
 ## Attach
 
@@ -18,7 +21,7 @@ One instance per project folder; run every verb from that folder.
 
 ## Doctor
 
-`gbench doctor [--url <url|port>]`: a server's state, language and graphs, and the instance. Run it when the brief says nothing is attached, or a server reads unreachable or unhealthy (then see `troubleshooting.md`).
+`gbench doctor [--url <url|port>]`: a server's state, language and graphs, the instance, and the project's `langgraph.json` checks with what to change. Run it when the brief says nothing is attached, or a server reads unreachable or unhealthy (then see `troubleshooting.md`).
 
 ## The page
 
