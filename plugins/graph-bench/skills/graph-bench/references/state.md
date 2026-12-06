@@ -14,7 +14,7 @@ The bench shows LangGraph's own state as data: channels by JSON type, changes as
 - `gbench show <graph>/thread:<id> [--channel <c>]`: the thread's runs (input, channels changed, cost), or one channel across them.
 - `gbench show <graph>/<run>/<call> --context-diff [--against run]`: a model call's messages against the previous call of the same node (or of the run, or the thread's previous run).
 
-A subgraph seeded from its parent each turn diffs against the parent's value at the end of the previous turn, marked `vs turn N`, so you see what its nodes changed this turn.
+The summary covers subgraphs too: each channel a subgraph changed, under its parent node, and whether the parent took the change up (`offer_phase › requirements: 2 items changed by judge ×2 → parent: unchanged`). A subgraph seeded from its parent each turn diffs against the parent's value at the end of the previous turn (`vs turn N`), item by item: lists keyed by id (plus occurrence when an id repeats), objects by key. A subgraph's input step is addressed `ns:<node>@input`.
 
 ## Addresses
 
