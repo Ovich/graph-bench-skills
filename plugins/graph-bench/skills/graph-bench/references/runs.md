@@ -32,6 +32,10 @@ Read the skeleton (or `gbench show <graph_id> --read schema`) only for the shape
 
 `--label <name>` names the run. `--interrupt-before <node,…>` or `--interrupt-after <node,…>` stops it there. `--background` returns at once (exit 3).
 
+## Continue a thread
+
+`gbench run <graph_id> --thread <thread|run|'@last'> --input -`: a new run on an existing thread (a chat's next turn, a workflow's next step), its state carried over. An interrupted thread is refused: resume it instead. Read the thread with `gbench show <graph_id>/thread:<id>` (`state.md`).
+
 ## Wait
 
 `gbench wait <graph_id>/<run>`: wait on a run still running (exit 3), up to `--for` seconds. Exit 4: no progress.
