@@ -18,4 +18,4 @@ Other forms: `gbench lab v:<variant> --as <name>` (a lab from a variant's files)
 
 Next: `experiments.md`. Flags: `gbench lab --help`, `gbench resend --help`, `gbench show --help`.
 
-A lab from a `captured` call starts from the request bytes as sent, and `resend` sends them with your edits only. A lab from a call without capture says `request not captured` and is approximate: tools, `tool_choice` and thinking are unknown.
+A lab from an `exact` call (its header says `exact`) starts from the request bytes as sent, and `resend` sends them with your edits only. A lab from a call without capture says `request not captured` and is `approximate`: tools, `tool_choice` and thinking are unknown.

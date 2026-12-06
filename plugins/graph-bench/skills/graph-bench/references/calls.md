@@ -17,7 +17,7 @@ Quote a block address: its brackets mean something to the shell.
 - `gbench show '<call>[:<block>]' --find '<words>'`: the blocks holding the words, as `resend --patch` takes them.
 - `gbench show '<call>:<block>' --up-to`: the context up to that block as `{headers, body}`; `--check` says whether it is sendable, `--out <file>` writes it.
 
-A call recorded by exact capture (`setup.md`) is labelled `captured`: its request as sent (system, messages, tools with their definitions, `tool_choice`, thinking, effort, every cache marker) and its response as received; cost and cache read its usage and real cache markers.
+Every call carries `capture: exact|stream|state` (text and `--json`): `exact` is recorded by exact capture (`setup.md`), `stream` is rebuilt from the server's stream (tools, `tool_choice`, thinking unknown), `state` is an outside run's call read from its state (no request). An `exact` call has its request as sent (system, messages, tools with their definitions, `tool_choice`, thinking, effort, every cache marker) and its response as received; cost and cache read its usage and real cache markers.
 
 ## What a call cannot show without capture
 
