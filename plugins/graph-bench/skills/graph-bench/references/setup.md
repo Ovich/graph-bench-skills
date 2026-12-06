@@ -25,7 +25,7 @@ One instance per project folder; run every verb from that folder. The instance s
 
 ## The page
 
-The link `gbench` prints opens the person's read-only page: the graph, its runs, every call, cost, cache, labs and experiments. Give it to the person as printed. Each bare `gbench` prints a fresh one-time link; when the person asks for the page again, run it.
+The link `gbench` prints opens the person's read-only page: the graph, its runs, every call, cost, cache, labs and experiments. Give it to the person as printed. Each bare `gbench` prints a fresh one-time link; when the person asks for the page again, run it. Only a browser opening the page spends the link: a HEAD request or a check without `Accept: text/html` does not.
 
 ## The key
 
