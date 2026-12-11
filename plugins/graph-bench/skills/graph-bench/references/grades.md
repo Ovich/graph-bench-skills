@@ -1,0 +1,30 @@
+# Grades: pass or fail stored, counted per node or per lab
+
+Open this to keep your graders' judgments on runs, calls or tries, count them, or gate a prompt change on a tagged set of labs.
+
+**The bench never grades.** Your own grader judges: a script that checks each answer, or an advisor subagent that reads it. The bench stores what the grader said and counts it.
+
+## Grade
+
+- `gbench grade <target> pass|fail --why '<one line>' --by <grader> [--source <file@commit>]`. The target is a run (`<graph_id>/<run>`), a call (`<graph_id>/<run>/<call>`) or a try (`v:<variant>/t:<n>`).
+- `gbench grade -` (or `'@<file>'`) takes many grades, one JSON line each: `{"target","grade","why","by","source"?}`. A bad line is named and the others are kept (exit 1).
+- If the same grader grades the same target again, the newer grade is shown and the earlier one stays in history.
+- A try that failed to send has no answer, and grading it is refused.
+
+Grades show on `show` and in the brief, and an experiment's rounds count theirs.
+
+## Rates
+
+- `gbench rates <graph_id> [--by <grader>] [--case <c>] [--version <A>[,<B>]]` counts per node: `n pass / m graded / k calls reached (in r runs)`. Call grades count per call and run grades per run. `--case` takes the run's case (`run --case`, or its input file's name). `--version` takes a commit prefix and compares two at most.
+- `gbench rates --tag <t> [--by <grader>] [--bar <0-1>]` counts per tagged lab: pass / graded / tries of its current variant, with failed sends held apart. It exits 1 when a row is under the bar, not graded, or not sent.
+
+## A regression gate on tagged labs
+
+Keep each case as a lab with a tag. Before a prompt change is committed:
+
+1. Your code rebuilds each case's request with the current prompt, and imports it with `gbench lab --from-request <file> --as <case> --tag <t>`. Into a lab that exists, the request becomes its next variant.
+2. `gbench resend --tag <t> --n 5` sends the whole set as one priced batch, one round per lab, under the open experiment (`experiments.md`).
+3. Your grader reads `gbench show v:<variant> --answers --json` and pipes its grades to `gbench grade -`.
+4. `gbench rates --tag <t> --by <grader> --bar 0.8` gives one row per lab, and exits 1 when any row is below the bar.
+
+Flags: `gbench grade --help`, `gbench rates --help`.
