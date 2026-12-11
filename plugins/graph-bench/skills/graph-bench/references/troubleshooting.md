@@ -19,7 +19,15 @@ The answer says why and the form that works. Common ones: JSON given inline that
 
 ## An instance from another version
 
-An instance started by an older or newer bench keeps running and answers the new CLI. When answers look wrong for this version, or a verb it should know is refused: `gbench --stop` from the project's folder, then `gbench <server url>` to start again (rule 6).
+An instance started by an older or newer bench keeps running and answers the new CLI. When answers look wrong for this version, or a verb it should know is refused: `gbench --stop` from the project's folder, then `gbench <server url>` to start again (rule 7). `--stop` also ends an instance that no longer answers.
+
+## Nothing was kept
+
+A run that says `not kept: recording: off` happened on the server but the bench kept nothing: ask the person to press Record on the page (`setup.md`), then run again.
+
+## A send refused by the API
+
+A try refused by the API shows the API's own error (`<status> <type>: <message>`). A rate limit (429) or overload (529) is retried up to 3 times by itself; a try still failed is counted as failed, never as graded.
 
 ## The person is waited on (exit 7)
 

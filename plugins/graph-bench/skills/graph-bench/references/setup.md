@@ -1,18 +1,27 @@
 # Setup: start, attach, the page, the key, doctor
 
-Open this before the first call, or when a server has to be attached, checked, or the key is needed.
+Open this before the first call, or when a server has to be attached, checked, recording turned on, or the key is needed.
 
 ## Start
 
 From the LangGraph project's folder:
 
-1. Bare `gbench`: starts this folder's instance (or joins it) and prints the page's link and the brief.
+1. Bare `gbench`: starts this folder's instance (or joins it) and prints the page's address and the brief.
    - **A server already answers on port 2024** (`127.0.0.1` or `[::1]`): its graphs are attached.
    - **Nothing served yet, a `langgraph.json` found** (this folder, or up to the git root): the brief names its graphs and prints the exact start command as `next:`. Serving is the person's: tell them the command. Start it yourself, in the background, only when the person says yes; the server takes its key from the project's own `.env`, never from your shell. The bench attaches by itself once the server answers.
    - **No `langgraph.json`**: the project is not served by LangGraph's Agent Server yet. Propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
 2. `gbench <server url>`: attach a server on another address or port.
 
-One instance per project folder; run every verb from that folder. The instance stops by itself once unused.
+One instance per project folder; run every verb from that folder (a git worktree or a copy of the project is a project of its own). The instance stops by itself once unused.
+
+## Recording
+
+The bench keeps nothing until recording is on. One switch covers every graph of the project: the page's Record button (the sonar dot), or `gbench record`.
+
+- `gbench record`: whether the bench records, and the recordings, newest first. The brief says `recording: off` too.
+- When it is off and the work needs runs kept: tell the person, and ask them to press Record on the page. `gbench record on` only on their word.
+- `gbench record off` closes the recording (a run still running is cut there). The person can stop it at any time; stopping the bench ends it too, and the next start is a new one.
+- `gbench record <n>`: one recording's runs, by graph then thread.
 
 ## Attach
 
@@ -27,7 +36,7 @@ Without it, a call is read from the server's stream: no tool definitions, `tool_
 - `gbench capture off` removes exactly what `on` added. `gbench capture --dry-run` shows one record as it would be stored, the key redacted.
 - The hook records only model API calls, keeps an allowlist of headers (the key is never written), writes only to this folder's instance home, makes no network call, and does nothing in a process without `GBENCH_CAPTURE_DIR` or when `CI` is set. Development servers only.
 - `gbench doctor` says per server: `capture active`, `loaded, no model call yet`, `bypass: <reason>` or `off`, and `key redacted: yes`.
-- Captures are kept 7 days (`gbench capture --retention <days>`); `gbench purge [--all|<graph>|<graph>/<run>|<graph>/thread:<id>]` deletes them: everything, one graph, one run, or one thread's runs.
+- Captures are kept 7 days (`gbench capture --retention <days>`); `gbench purge [--all|<graph>|<graph>/<run>|<graph>/thread:<id>]` deletes them: everything, one graph, one run, or one thread's runs. `gbench purge --older-than <n>m|h|d|w` deletes whole recordings older than that.
 - **Captured requests hold the project's prompts and its users' data.** Reading a call brings that text into your context, and so to your model provider: read only what the work needs, and say so to the person when the data may be sensitive.
 
 ## Doctor
@@ -36,14 +45,16 @@ Without it, a call is read from the server's stream: no tool definitions, `tool_
 
 ## The page
 
-The link `gbench` prints opens the person's read-only page: the graph, its runs, every call, cost, cache, labs and experiments. Give it to the person as printed. Each bare `gbench` prints a fresh one-time link; when the person asks for the page again, run it. Only a browser opening the page spends the link: a HEAD request or a check without `Accept: text/html` does not.
+The address `gbench` prints, `http://localhost:<port>/`, opens the person's page: the graph, its runs, every call, cost, cache, labs and experiments. It has no token and stays the same on every start: give it to the person as printed.
+
+Every project on the machine is listed at one index, `http://localhost:4174` (`GBENCH_PORT` moves it): each project's page, its app data path and size, and a "purge older than" control. Any verb starts it; `gbench projects` prints the same list, `gbench hub stop` stops it.
 
 ## The key
 
-Only `gbench resend` sends to the API. It uses `GBENCH_ANTHROPIC_API_KEY` (and `GBENCH_ANTHROPIC_BASE_URL`, default `https://api.anthropic.com`) from the shell that started the instance. The person sets it before the instance starts; you never set, write, print or ask for it, and never touch `ANTHROPIC_*` (rule 2). Runs and reads need no key: the graph's own model calls use the server's environment.
+Only `gbench resend` sends to the API. It uses `GBENCH_ANTHROPIC_API_KEY` (and `GBENCH_ANTHROPIC_BASE_URL`, default `https://api.anthropic.com`) from the shell that runs the send, carried with that send only; the bench holds no key and never reads `ANTHROPIC_*`. The person sets it in that shell; you never set, write, print or ask for it (rule 2). Runs and reads need no key: the graph's own model calls use the server's environment.
 
 ## Stop
 
-`gbench --stop` from the project's folder, when the work is done (rule 6).
+`gbench --stop` from the project's folder, when the work is done (rule 7). It also ends an instance that no longer answers.
 
-Flags: `gbench --help`, `gbench attach --help`, `gbench doctor --help`.
+Flags: `gbench --help`, `gbench attach --help`, `gbench doctor --help`, `gbench record --help`.
