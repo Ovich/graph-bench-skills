@@ -9,12 +9,12 @@ graph-bench is a local bench for LangGraph projects. It attaches to a running Ag
 
 ## The command
 
-Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.11 …`. Node is all it needs.
+Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.12 …`. Node is all it needs.
 
 The first call, from the project's folder:
 
 ```sh
-npx -y graph-bench@0.1.11 http://localhost:2024
+npx -y graph-bench@0.1.12 http://localhost:2024
 ```
 
 It starts (or joins) this folder's instance, attaches the server, prints the page's address (`http://localhost:<port>/`, the same on every start unless another program took its port) and the brief: the servers, their graphs, whether the bench records, what happened since the last brief, and a `next:` line. In an app project (no `langgraph.json`), run it bare, without a URL, and read [references/app-projects.md](references/app-projects.md).
@@ -26,13 +26,13 @@ It starts (or joins) this folder's instance, attaches the server, prints the pag
 3. Read every exit code: 0 done · 1 failed · 2 refused · 3 still running · 4 no progress · 5 unreachable · 6 interrupted · 7 waiting on the person.
 4. Before a verb you have not used yet, run `gbench <verb> --help`.
 
-The work goes **run → show → lab → resend → experiment → verdict**: run the graph, read its calls, their cost and cache, take the call in question to a lab, edit and resend it, ask the question under an agreed experiment, close it with a verdict. Your own graders (a script, or an advisor subagent) judge answers; `gbench grade` stores their grades and `gbench rates` counts them.
+The work goes **run → show → lab → experiment → resend → judge → verdict**: run the graph, read its calls, their cost and cache, take the call in question to a lab, agree with the person what good means, send one idea at a time, have its replies marked blind by `graph-bench:judge`, close it with a verdict. You never judge your own change.
 
 ## The rules
 
-1. **Install**: run the bench only as `npx -y graph-bench@0.1.11` (the pinned version); never install it globally unless the person asks.
+1. **Install**: run the bench only as `npx -y graph-bench@0.1.12` (the pinned version); never install it globally unless the person asks.
 2. **Keys**: never set or export `ANTHROPIC_API_KEY`, or any `ANTHROPIC_*` variable, in your own shell: Claude Code would bill that key instead of the person's subscription. The bench's own key is `GBENCH_ANTHROPIC_API_KEY`, read from the shell that runs `gbench resend`, and the person sets it. Never write it to a file, print it, or ask for it in chat.
-3. **Spend**: only `gbench resend` costs money. Outside an experiment, only the baseline's tries and asks are allowed. Every other send is a round of an experiment the person agreed to, and `--agreed` and `--answer` carry the person's words verbatim, never paraphrased or invented.
+3. **Spend**: only `gbench resend` costs money. Outside an experiment, only the baseline's tries and asks are allowed. Every other send is a round of an experiment the person agreed to, and `--agreed` and `--answer` carry the person's words verbatim, never paraphrased or invented. Record what they say unasked too.
 4. **The page is the person's**: at your first `gbench` in a project's folder in this conversation, open the address on its `page` line in their browser and give it as a link in chat ([setup.md](references/setup.md), *The page*). Once only, and never from a subagent. Their Pause is lifted (`--continue`) only on their word.
 5. **Recording**: the bench keeps nothing until recording is on. When the brief says `recording: off` and the work needs runs kept, tell the person and ask them to press Record on the page; run `gbench record on` only on their word. They can stop it at any time.
 6. **The contract**: follow the `next:` lines and the exit codes; for a verb's details, run `gbench <verb> --help`, never guess.
@@ -50,7 +50,9 @@ Open a reference only when the work reaches its part:
 - [references/calls.md](references/calls.md): to read a run's model calls, one call, or one block of it, or to find the call that said (or was sent) a text.
 - [references/cost-cache.md](references/cost-cache.md): when asked what a run cost, or why the cache wrote instead of read.
 - [references/labs.md](references/labs.md): to take a call (or a request your app sent) out as files, edit and resend it, compare variants and their answers, or ask a try why.
-- [references/grades.md](references/grades.md): to store your graders' pass/fail on runs, calls or tries, count them per node or per lab, or run a tagged set of labs as a regression gate.
-- [references/experiments.md](references/experiments.md): before any send beyond a baseline's free tries: the mandate, rounds, verdicts, peers, the person's words, the Pause.
+- [references/experiments.md](references/experiments.md): before any send beyond a baseline's free tries: the mandate, ideas, who decides, verdicts, the person's words, the Pause.
+- [references/judging.md](references/judging.md): to write the rubric and have replies judged blind. [references/judge.md](references/judge.md) only where `graph-bench:judge` cannot be started.
+- [references/round.md](references/round.md): the checklist, at every round of an experiment.
+- [references/grades.md](references/grades.md): to store pass/fail on runs or calls, count them per node or per lab, or run a tagged set of labs as a regression gate.
 - [references/contract.md](references/contract.md): exit codes, `--json`, `next:` lines, addresses, quoting `@` in PowerShell.
 - [references/troubleshooting.md](references/troubleshooting.md): a server unreachable, a verb refused, an instance from another version.

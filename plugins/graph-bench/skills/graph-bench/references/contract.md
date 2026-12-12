@@ -15,7 +15,7 @@ The same for every verb; each verb's `--help` ends on the ones it gives.
 | 4 | no progress | the run stopped moving; read it with `show` |
 | 5 | unreachable | `troubleshooting.md` |
 | 6 | interrupted | `gbench show '@interrupted'`, then `resume` |
-| 7 | waiting on the person | ask them; `gbench wait '@exp'` |
+| 7 | waiting on the person | ask them, record their words (`experiments.md`); `gbench wait '@exp'` |
 
 ## next: lines
 
@@ -32,6 +32,7 @@ Every verb takes `--json`, compact unless `--pretty`. Use it to parse an answer.
 - `'@interrupted'`: threads waiting on a resume.
 - `lab:<name>`; `v:<variant>[/t:<n>[/ask:<k>]]`: a variant, a try, an ask.
 - `'@exp'` | `exp:<n>`: the open experiment, or one by number.
+- `r-<id>`: a reply of a blind read (`judging.md`), for `gbench grade`.
 
 ## Quoting
 

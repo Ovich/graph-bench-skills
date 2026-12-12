@@ -2,21 +2,22 @@
 
 Open this to keep your graders' judgments on runs, calls or tries, count them, or gate a prompt change on a tagged set of labs.
 
-**The bench never grades.** Your own grader judges: a script that checks each answer, or an advisor subagent that reads it. The bench stores what the grader said and counts it.
+**The bench never grades.** A grader does: a script that checks each answer, or the judge, an agent that reads them blind (`judging.md`, for every experiment). The bench stores what it said and counts it.
 
 ## Grade
 
 - `gbench grade <target> pass|fail --why '<one line>' --by <grader> [--source <file@commit>]`. The target is a run (`<graph_id>/<run>`), a call (`<graph_id>/<run>/<call>`) or a try (`v:<variant>/t:<n>`).
-- `gbench grade -` (or `'@<file>'`) takes many grades, one JSON line each: `{"target","grade","why","by","source"?}`. A bad line is named and the others are kept (exit 1).
-- If the same grader grades the same target again, the newer grade is shown and the earlier one stays in history.
+- `gbench grade -` (or `'@<file>'`) takes many grades, one JSON line each: `{"target","grade","why","by","source"?,"check"?}`. A bad line is named and the others are kept (exit 1). `--by`, `--source` and `--check` on the command fill the lines that lack them.
+- `--check <name>` marks one check of the experiment's rubric; without it the grade is overall. A target `r-<id>` is a reply of a blind read.
+- If the same grader grades the same target and check again, the newer grade is shown, the count says `judged again`, and the earlier one stays in history.
 - A try that failed to send has no answer, and grading it is refused.
 
-Grades show on `show` and in the brief, and an experiment's rounds count theirs.
+Grades show on `show` and in the brief. An experiment counts those filed from its agreement to its end, per grader and check.
 
 ## Rates
 
 - `gbench rates <graph_id> [--by <grader>] [--case <c>] [--version <A>[,<B>]]` counts per node: `n pass / m graded / k calls reached (in r runs)`. Call grades count per call and run grades per run. `--case` takes the run's case (`run --case`, or its input file's name). `--version` takes a commit prefix and compares two at most.
-- `gbench rates --tag <t> [--by <grader>] [--bar <0-1>]` counts per tagged lab: pass / graded / tries of its current variant, with failed sends held apart. It exits 1 when a row is under the bar, not graded, or not sent.
+- `gbench rates --tag <t> [--by <grader>] [--bar <0-1>]` counts per tagged lab: pass / graded / tries of its current variant, with failed sends held apart. It exits 1 when a row is under the bar, not graded, or not sent. It counts overall grades only, never one check's.
 
 ## A regression gate on tagged labs
 

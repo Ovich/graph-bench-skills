@@ -15,7 +15,7 @@ Once the server answers, run bare `gbench`: it sees the server come back.
 
 ## Refused (exit 2)
 
-The answer says why and the form that works. Common ones: JSON given inline that does not parse (give it with `--input-file`, `--value-file` or `-`), a bare `@` read by PowerShell (quote it, `contract.md`), a call number the run does not have, a send that needs an agreed experiment (`experiments.md`). Run `gbench <verb> --help`; never guess a flag.
+The answer says why and the form that works. Common ones: JSON given inline that does not parse (give it with `--input-file`, `--value-file` or `-`), a bare `@` read by PowerShell (quote it, `contract.md`), a call number the run does not have, a send that needs an agreed experiment, or another idea while the last has no verdict (`experiments.md`). Run `gbench <verb> --help`; never guess a flag.
 
 ## An instance from another version
 
