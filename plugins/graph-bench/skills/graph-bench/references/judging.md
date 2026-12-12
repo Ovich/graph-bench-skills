@@ -47,7 +47,7 @@ After a round, per case: the version against its baseline.
 
 The marks are the judge's: each carries its name, the agent's version and the neutral id, and your `marks-1.jsonl` stays beside `blind-1.txt`. The bench cannot prove you did not edit them.
 
-**Two marks to know** in `show` and on the page: `self-judged` (a check has no independent mark, or only yours, filed `--by agent`), `not judged blind` (someone marked by variant name). With a rubric, a script never clears the judge's checks.
+**Two marks to know** in `show` and on the page: `self-judged` (in one of the idea's cases, a check of the judge's has no independent mark, or only yours, filed `--by agent`), `not judged blind` (someone marked by variant name). They tell how the replies stand now: a later blind mark on the same replies clears them. With a rubric, only the judge's checks count here: a script's mark never clears them, a missing one never shows, so run your scripts.
 
 A blind read still leaks when the change shows in the text (a table), when one version always says the same thing, or when a check points one way ("shorter").
 
