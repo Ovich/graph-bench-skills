@@ -17,7 +17,7 @@ The first call, from the project's folder:
 npx -y graph-bench@0.1.11 http://localhost:2024
 ```
 
-It starts (or joins) this folder's instance, attaches the server, prints the page's address (`http://localhost:<port>/`, the same on every start) and the brief: the servers, their graphs, whether the bench records, what happened since the last brief, and a `next:` line. In an app project (no `langgraph.json`), run it bare, without a URL, and read [references/app-projects.md](references/app-projects.md).
+It starts (or joins) this folder's instance, attaches the server, prints the page's address (`http://localhost:<port>/`, the same on every start unless another program took its port) and the brief: the servers, their graphs, whether the bench records, what happened since the last brief, and a `next:` line. In an app project (no `langgraph.json`), run it bare, without a URL, and read [references/app-projects.md](references/app-projects.md).
 
 ## The loop
 
@@ -33,7 +33,7 @@ The work goes **run → show → lab → resend → experiment → verdict**: ru
 1. **Install**: run the bench only as `npx -y graph-bench@0.1.11` (the pinned version); never install it globally unless the person asks.
 2. **Keys**: never set or export `ANTHROPIC_API_KEY`, or any `ANTHROPIC_*` variable, in your own shell: Claude Code would bill that key instead of the person's subscription. The bench's own key is `GBENCH_ANTHROPIC_API_KEY`, read from the shell that runs `gbench resend`, and the person sets it. Never write it to a file, print it, or ask for it in chat.
 3. **Spend**: only `gbench resend` costs money. Outside an experiment, only the baseline's tries and asks are allowed. Every other send is a round of an experiment the person agreed to, and `--agreed` and `--answer` carry the person's words verbatim, never paraphrased or invented.
-4. **The page is the person's**: give them the address `gbench` prints. Their Pause is lifted (`--continue`) only on their word.
+4. **The page is the person's**: at your first `gbench` in a project's folder in this conversation, open the address on its `page` line in their browser and give it as a link in chat ([setup.md](references/setup.md), *The page*). Once only, and never from a subagent. Their Pause is lifted (`--continue`) only on their word.
 5. **Recording**: the bench keeps nothing until recording is on. When the brief says `recording: off` and the work needs runs kept, tell the person and ask them to press Record on the page; run `gbench record on` only on their word. They can stop it at any time.
 6. **The contract**: follow the `next:` lines and the exit codes; for a verb's details, run `gbench <verb> --help`, never guess.
 7. **Clean up**: run `gbench --stop` when the work is done, or when the instance was started by another version.

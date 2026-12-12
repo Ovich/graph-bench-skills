@@ -45,7 +45,20 @@ Without it, a call is read from the server's stream: no tool definitions, `tool_
 
 ## The page
 
-The address `gbench` prints, `http://localhost:<port>/`, opens the person's page: the graph, its runs, every call, cost, cache, labs and experiments. It has no token and stays the same on every start: give it to the person as printed.
+The address `gbench` prints, `http://localhost:<port>/`, opens the person's page: the graph, its runs, every call, cost, cache, labs and experiments. It has no token and stays the same on every start, unless another program took its port: the answer then says `the bench moved to <port>`.
+
+**Open it for the person**, at your first `gbench` in this project's folder in the conversation, whether it started the instance or joined it:
+
+1. Take the address on the `page <address>` line, without a trailing `(joined)`; never the index's. When the line is there, open it even if the command exits 5. When another verb came first and printed no address, run bare `gbench`.
+2. Open it:
+   - Windows, from PowerShell or Git Bash: `powershell.exe -NoProfile -Command "Start-Process '<address>'"`
+   - macOS: `open '<address>'`
+   - Linux, with `DISPLAY` or `WAYLAND_DISPLAY` set: `xdg-open '<address>'`
+3. Give the same address as a link in chat, in one line.
+
+Do it once: not on later verbs, nor after a restart. If the port moved, give the new link. A subagent never opens it; it reports the address to the session that talks to the person.
+
+Over SSH, in a container or in CI, or when the open fails: give the link only, say the page was not opened, and go on. The page listens on 127.0.0.1, so over SSH the person needs a port forward (`ssh -L <port>:localhost:<port> <host>`).
 
 Every project on the machine is listed at one index, `http://localhost:4174` (`GBENCH_PORT` moves it): each project's page, its app data path and size, and a "purge older than" control. Any verb starts it; `gbench projects` prints the same list, `gbench hub stop` stops it.
 
