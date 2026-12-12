@@ -18,9 +18,7 @@ An experiment is a question asked over one or more labs, its sends counted again
    `gbench verdict v:<variant> keep|drop|next '<what holds>' --then '<your next move>'`. `next` means the idea leads on to another. A later verdict of yours replaces it.
 6. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
 
-**What the next idea starts from.** A lab's files go on from its last send, a dropped idea included. To go on from another version, open a lab on it: `gbench lab v:<variant> --as <name>`, edit, `gbench resend <name> --why '<the idea>'`; its baseline is `v:<variant>`.
-
-**A refused send keeps its edit** (`--set`, `--patch`) in the lab's files, and the next send would carry it: look at `gbench show lab:<lab> --diff` and undo it.
+**What the next idea starts from.** A lab's files go on from its last send, a dropped idea included (the send then says `starts from v:…, dropped`). To go on from another version, open a lab on it: `gbench lab v:<variant> --as <name>`, edit, `gbench resend <name> --why '<the idea>'`; its baseline is `v:<variant>`.
 
 ## Who decides: `involve`
 
@@ -30,7 +28,7 @@ Ask the person which they want; the mandate holds it.
 1. Put the proposal to them in chat: the finding, what you propose, your next move.
 2. Record what they decide, with their words, the same kind as yours or another:
    `gbench verdict v:<variant> keep|drop|next --agreed '<their words>'`
-Only that settles it. An `--answer` does not, even when the stop's hint offers it or the command says `lifted`.
+Only that settles it: an `--answer` does not.
 
 **`at-end`: you work alone, they drop in.** `next` and `drop` hold at once. A keep is `to confirm` and nothing stops: go on, and have the keeps confirmed, with the same command, before `--end`.
 
@@ -62,6 +60,6 @@ The person can press Pause on the page. Then sends exit 7 "paused by the person"
 
 ## Reading
 
-`gbench show '@exp'` (or `exp:<n>`) starts with `ideas:`: each idea, its standing, what was found, its cases and their counts; what waits on the person first. A case sent in two rounds has a count for each: add them. `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
+`gbench show '@exp'` (or `exp:<n>`) starts with `ideas:`: each idea, its standing, what was found, its cases and their counts; what waits on the person first. `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
 
 Flags: `gbench experiment --help`, `gbench verdict --help`, `gbench wait --help`.

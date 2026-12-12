@@ -19,7 +19,7 @@ A check is one fact a stranger can verify on one reply. `by: "script"` when code
 
 1. **Draft it** from the person's words.
 2. **Three fresh agents review it at once**, one lens each. *Relevance*: does passing all of it mean what the person asked for? *Loopholes*: what bad reply would pass? *Clarity*: where would two readers disagree? Revise once, 5 checks at most. A small experiment may skip this, on the person's word.
-3. **Propose it**, and send each lab's baseline, its files untouched (3 free tries need no agreement; the `next:` says to wait for the person, do this first):
+3. **Propose it**, and send each lab's baseline, its files untouched (3 free tries need no agreement):
    ```sh
    gbench experiment "<question>" --mandate <file>
    gbench resend <lab>
