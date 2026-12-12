@@ -1,7 +1,7 @@
 {
   "name": "graph-bench",
-  "version": "0.1.11",
-  "description": "Drive graph-bench from a coding agent: attach a LangGraph Agent Server, run its graphs, read each model call, its cost and cache, and experiment on a call under the person's mandate.",
+  "version": "0.1.12",
+  "description": "Drive graph-bench from a coding agent: attach a LangGraph Agent Server and run its graphs, or capture an app that runs its own, read each model call, its cost and cache, and experiment on a call under the person's mandate.",
   "author": { "name": "Ovich" },
   "license": "MIT",
   "repository": "https://github.com/Ovich/graph-bench-skills"

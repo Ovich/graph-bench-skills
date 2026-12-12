@@ -9,7 +9,7 @@ From the LangGraph project's folder:
 1. Bare `gbench`: starts this folder's instance (or joins it) and prints the page's address and the brief.
    - **A server already answers on port 2024** (`127.0.0.1` or `[::1]`): its graphs are attached.
    - **Nothing served yet, a `langgraph.json` found** (this folder, or up to the git root): the brief names its graphs and prints the exact start command as `next:`. Serving is the person's: tell them the command. Start it yourself, in the background, only when the person says yes; the server takes its key from the project's own `.env`, never from your shell. The bench attaches by itself once the server answers.
-   - **No `langgraph.json`**: the project is not served by LangGraph's Agent Server yet. Propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
+   - **No `langgraph.json`**: the bench reads the folder as an app project. If the app invokes its graphs in its own process, go to `app-projects.md`. To serve the graphs with LangGraph's Agent Server instead, propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
 2. `gbench <server url>`: attach a server on another address or port.
 
 One instance per project folder; run every verb from that folder (a git worktree or a copy of the project is a project of its own). The instance stops by itself once unused.
@@ -21,7 +21,7 @@ The bench keeps nothing until recording is on. One switch covers every graph of 
 - `gbench record`: whether the bench records, and the recordings, newest first. The brief says `recording: off` too.
 - When it is off and the work needs runs kept: tell the person, and ask them to press Record on the page. `gbench record on` only on their word.
 - `gbench record off` closes the recording (a run still running is cut there). The person can stop it at any time; stopping the bench ends it too, and the next start is a new one.
-- `gbench record <n>`: one recording's runs, by graph then thread.
+- `gbench record <n>`: one recording's runs, one per line, by graph then thread: start time, status, calls, and for an app's run the nodes it went through. `--from HH:MM[:SS]` and `--to HH:MM[:SS]` (local time) keep only the runs active in that window.
 
 ## Attach
 
@@ -45,7 +45,20 @@ Without it, a call is read from the server's stream: no tool definitions, `tool_
 
 ## The page
 
-The address `gbench` prints, `http://localhost:<port>/`, opens the person's page: the graph, its runs, every call, cost, cache, labs and experiments. It has no token and stays the same on every start: give it to the person as printed.
+The address `gbench` prints, `http://localhost:<port>/`, opens the person's page: the graph, its runs, every call, cost, cache, labs and experiments. It has no token and stays the same on every start, unless another program took its port: the answer then says `the bench moved to <port>`.
+
+**Open it for the person**, at your first `gbench` in this project's folder in the conversation, whether it started the instance or joined it:
+
+1. Take the address on the `page <address>` line, without a trailing `(joined)`; never the index's. When the line is there, open it even if the command exits 5. When another verb came first and printed no address, run bare `gbench`.
+2. Open it:
+   - Windows, from PowerShell or Git Bash: `powershell.exe -NoProfile -Command "Start-Process '<address>'"`
+   - macOS: `open '<address>'`
+   - Linux, with `DISPLAY` or `WAYLAND_DISPLAY` set: `xdg-open '<address>'`
+3. Give the same address as a link in chat, in one line.
+
+Do it once: not on later verbs, nor after a restart. If the port moved, give the new link. A subagent never opens it; it reports the address to the session that talks to the person.
+
+Over SSH, in a container or in CI, or when the open fails: give the link only, say the page was not opened, and go on. The page listens on 127.0.0.1, so over SSH the person needs a port forward (`ssh -L <port>:localhost:<port> <host>`).
 
 Every project on the machine is listed at one index, `http://localhost:4174` (`GBENCH_PORT` moves it): each project's page, its app data path and size, and a "purge older than" control. Any verb starts it; `gbench projects` prints the same list, `gbench hub stop` stops it.
 
