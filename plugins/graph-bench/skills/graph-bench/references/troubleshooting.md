@@ -25,6 +25,8 @@ An instance started by an older or newer bench keeps running and answers the new
 
 A run that says `not kept: recording: off` happened on the server but the bench kept nothing: ask the person to press Record on the page (`setup.md`), then run again.
 
+In an app project, no run at all means recording was off, or the app was not started with the hook's variables (`app-projects.md`).
+
 ## A send refused by the API
 
 A try refused by the API shows the API's own error (`<status> <type>: <message>`). A rate limit (429) or overload (529) is retried up to 3 times by itself; a try still failed is counted as failed, never as graded.

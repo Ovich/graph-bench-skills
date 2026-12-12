@@ -9,7 +9,7 @@ From the LangGraph project's folder:
 1. Bare `gbench`: starts this folder's instance (or joins it) and prints the page's address and the brief.
    - **A server already answers on port 2024** (`127.0.0.1` or `[::1]`): its graphs are attached.
    - **Nothing served yet, a `langgraph.json` found** (this folder, or up to the git root): the brief names its graphs and prints the exact start command as `next:`. Serving is the person's: tell them the command. Start it yourself, in the background, only when the person says yes; the server takes its key from the project's own `.env`, never from your shell. The bench attaches by itself once the server answers.
-   - **No `langgraph.json`**: the project is not served by LangGraph's Agent Server yet. Propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
+   - **No `langgraph.json`**: the bench reads the folder as an app project. If the app invokes its graphs in its own process, go to `app-projects.md`. To serve the graphs with LangGraph's Agent Server instead, propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
 2. `gbench <server url>`: attach a server on another address or port.
 
 One instance per project folder; run every verb from that folder (a git worktree or a copy of the project is a project of its own). The instance stops by itself once unused.
@@ -21,7 +21,7 @@ The bench keeps nothing until recording is on. One switch covers every graph of 
 - `gbench record`: whether the bench records, and the recordings, newest first. The brief says `recording: off` too.
 - When it is off and the work needs runs kept: tell the person, and ask them to press Record on the page. `gbench record on` only on their word.
 - `gbench record off` closes the recording (a run still running is cut there). The person can stop it at any time; stopping the bench ends it too, and the next start is a new one.
-- `gbench record <n>`: one recording's runs, by graph then thread.
+- `gbench record <n>`: one recording's runs, one per line, by graph then thread: start time, status, calls, and for an app's run the nodes it went through. `--from HH:MM[:SS]` and `--to HH:MM[:SS]` (local time) keep only the runs active in that window.
 
 ## Attach
 

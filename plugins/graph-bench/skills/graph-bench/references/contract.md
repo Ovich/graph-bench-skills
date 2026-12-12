@@ -28,7 +28,7 @@ Every verb takes `--json`, compact unless `--pretty`. Use it to parse an answer.
 ## Addresses
 
 - `<graph_id>`: a graph. `<graph_id>/<run>`: a run, `r<n>`, its label, or `@last`. `<graph_id>/thread:<id>`: a thread.
-- `<graph_id>/<run>/<call>[:<block>]`: a model call (`0001`…), one block.
+- `<graph_id>/<run>/<call>[:<block>]`: a model call (`0001`…), one block. `:response` and `:system` in place of a block: the answer's text, the system prompt.
 - `'@interrupted'`: threads waiting on a resume.
 - `lab:<name>`; `v:<variant>[/t:<n>[/ask:<k>]]`: a variant, a try, an ask.
 - `'@exp'` | `exp:<n>`: the open experiment, or one by number.
@@ -37,4 +37,4 @@ Every verb takes `--json`, compact unless `--pretty`. Use it to parse an answer.
 
 Quote what starts with `@` (`'@exp'`, `'@example'`): PowerShell reads a bare `@` as a splat. Quote a block address too (`'agent_js/r1/0001:messages[0].content[0]'`). Give JSON from a file or stdin, not inline.
 
-The table of addresses and codes: `gbench --help`.
+The table of addresses: `gbench show --help`. The verbs and the codes: `gbench --help`.
