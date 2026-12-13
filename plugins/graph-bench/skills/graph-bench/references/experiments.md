@@ -1,22 +1,50 @@
-# Experiments: the mandate, rounds, verdicts, peers, the person's words, the Pause
+# Experiments: the mandate, ideas, verdicts, the person's words, the Pause
 
-Open this before any send beyond a lab's baseline tries and asks: every other send is a round of an experiment the person agreed to (rule 3).
+Open this before any send beyond a lab's baseline tries and asks: every other send is a round of an experiment the person agreed to (rule 3). At each round, reread `round.md`.
 
-An experiment is a question asked over one or more labs, its rounds counted against a budget, addressed `'@exp'` (the open one, one per project) or `exp:<n>`.
+An experiment is a question asked over one or more labs, its sends counted against a budget, addressed `'@exp'` (the open one, one per project) or `exp:<n>`. An **idea** is what you try: every changed variant sent with exactly the same `--why`, on one lab or several (its **cases**). A verdict is on the idea. A lab's baseline belongs to none.
 
 ## The order
 
-1. Write the mandate as a JSON file: what good means, what to read in the replies, the budget, when the person is involved, and peers if any. `gbench experiment --help` shows its fields and an example.
-2. `gbench experiment "<question>" --mandate <file>`: proposed, not agreed. Show the mandate to the person in chat and ask.
-3. When the person agrees: `gbench experiment --agreed '<their words>'`. Nothing changed is sent before.
-4. Rounds: `gbench resend <lab> --why '<words>'`, each one round; `resend --tag <t>` is one round per tagged lab, priced and checked once before any send. A run started while it is open counts in its spend (`run --no-exp` leaves it out).
-5. Exit 7 means waiting on the person (the mandate's involvement, a keep, a step out of the mandate, the budget, or their Pause). Ask them in chat, then `gbench experiment --asked '<your question>' --answer '<their words>'`, which lifts every due stop.
-6. Verdicts: `gbench verdict v:<variant> keep|drop|next '<what holds>'` (or `--why-file <file|->`). A keep holds only with the person's yes: `--agreed '<their words>'`. A verdict filed again by the same author replaces its earlier one.
-7. `gbench experiment --end`: closes it with its summary.
+1. Write the mandate as a JSON file: the rubric (`judging.md`), the paths to read in the replies, the budget, how the person is involved, peers if any. `gbench experiment --help` shows the fields and an example.
+2. `gbench experiment "<question>" --mandate <file>`: proposed. Try the rubric on the baselines (`judging.md`), show the mandate to the person in chat and ask.
+3. They agree: `gbench experiment --agreed '<their words>'`. Nothing changed is sent before.
+4. Send each lab's baseline first, its files untouched: `gbench resend <lab> --n 5` (more tries later: `gbench resend v:<lab> --n 2`). Then edit the files, check that nothing else changed (`gbench show lab:<lab> --diff`), and send the cases one after another, all with the same words:
+   ```sh
+   gbench resend <lab> --why '<the idea>' --n 5
+   ```
+   When each tagged lab's new request was imported (`labs.md`), `gbench resend --tag <t> --why '<the idea>'` sends them all at once. It sends what was imported, never files you edited.
+5. Judge it (`judging.md`), then file one verdict for the idea, on any of its cases:
+   `gbench verdict v:<variant> keep|drop|next '<what holds>' --then '<your next move>'`. `next` means the idea leads on to another. A later verdict of yours replaces it.
+6. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
+
+**What the next idea starts from.** A lab's files go on from its last send, a dropped idea included (the send then says `starts from v:…, dropped`). To go on from another version, open a lab on it: `gbench lab v:<variant> --as <name>`, edit, `gbench resend <name> --why '<the idea>'`; its baseline is `v:<variant>`.
+
+## Who decides: `involve`
+
+Ask the person which they want; the mandate holds it.
+
+**`together`: they decide each idea.** Your verdict is a proposal. You may add cases until you file it; another idea is refused (exit 2, `no verdict yet on …`) until then. Once filed, every send waits (exit 7).
+1. Put the proposal to them in chat: the finding, what you propose, your next move.
+2. Record what they decide, with their words, the same kind as yours or another:
+   `gbench verdict v:<variant> keep|drop|next --agreed '<their words>'`
+Only that settles it: an `--answer` does not.
+
+**`at-end`: you work alone, they drop in.** `next` and `drop` hold at once. A keep is `to confirm` and nothing stops: go on, and have the keeps confirmed, with the same command, before `--end`.
+
+**The others** (`every <n> rounds`, `every $<x>`, `on [keep, …]`, the default): `next` and `drop` hold; a keep stops the sends until their yes.
+
+**You cannot go on without them**, in any mode: `gbench verdict v:<variant> ask '<your question>'`. Every send stops. Their answer: `gbench experiment --answer '<their words>'`; your earlier verdict stands again.
 
 ## The person's words
 
-`--agreed` and `--answer` carry what the person said in chat, verbatim; never paraphrased, never invented. The bench cannot know they are theirs: that is on you. Your own question goes to `--asked`.
+`--agreed` and `--answer` carry what they said in chat, verbatim; never paraphrased, never invented. The bench cannot know they are theirs: that is on you.
+
+- **They say something you did not ask** ("stop trying tables"): `gbench experiment --answer '<their words>'`. It is kept where it came, on the page too, and lifts nothing. Then follow it.
+- **They answer a stop** that is not an `ask` (exit 7: a keep outside `together`, the mode's count, a flag): `gbench experiment --asked '<your question>' --answer '<their words>'`.
+- An answer is not a yes to a keep: that takes `--agreed`.
+
+`gbench wait '@exp' [--for <s>]` returns 0 once nothing waits on them, 7 while it still does.
 
 ## Flags on your own steps
 
@@ -24,16 +52,14 @@ An experiment is a question asked over one or more labs, its rounds counted agai
 
 ## Peers
 
-A peer named in the mandate reads `gbench show v:<variant> --brief --by <peer>` and files `gbench verdict v:<variant> … --by <peer>`; it sees the others' verdicts only once it has filed. A peer may file after the experiment ended; it then sees the roster at its end.
+A peer is a helper the mandate names, with what it looks for. It reads `gbench show v:<variant> --brief --by <peer>` and files `gbench verdict v:<variant> keep|drop|next '<its finding>' --by <peer>`; until it has filed on the idea it sees no verdict on it. Its finding is a note under yours: you weigh it, and your reason says what you took or set aside when that changed the decision. `show` says who has not filed.
 
 ## The Pause
 
-The person can press Pause on the page. Then sends exit 7 "paused by the person". `gbench wait '@exp' [--for <s>]` returns 0 once nothing waits on them, 7 while it still does. `gbench experiment --continue` lifts the Pause, and only on the person's word (rule 4).
+The person can press Pause on the page. Then sends exit 7 "paused by the person". `gbench experiment --continue` lifts it, only on their word (rule 4).
 
 ## Reading
 
-`gbench show '@exp'` (or `exp:<n>`): mandate, state, spend, rounds with their grade counts, verdicts, the person's words. `gbench experiment --list`: every experiment.
-
-To compare what a round answered: `gbench show v:<variant> --answers` (each answer whole, identical ones grouped), `--with v:<other>` (two variants try by try), `--group '<regex>'` (tries grouped by a value the answers hold). A brief says what it shows, `showing k of n`, and marks what an answer copied from its input.
+`gbench show '@exp'` (or `exp:<n>`) starts with `ideas:`: each idea, its standing, what was found, its cases and their counts; what waits on the person first. `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
 
 Flags: `gbench experiment --help`, `gbench verdict --help`, `gbench wait --help`.

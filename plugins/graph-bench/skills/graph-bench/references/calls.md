@@ -8,12 +8,15 @@ A call is one model call inside a run, addressed `<graph_id>/<run>/<call>` (`000
 
 1. `gbench show <graph_id>/<run>`: the run's calls in run order, the trace: model calls and tool calls only, each marked `capture: exact|stream|state` and `streamed`/`not streamed` (first-token time only when streamed); custom events are counted with a pointer to `--client` (`client.md`).
 2. `gbench show <graph_id>/<run>/<call>`: the call's header (node, model, timing, tokens, stop reason), its parameters, its context block by block, and its response as the model gave it: one block per content block (text joined from the stream, a tool_use with its input parsed), ending with the stop reason and usage. Where the cached prefix ends is marked on its block, "inferred from token counts" when the markers are not visible.
-3. `gbench show '<graph_id>/<run>/<call>:<block>'`: that one block whole. `--read <path,…>` prints values at paths (`--read usage`).
+   The answer is printed whole; the request is cut to `--max`. `--full` keeps the request whole.
+3. `gbench show <graph_id>/<run>/<call>:response`: the answer's text alone, whole. `:system`: the system prompt, whole. On a lab try, `v:<variant>/t:<n>:response` gives its answer; `:system` is refused there.
+4. `gbench show '<graph_id>/<run>/<call>:<block>'`: that one block whole. `--read <path,…>` prints values at paths (`--read usage`).
 
 Quote a block address: its brackets mean something to the shell.
 
 ## Find and copy
 
+- `gbench find "<text>"`: from a sentence to its call. Lists the calls whose answer holds the text or, when none does, those whose request does; case and line breaks do not matter. It searches the newest recording; `--in <n>` another one, `--in <graph_id>/<run>` one run. Its `next:` line opens the first hit.
 - `gbench show '<call>[:<block>]' --find '<words>'`: the blocks holding the words, as `resend --patch` takes them.
 - `gbench show '<call>:<block>' --up-to`: the context up to that block as `{headers, body}`; `--check` says whether it is sendable, `--out <file>` writes it.
 

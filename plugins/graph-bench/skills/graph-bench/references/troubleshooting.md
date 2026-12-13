@@ -15,7 +15,7 @@ Once the server answers, run bare `gbench`: it sees the server come back.
 
 ## Refused (exit 2)
 
-The answer says why and the form that works. Common ones: JSON given inline that does not parse (give it with `--input-file`, `--value-file` or `-`), a bare `@` read by PowerShell (quote it, `contract.md`), a call number the run does not have, a send that needs an agreed experiment (`experiments.md`). Run `gbench <verb> --help`; never guess a flag.
+The answer says why and the form that works. Common ones: JSON given inline that does not parse (give it with `--input-file`, `--value-file` or `-`), a bare `@` read by PowerShell (quote it, `contract.md`), a call number the run does not have, a send that needs an agreed experiment, or another idea while the last has no verdict (`experiments.md`). Run `gbench <verb> --help`; never guess a flag.
 
 ## An instance from another version
 
@@ -24,6 +24,8 @@ An instance started by an older or newer bench keeps running and answers the new
 ## Nothing was kept
 
 A run that says `not kept: recording: off` happened on the server but the bench kept nothing: ask the person to press Record on the page (`setup.md`), then run again.
+
+In an app project, no run at all means recording was off, or the app was not started with the hook's variables (`app-projects.md`).
 
 ## A send refused by the API
 

@@ -10,7 +10,7 @@ A lab is a call taken out to its own folder, its request as plain files, one per
 2. `gbench resend <name>`: sends the baseline, the files unchanged, `--n` tries (1–20, default 3). The first send checks that the lab matches the recorded call; a mismatch says what is missing. The baseline's 3 tries and asks are free of any experiment.
 3. Edit the files with your own tools, or with `resend --set '<file>.json:<path>=<value>'` or `--patch <file|->`.
 4. `gbench show lab:<name> --diff`: the files against the variant they started from.
-5. `gbench resend <name> --why '<words>'` (or `--why-file <file|->`, out of the shell's quoting): a changed variant, a round of an agreed experiment. `--without '<block>[,<block>]'` sends it without those blocks (a whole turn by its address), the files untouched. `--dry` prints what would be sent and sends nothing.
+5. `gbench resend <name> --why '<words>'` (or `--why-file <file|->`, out of the shell's quoting): a changed variant, a case of the idea those words name (`experiments.md`). `--without '<block>[,<block>]'` sends it without those blocks (a whole turn by its address), the files untouched. `--dry` prints what would be sent and sends nothing.
 6. `gbench show v:<variant>`: its tries. `--diff` against its parent; `--read <path,…>` a mask over the replies, `--varies` only what varies, `--count <regex>`. `--answers` gives each try's answer whole, identical ones grouped (`--json` tries carry `id`, `n`, `text`, `parsed`); `--answers --with v:<other>` sets two variants try by try; `--answers --group '<regex>'` groups tries by the regex's first capture (`--group 'years: (\d+)'`).
 7. `gbench resend v:<variant>/t:<n> --ask '<question>'`: ask a try why it answered so.
 
@@ -18,7 +18,7 @@ Other forms: `gbench lab v:<variant> --as <name>` (a lab from a variant's files)
 
 ## A request your app sent
 
-`gbench lab --from-request <file|-> --as <name>`: a Messages request body captured elsewhere (your app's own call, outside the graph server) becomes an exact lab; its `stream` key is set by the bench, headers are not carried. Into a lab that exists, it is that lab's next variant.
+`gbench lab --from-request <file|-> --as <name>`: a Messages request body captured elsewhere (your app's own call, outside the graph server) becomes an exact lab; its `stream` key is set by the bench, headers are not carried. Into a lab that exists, it is that lab's next variant; its first `resend --why` names its idea.
 
 ## Tagged labs
 
@@ -26,4 +26,4 @@ Other forms: `gbench lab v:<variant> --as <name>` (a lab from a variant's files)
 
 Next: `experiments.md`; grading the answers, `grades.md`. Flags: `gbench lab --help`, `gbench resend --help`, `gbench show --help`.
 
-A lab from an `exact` call (its header says `exact`) starts from the request bytes as sent, and `resend` sends them with your edits only. A lab from a call without capture says `request not captured` and is `approximate`: tools, `tool_choice` and thinking are unknown.
+A lab from an `exact` call (its header says `exact`) starts from the request bytes as sent, and `resend` sends them with your edits only. A lab from a call without capture says `request not captured` and is `approximate`: tools, `tool_choice` and thinking are unknown. Its baseline always goes as recorded, without them (`sent without: tools.json`), whatever you filled in the folder; what you filled goes as its first version, `gbench resend <name> --why 'filled from the code'`, under an agreed experiment, as an idea of its own (`together`: the person decides on it). Compare later changes to that version, not to the baseline. With exact capture on (`setup.md`), a new run's lab needs no fill.
