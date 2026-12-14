@@ -29,7 +29,7 @@ The rubric is the human's. It changes in two ways and no third:
 - **They ask for it:** `gbench experiment --rubric <file> --agreed '<their words>'`. It holds at once, no second yes. If you had to interpret what they said, show them the criterion first.
 - **You propose it:** `gbench experiment --rubric <file> --why '<why>'`. Nothing changes and nothing stops before their yes. Show them old and new side by side in the chat, as the answer prints them, with your reason; then `gbench experiment --agreed '<their words>'`, or `--rubric keep --agreed '<their words>'` for their no.
 
-The file is `{ "good": [ … ], "judge": "<path>" }`, as in the mandate, whole: what it leaves out is dropped. A comparison already with its judges ends under the rubric it began with. `gbench compare --again` has the same answers judged by the new one, by fresh judges, nothing sent; never set its grades against the ones before.
+The file is `{ "good": [ … ], "judge": "<path>" }`, as in the mandate, whole: what it leaves out is dropped. A comparison already with its judges ends under the rubric it began with. `gbench compare --again` has the same answers judged by the new one, by fresh judges, nothing sent; never set its grades against the ones before. A keep, and what confirms it, rest on the rubric in force: judge again first, it costs no send.
 
 `good` in one sentence is no rubric: no judge can grade by it, and a keep is then the human's alone. Propose criteria.
 
