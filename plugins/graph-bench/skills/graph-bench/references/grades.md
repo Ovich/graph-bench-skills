@@ -23,7 +23,7 @@ Grades show on `show` and in the brief. An experiment counts those filed from it
 
 Keep each case as a lab with a tag. Before a prompt change is committed:
 
-1. Your code rebuilds each case's request with the current prompt, and imports it with `gbench lab --from-request <file> --as <case> --tag <t>`. Into a lab that exists, the request becomes its next variant.
+1. Your code rebuilds each case's request with the current prompt, and imports them all with `gbench lab --from-request <folder> --tag <t>`, a file a case. Into a lab that exists, the request becomes its next variant.
 2. `gbench resend --tag <t> --n 5` sends the whole set as one priced batch, one round per lab, under the open experiment (`experiments.md`).
 3. Your grader reads `gbench show v:<variant> --answers --json` and pipes its grades to `gbench grade -`.
 4. `gbench rates --tag <t> --by <grader> --bar 0.8` gives one row per lab, and exits 1 when any row is below the bar.

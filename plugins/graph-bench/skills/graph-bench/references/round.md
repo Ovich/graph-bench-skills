@@ -5,7 +5,7 @@ Reread this at every version. The how is on the main page, in `experiments.md` a
 Before sending
 - [ ] Nothing waits for the human: `gbench show '@exp'` says `running`.
 - [ ] The original is sent on the same cases.
-- [ ] `gbench show lab:<lab> --diff` holds this version's edit and nothing else.
+- [ ] `gbench show v:<variant> --diff` holds this version's edit and nothing else.
 - [ ] One version, one `--why`, the same words for every case: what you try, in a line the human understands. It cannot be changed later.
 
 After the answers

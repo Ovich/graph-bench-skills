@@ -2,6 +2,8 @@
 
 Open this when the folder has no `langgraph.json` and the app (an API, a worker, a script) invokes its compiled graphs itself.
 
+Only request files, no app to run? Nothing here is needed: `gbench lab --from-request <folder> --tag <t>` brings them in (`labs.md`).
+
 There is no server to attach: the capture hook, loaded in the app's process, gives the bench its model calls. The bench starts no run here; the app does.
 
 ## Set it up

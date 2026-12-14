@@ -33,15 +33,16 @@ The work goes **run → show → lab → experiment → resend → compare → d
 You never judge your own version, with or without peers: a subagent does, and the bench refuses a decision nobody else judged. Versions are numbered in the order they were first sent, `v1`, `v2`, …, beside `original`: the human sees the same numbers on the page, so use them in chat too (`v12` is a version, `v:c7-2` one request of it).
 
 1. Agree with the human on the rubric and the budget: `gbench experiment` ([judging.md](references/judging.md)).
-2. One lab per case, 20 or more. Bring each case's request in, the original first, then each version, and send one answer a case:
-   `gbench lab --from-request <case>.json --as <case> --tag <t>`
-   `gbench resend --tag <t> --why '<the version, in a line the human understands>' --n 1`
+2. One lab per case, 20 or more. Bring the requests in from a folder, `<case>.json` each, the original first, then each version, and send one answer a case:
+   `gbench lab --from-request <folder> --tag <t>`
+   `gbench lab --from-request <folder> --tag <t> --why '<the version, in a line the human understands>' --from v2`, the version it was written from
+   `gbench resend --tag <t> --n 1`
 3. **A look, at once:** `gbench compare v12 --pairs 1`. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans.
-4. `gbench decide v12 go-on|drop '<reason>'`. Drop on a look only for a fault you can name; else draw more: a good but slight version leans the wrong way in one look of three. More answers only for what goes on, and for the original once: `gbench resend --tag <t> --n 3 --missing`.
+4. `gbench decide v12 go-on|drop '<reason>'`. Drop on a look only for a fault you can name; else draw more: a good but slight version leans the wrong way in one look of three. Better, but not at what it was for: the criterion it was for decides, not the verdict; go on only if what else it gained is worth keeping. More answers only for what goes on, and for the original once: `gbench resend --tag <t> --n 3 --missing`.
 5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the verdict: better, worse or not certain.
 6. `gbench decide v12 keep '<reason>'`. The human confirms it; it is then the one to beat. Follow `next:` at once: both are drawn again and compared on answers that chose nothing. No other version is kept before that, or before the human says so. Worse on new answers: show the human, who keeps it or goes back.
 
-**Your judge** is one `graph-bench:judge` you start at the first version and keep: send it each new line (resume it, or message it). Start another in its place after three files, when a keep changes the one to beat, and when the rubric changes. Where a subagent cannot be resumed, start a fresh one each time; nothing else changes. It never judges a whole comparison: it has met the one to beat.
+**Your judge** is one `graph-bench:judge` you start at the first version and keep: send it each new line (resume it, or message it). Start another in its place after three files, when a keep changes the one to beat, and when the rubric changes. Where a subagent cannot be resumed, start a fresh one each time; nothing else changes. Where `graph-bench:judge` does not exist, take any fresh agent: the file tells it all. It never judges a whole comparison: it has met the one to beat.
 
 Never send a judge's prompt as a lab, and never work out a share by hand. Not certain is an answer: `gbench show compare:<n>` says what to fix, the lost pairs first.
 
@@ -53,7 +54,7 @@ Never send a judge's prompt as a lab, and never work out a share by hand. Not ce
 4. **The page is the human's**: at your first `gbench` in a project's folder in this conversation, open the address on its `page` line in their browser and give it as a link in chat ([setup.md](references/setup.md), *The page*). Once only, and never from a subagent. Their Pause is lifted (`--continue`) only on their word.
 5. **Recording**: the bench keeps nothing until recording is on. When the brief says `recording: off` and the work needs runs kept, tell the human and ask them to press Record on the page; run `gbench record on` only on their word. They can stop it at any time.
 6. **The contract**: follow the `next:` lines and the exit codes; for a verb's details, run `gbench <verb> --help`, never guess.
-7. **Clean up**: run `gbench --stop` when the work is done, or when the instance was started by another version.
+7. **Clean up**: run `gbench --stop` when the work is done, if you started the bench, or when the instance was started by another version.
 
 ## Where to read next
 

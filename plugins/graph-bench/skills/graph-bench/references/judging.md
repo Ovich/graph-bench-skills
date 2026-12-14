@@ -16,7 +16,7 @@ Open this to write the rubric, and at the first comparison of an experiment. The
 ```
 
 - **2 to 5 criteria for the judge,** each one question asked of **one reply, read alone**. Not "shorter than today's": no judge sees today's. If three things matter, ask three.
-- **What code can tell is a script's** (`by: "script"`): pass or fail, filed with `gbench grade` (`grades.md`). Judges do not see it.
+- **What code can tell is a script's** (`by: "script"`): pass or fail, filed with `gbench grade` (`grades.md`). Judges do not see it, so a version that breaks it can still win the picks: ask the judge too about what must be right, or read the script's count beside the verdict before you decide.
 - **`judge`, optional:** a file of the project's own instructions: who reads, what they must know of the product. Not what you changed, nor what you hope for.
 - The scale is the bench's, 1 to 10, the same for every project: 10 fully met, 8 one small thing, 6 does the job, 4 a clear fault, 2 not met.
 
