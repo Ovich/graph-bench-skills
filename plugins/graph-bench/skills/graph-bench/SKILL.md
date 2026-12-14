@@ -37,9 +37,9 @@ You never judge your own version, with or without peers: a subagent does, and th
    `gbench lab --from-request <case>.json --as <case> --tag <t>`
    `gbench resend --tag <t> --why '<the version, in a line the human understands>' --n 1`
 3. **A look, at once:** `gbench compare v12 --pairs 1`. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans.
-4. `gbench decide v12 go-on|drop '<reason>'`. More answers only for what goes on, and for the original once: `gbench resend --tag <t> --n 3 --missing`.
+4. `gbench decide v12 go-on|drop '<reason>'`. Drop on a look only for a fault you can name; else draw more: a good but slight version leans the wrong way in one look of three. More answers only for what goes on, and for the original once: `gbench resend --tag <t> --n 3 --missing`.
 5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the verdict: better, worse or not certain.
-6. `gbench decide v12 keep '<reason>'`. The human confirms it; it is then the one to beat. Follow `next:`: its answers are drawn again, then measured against the original.
+6. `gbench decide v12 keep '<reason>'`. The human confirms it; it is then the one to beat. Follow `next:` at once: both are drawn again and compared on answers that chose nothing. No other version is kept before that, or before the human says so. Worse on new answers: show the human, who keeps it or goes back.
 
 **Your judge** is one `graph-bench:judge` you start at the first version and keep: send it each new line (resume it, or message it). Start another in its place after three files, when a keep changes the one to beat, and when the rubric changes. Where a subagent cannot be resumed, start a fresh one each time; nothing else changes. It never judges a whole comparison: it has met the one to beat.
 

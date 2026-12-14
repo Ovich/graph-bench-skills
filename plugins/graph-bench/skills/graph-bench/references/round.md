@@ -16,5 +16,5 @@ After the answers
 The decision
 - [ ] One, for the whole version. One sentence, the fact first. Its figures are the bench's: do not repeat them.
 - [ ] Before a keep: the whole comparison, by fresh judges. If you go against a verdict, a count or a peer, the sentence says so.
-- [ ] After the human's yes: `next:` is followed, the new one to beat drawn again.
+- [ ] After the human's yes: `next:` is followed, the keep confirmed on new answers before the next keep.
 - [ ] You did not judge: no pick and no grade of yours.
