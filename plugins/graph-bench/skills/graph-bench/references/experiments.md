@@ -1,6 +1,6 @@
 # Experiments: the mandate, versions, decisions, the human's words, the Pause
 
-Open this before any send beyond a lab's baseline tries and asks: every other send is a round of an experiment the human agreed to (rule 3). At each round, reread `round.md`.
+Open this before any send beyond the original's free tries and asks in a lab: every other send is a round of an experiment the human agreed to (rule 3). At each round, reread `round.md`.
 
 An experiment is a question asked over one or more labs, its sends counted against a budget, addressed `'@exp'` (the open one, one per project) or `exp:<n>`. A **version** is what you try: every request sent with exactly the same `--why`, on one lab or several (its **cases**). A decision is on the version. The requests as recorded, sent without a `--why`, are the **original**.
 
@@ -14,7 +14,7 @@ An experiment is a question asked over one or more labs, its sends counted again
    `gbench decide v12 go-on|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a look is enough for `go-on` and `drop`; a `keep` needs a whole comparison, a script's count or the human. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. (`gbench verdict … next` is the old name.)
 6. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
 
-**The one to beat** is the original until a confirmed keep names another, or you do: `gbench experiment --against v12`.
+**The baseline** is what new versions are compared with: the original until a confirmed keep names another, or you do: `gbench experiment --baseline v12`.
 
 **What the next version starts from.** A lab's files go on from its last send, a dropped version included (the send then says `starts from v:…, dropped`). To go on from another version, open a lab on it: `gbench lab v:<variant> --as <name>`, edit, `gbench resend <name> --why '<the version>'`; its original is `v:<variant>`.
 
@@ -58,6 +58,6 @@ The human can press Pause on the page. Then sends exit 7 "paused by the human". 
 
 ## Reading
 
-`gbench show '@exp'` (or `exp:<n>`): the one to beat, then a line for each version judged or decided on: its difference, the decision and what it rests on, how many of its answers a judge has read. `gbench show compare:<n>` has a comparison's pairs, `compare:<n>/<pair>` one of them whole. `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
+`gbench show '@exp'` (or `exp:<n>`): the baseline, then a line for each version judged or decided on: its difference, the decision and what it rests on, how many of its answers a judge has read. `gbench show compare:<n>` has a comparison's pairs, `compare:<n>/<pair>` one of them whole. `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
 
 Flags: `gbench experiment --help`, `gbench decide --help`, `gbench wait --help`.
