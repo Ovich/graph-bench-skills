@@ -46,6 +46,7 @@ The rubric, then pairs: what both replies answer, reply 1, reply 2. Never a vers
 - **A look** leans; it never says better. Enough to go on or drop, not to keep. With one answer a case, every comparison is a look.
 - **Differences are never added up.** How far the best version is from the original is measured: `gbench compare v12 original --fresh`.
 - **Not certain:** drop it, go on, or draw more answers and compare on those with `--fresh`. A finished comparison stands: only new answers open another, and it says how many came before it.
-- **The more versions, the more luck:** about 1 in 40 looks better without being so. The line says how many were compared: tell the human when you ask for a keep. New answers are what settles it.
+- **The more versions, the more luck:** about 1 in 40 looks better without being so. The line says how many were compared: tell the human when you ask for a keep. New answers on the same cases are what settles it: asked again until it says better, it says less each time.
+- **What the human kept, only the human drops.** A version that lost to the original is kept by the human alone, whatever it beat since.
 
 Who wrote a pick the bench cannot see: that is on you. Flags: `gbench compare --help`, `gbench decide --help`.
