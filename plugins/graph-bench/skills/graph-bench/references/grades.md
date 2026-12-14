@@ -2,7 +2,7 @@
 
 Open this to keep your graders' judgments on runs, calls or tries, count them, or gate a prompt change on a tagged set of labs.
 
-**The bench never grades.** A grader does: a script that checks each answer, or the judge, an agent that reads them blind (`judging.md`, for every experiment). The bench stores what it said and counts it.
+**The bench never grades.** A grader does, most often a script that checks each answer. Which of two versions is better is not a grade: `gbench compare` (`judging.md`). The bench stores what it said and counts it.
 
 ## Grade
 

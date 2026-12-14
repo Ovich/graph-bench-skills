@@ -1,54 +1,50 @@
-# Judging: the rubric, the blind read, the marks
+# Judging: the rubric, the judges, the numbers
 
-Open this to write what good means as checks, and to have the replies marked by someone who does not know which version wrote them. On by default in every experiment; skipped only when the person says so.
-
-You do not judge your own change. You send, you hand over the files, you read the counts, you decide.
+Open this to write the rubric, and at the first comparison of an experiment. The loop itself is on the main page (*Is it better?*).
 
 ## The rubric
 
-`good` in the mandate is 2 to 5 checks, each pass or fail on one reply (a plain sentence is still accepted, for a small question):
+`good` in the mandate, what the person agrees to:
 
 ```json
 "good": [
-  { "name": "dates", "passes_when": "every date of the thread is in the summary" },
+  { "name": "facts", "asks": "Is every fact the person gave there, as given?" },
+  { "name": "clear", "asks": "Is it understood on one reading?" },
   { "name": "length", "passes_when": "at most 120 words", "by": "script" }
-]
+],
+"judge": "judges/editor.md"
 ```
 
-A check is one fact a stranger can verify on one reply. `by: "script"` when code can tell; the rest is the judge's. It is fixed once agreed: another rubric is another experiment (`gbench experiment --end`, then a new one; on the same question the budget carries over).
+- **2 to 5 criteria for the judge,** each one question asked of **one reply, read alone**. Not "shorter than today's": no judge sees today's. If three things matter, ask three.
+- **What code can tell is a script's** (`by: "script"`): pass or fail, filed with `gbench grade` (`grades.md`). Judges do not see it.
+- **`judge`, optional:** a file of the project's own instructions: who reads, what they must know of the product. Not what you changed, nor what you hope for.
+- The scale is the bench's, 1 to 10, the same for every project: 10 fully met, 8 one small thing, 6 does the job, 4 a clear fault, 2 not met.
 
-1. **Draft it** from the person's words.
-2. **Three fresh agents review it at once**, one lens each. *Relevance*: does passing all of it mean what the person asked for? *Loopholes*: what bad reply would pass? *Clarity*: where would two readers disagree? Revise once, 5 checks at most. A small experiment may skip this, on the person's word.
-3. **Propose it**, and send each lab's baseline, its files untouched (3 free tries need no agreement):
-   ```sh
-   gbench experiment "<question>" --mandate <file>
-   gbench resend <lab>
-   ```
-4. **Two judges mark the same baseline replies**, apart. Make one blind file of them, `gbench show v:<lab> --blind > blind-trial.txt`, give it to two judges, file their marks as `judge-1` and `judge-2`: under one name the second would replace the first. `gbench show v:<lab> --answers` lists both marks under each reply. A check they disagree on is reworded or dropped, then proposed again with the same command.
-5. **The person approves** the mandate. What stays disputed goes to them as one question of one line. Marks made before they agree are not counted.
+Draft it from the person's words, show it to them, record their yes. Then check the judge before you trust it: `gbench compare original original`, two fresh judges. Its two orders should agree on about 7 pairs in 10; if it leans to a place or to the longer reply, reword the rubric.
 
-## A blind read
+## The judges' folder
 
-After a round, per case: the version against its baseline.
+`gbench compare` writes the judges' files under `~/.graph-bench/judges/`, which holds nothing else. If your session asks before it reads or writes there, ask the person **once**, at the first comparison, to allow that folder; without it every judge stops at a prompt. The rule, for their settings (`/permissions`, or `permissions.allow`):
 
-1. Write the file. Its name says nothing: `blind-1.txt`, never the variant's.
-   ```sh
-   gbench show v:<variant> --blind --with v:<baseline> > blind-1.txt
-   ```
-   In PowerShell end it with `| Out-File -Encoding utf8 blind-1.txt` in place of `>`. As many replies of each version, mixed: send both the same `--n`. Your command names the versions; the file does not.
-2. Start a fresh `graph-bench:judge`. Its prompt is paths, nothing else: `Mark the replies in <absolute path of blind-1.txt>. Sources: <absolute paths, or none>.` A source is the input the replies were written from (the thread, the offer), as a file; never the prompt, the diff or your view. A judge used twice would meet the same baseline replies again.
-3. Save what it returns, unchanged, as `marks-1.jsonl`, with your file tool. Then:
-   ```sh
-   gbench grade '@marks-1.jsonl' --by judge --source graph-bench:judge@0.1.13
-   ```
-   `graded <n>: …; refused 0` means all are in. Many `cannot tell` mean a source is missing: give it and judge again, they are not the version's fault. A refused line is named: ask the same judge for that line again; never write or correct a mark yourself.
-4. Checks `by` a script: run it on `gbench show v:<variant> --answers --json` (`data.sides[].tries[]`: `id`, `text`), for the baseline too, and pipe `{"target":"<id>","check":"length","grade":"pass","why":"98 words"}` lines to `gbench grade - --by <script> --source <file@commit>`.
-5. `gbench show '@exp'`: each case's counts per check under `ideas:`. Read the baseline's beside it.
+```json
+"Read(~/.graph-bench/judges/**)", "Edit(~/.graph-bench/judges/**)"
+```
 
-The marks are the judge's: each carries its name, the agent's version and the neutral id, and your `marks-1.jsonl` stays beside `blind-1.txt`. The bench cannot prove you did not edit them.
+`--out <folder>` puts them elsewhere. A judge that may read and not write answers with its lines: hand them over, all judges' together, with `gbench compare v:<a> --picks -`.
 
-**Two marks to know** in `show` and on the page: `self-judged` (in one of the idea's cases, a check of the judge's has no independent mark, or only yours, filed `--by agent`), `not judged blind` (someone marked by variant name). They tell how the replies stand now: a later blind mark on the same replies clears them. With a rubric, only the judge's checks count here: a script's mark never clears them, a missing one never shows, so run your scripts.
+## What a judge reads
 
-A blind read still leaks when the change shows in the text (a table), when one version always says the same thing, or when a check points one way ("shorter").
+The rubric, then pairs: what both replies answer, reply 1, reply 2. Never a version, its prompt or a name.
 
-Flags: `gbench show --help`, `gbench grade --help`.
+- **`--replies <file>`** when the reader sees something else than the API gives: a reply in JSON with thinking nobody reads, words and a question the app shows under them. One line a reply: `{"reply":"v:c7-2/t:1","text":"…"}`. One rule for both versions: you are the only one who can see to that.
+- **`--sources <folder>`**, `<case>.txt`, for facts the judge needs. A message that differs between the two versions is kept from it, and the answer counts them: if one holds a fact, give it here.
+
+## The numbers
+
+- **The verdict is the picks':** each case counts once, whatever its answers; better or worse only when an even share lies outside the interval, and at least 6 cases are not even. With 21 cases and 3 answers each, certain from about 64 %.
+- **The grades say where:** each criterion's difference and its interval. Read them to find what to fix; they decide nothing. A grade is worth something only beside the other of the same comparison.
+- **A look** leans; it never says better. Enough to go on or drop, not to keep.
+- **Differences are never added up.** How far the best version is from the original is measured: `gbench compare v:<kept> original --fresh`.
+- **Not certain:** drop it, go on, or draw more answers and compare on those with `--fresh`. Never compare again and again on the same answers until one says better.
+
+Who wrote a pick the bench cannot see: that is on you. Flags: `gbench compare --help`, `gbench decide --help`.

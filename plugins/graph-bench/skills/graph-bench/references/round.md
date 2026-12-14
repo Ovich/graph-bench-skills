@@ -1,20 +1,20 @@
-# The round's checklist
+# The checklist of a version
 
-Reread this at every round. The how is in `experiments.md` and `judging.md`.
+Reread this at every version. The how is on the main page, in `experiments.md` and `judging.md`.
 
 Before sending
 - [ ] Nothing waits on the person: `gbench show '@exp'` says `running`.
-- [ ] The baselines of this idea's cases are sent, as many tries as the change will get.
-- [ ] `gbench show lab:<lab> --diff` holds this idea's edit and nothing else.
-- [ ] One idea, one `--why`, the same words for every case: what you try, in a line the person understands. It cannot be changed later.
+- [ ] The original is sent on the same cases.
+- [ ] `gbench show lab:<lab> --diff` holds this version's edit and nothing else.
+- [ ] One version, one `--why`, the same words for every case: what you try, in a line the person understands. It cannot be changed later.
 
-After the replies
-- [ ] One blind file per case, a neutral name, a fresh judge, its marks filed unchanged.
-- [ ] Scripts run on the checks that are theirs, on the baseline too.
+After the answers
+- [ ] The look is with your judge, its line and nothing else in the message.
+- [ ] Scripts have run on the checks that are theirs, on the original too.
 - [ ] Peers named in the mandate have filed, or the reason says who has not.
 
-The verdict
-- [ ] One, for the whole idea. One sentence, the fact first: "Dates 9 of 10, baseline 6 of 10; the amounts are untouched."
-- [ ] Its counts are the ones `show` prints. If you go against a mark or a peer, the sentence says so.
-- [ ] Before a keep: the winner and its baseline were run and judged on a case not used yet.
-- [ ] You did not judge: no grade of yours, or `--by agent`.
+The decision
+- [ ] One, for the whole version. One sentence, the fact first. Its figures are the bench's: do not repeat them.
+- [ ] Before a keep: the whole comparison, by fresh judges. If you go against a verdict, a count or a peer, the sentence says so.
+- [ ] After the person's yes: `next:` is followed, the new one to beat drawn again.
+- [ ] You did not judge: no pick and no grade of yours.
