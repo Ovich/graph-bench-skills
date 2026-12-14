@@ -32,15 +32,17 @@ The work goes **run → show → lab → experiment → resend → compare → d
 
 You never judge your own version, with or without peers: a subagent does, and the bench refuses a decision nobody else judged. Versions are numbered in the order they were first sent, `v1`, `v2`, …, beside `original`: the human sees the same numbers on the page, so use them in chat too (`v12` is a version, `v:c7-2` one request of it).
 
-1. Agree with the human on the rubric and the budget: `gbench experiment` ([judging.md](references/judging.md)).
-2. One lab per case, 20 or more. Bring the requests in from a folder, `<case>.json` each, the original first, then each version, and send one answer a case:
+Before the human agrees, two references are enough: [judging.md](references/judging.md) for the rubric, [experiments.md](references/experiments.md) for the mandate. The others when the work reaches them.
+
+1. Agree with the human on the rubric and the budget: `gbench experiment`.
+2. One lab per case, 20 or more. With fewer real ones go on, and tell the human that only a clear difference will show: at 12 cases a version truly better in two cases of three is missed about as often as it is seen. Never invent cases to reach 20. Bring the requests in from a folder, `<case>.json` each, the original first, then each version, and send one answer a case:
    `gbench lab --from-request <folder> --tag <t>`
    `gbench lab --from-request <folder> --tag <t> --why '<the version, in a line the human understands>' --from v2`, the version it was written from
    `gbench resend --tag <t> --n 1`
-3. **A look, at once:** `gbench compare v12 --pairs 1`. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans.
-4. `gbench decide v12 go-on|drop '<reason>'`. Drop on a look only for a fault you can name; else draw more: a good but slight version leans the wrong way in one look of three. Better, but not at what it was for: the criterion it was for decides, not the verdict; go on only if what else it gained is worth keeping. More answers only for what goes on, and for the original once: `gbench resend --tag <t> --n 3 --missing`.
+3. **A look, at once:** `gbench compare v12 --pairs 1`, against the one to beat, or `gbench compare v12 v11 --pairs 1` to see whether the last change itself helped. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans.
+4. `gbench decide v12 go-on|drop '<reason>'`. Drop on a look only for a fault you can name; else draw more: a good but slight version leans the wrong way in one look of three. Better, but not at what it was for: the criterion it was for decides, not the verdict; go on only if what else it gained is worth keeping. More answers only for what goes on, and for the original once, each by its name: `gbench resend --tag <t> --version v12 --n 3 --missing`. Without `--version` a tag sends what its labs hold now: the newest version, not the one you mean.
 5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the verdict: better, worse or not certain.
-6. `gbench decide v12 keep '<reason>'`. The human confirms it; it is then the one to beat. Follow `next:` at once: both are drawn again and compared on answers that chose nothing. No other version is kept before that, or before the human says so. Worse on new answers: show the human, who keeps it or goes back.
+6. **A keep is the human's.** Show them in the chat what got better, and what did not: the answer names the criteria with no certain difference. On their yes, in one step: `gbench decide v12 keep '<reason>' --agreed '<their words>'`. It is then the one to beat. Follow `next:` at once: both are drawn again and compared on answers that chose nothing. No other version is kept before that, or before the human says so. Worse on new answers: show the human, who keeps it or goes back.
 
 **Your judge** is one `graph-bench:judge` you start at the first version and keep: send it each new line (resume it, or message it). Start another in its place after three files, when a keep changes the one to beat, and when the rubric changes. Where a subagent cannot be resumed, start a fresh one each time; nothing else changes. Where `graph-bench:judge` does not exist, take any fresh agent: the file tells it all. It never judges a whole comparison: it has met the one to beat.
 
