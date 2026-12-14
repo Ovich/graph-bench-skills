@@ -23,7 +23,7 @@ An instance started by an older or newer bench keeps running and answers the new
 
 ## Nothing was kept
 
-A run that says `not kept: recording: off` happened on the server but the bench kept nothing: ask the person to press Record on the page (`setup.md`), then run again.
+A run that says `not kept: recording: off` happened on the server but the bench kept nothing: ask the human to press Record on the page (`setup.md`), then run again.
 
 In an app project, no run at all means recording was off, or the app was not started with the hook's variables (`app-projects.md`).
 
@@ -31,13 +31,13 @@ In an app project, no run at all means recording was off, or the app was not sta
 
 A try refused by the API shows the API's own error (`<status> <type>: <message>`). A rate limit (429) or overload (529) is retried up to 3 times by itself; a try still failed is counted as failed, never as graded.
 
-## The person is waited on (exit 7)
+## The human is waited on (exit 7)
 
 Not an error: see `experiments.md`.
 
 ## The project is not served, or a graph failed to import
 
-`gbench doctor` lists the `langgraph.json` problems (a missing file or export, a graph id, Python's `dependencies`). A server that does not answer is often a graph that failed to import: the person reads the server's own console. The README's *Connect your project* lists the usual causes (a loader for non-JS imports, one LangGraph copy, monorepos).
+`gbench doctor` lists the `langgraph.json` problems (a missing file or export, a graph id, Python's `dependencies`). A server that does not answer is often a graph that failed to import: the human reads the server's own console. The README's *Connect your project* lists the usual causes (a loader for non-JS imports, one LangGraph copy, monorepos).
 
 ## Two servers on port 2024
 

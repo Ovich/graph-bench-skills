@@ -4,11 +4,11 @@ Open this to write the rubric, and at the first comparison of an experiment. The
 
 ## The rubric
 
-`good` in the mandate, what the person agrees to:
+`good` in the mandate, what the human agrees to:
 
 ```json
 "good": [
-  { "name": "facts", "asks": "Is every fact the person gave there, as given?" },
+  { "name": "facts", "asks": "Is every fact the human gave there, as given?" },
   { "name": "clear", "asks": "Is it understood on one reading?" },
   { "name": "length", "passes_when": "at most 120 words", "by": "script" }
 ],
@@ -20,11 +20,11 @@ Open this to write the rubric, and at the first comparison of an experiment. The
 - **`judge`, optional:** a file of the project's own instructions: who reads, what they must know of the product. Not what you changed, nor what you hope for.
 - The scale is the bench's, 1 to 10, the same for every project: 10 fully met, 8 one small thing, 6 does the job, 4 a clear fault, 2 not met.
 
-Draft it from the person's words, show it to them, record their yes. Then check the judge before you trust it: `gbench compare original original`, two fresh judges. Its two orders should agree on about 7 pairs in 10; if it leans to a place or to the longer reply, reword the rubric.
+Draft it from the human's words, show it to them, record their yes. Then check the judge before you trust it: `gbench compare original original`, two fresh judges. Its two orders should agree on about 7 pairs in 10; if it leans to a place or to the longer reply, reword the rubric.
 
 ## The judges' folder
 
-`gbench compare` writes the judges' files under `~/.graph-bench/judges/`, which holds nothing else. If your session asks before it reads or writes there, ask the person **once**, at the first comparison, to allow that folder; without it every judge stops at a prompt. The rule, for their settings (`/permissions`, or `permissions.allow`):
+`gbench compare` writes the judges' files under `~/.graph-bench/judges/`, which holds nothing else. If your session asks before it reads or writes there, ask the human **once**, at the first comparison, to allow that folder; without it every judge stops at a prompt. The rule, for their settings (`/permissions`, or `permissions.allow`):
 
 ```json
 "Read(~/.graph-bench/judges/**)", "Edit(~/.graph-bench/judges/**)"
