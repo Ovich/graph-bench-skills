@@ -10,11 +10,11 @@ An experiment is a question asked over one or more labs, its sends counted again
 2. `gbench experiment "<question>" --mandate <file>`: proposed. Show the mandate to the person in chat and ask.
 3. They agree: `gbench experiment --agreed '<their words>'`. Nothing changed is sent before.
 4. Send the original first, then one version after another, all its cases with the same words, as the main page says (*Is it better?*). Edited files are sent lab by lab (`gbench resend <lab> --why '<the version>'`), after `gbench show lab:<lab> --diff` showed nothing else changed; imported requests all at once, `gbench resend --tag <t> --why '<the version>'`.
-5. Have it judged, then decide, on any of its cases:
-   `gbench decide v:<variant> go-on|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a look is enough for `go-on` and `drop`; a `keep` needs a whole comparison, a script's count or the person. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. (`gbench verdict … next` is the old name.)
+5. Have it judged, then decide, by its number:
+   `gbench decide v12 go-on|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a look is enough for `go-on` and `drop`; a `keep` needs a whole comparison, a script's count or the person. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. (`gbench verdict … next` is the old name.)
 6. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
 
-**The one to beat** is the original until a confirmed keep names another, or you do: `gbench experiment --against v:<variant>`.
+**The one to beat** is the original until a confirmed keep names another, or you do: `gbench experiment --against v12`.
 
 **What the next version starts from.** A lab's files go on from its last send, a dropped version included (the send then says `starts from v:…, dropped`). To go on from another version, open a lab on it: `gbench lab v:<variant> --as <name>`, edit, `gbench resend <name> --why '<the version>'`; its original is `v:<variant>`.
 
@@ -25,14 +25,14 @@ Ask the person which they want; the mandate holds it.
 **`together`: they decide each version.** Your decision is a proposal. You may add cases until you file it; another version is refused (exit 2, `no verdict yet on …`) until then. Once filed, every send waits (exit 7).
 1. Put the proposal to them in chat: the finding, what you propose, your next move.
 2. Record what they decide, with their words, the same kind as yours or another:
-   `gbench decide v:<variant> go-on|keep|drop --agreed '<their words>'`
+   `gbench decide v12 go-on|keep|drop --agreed '<their words>'`
 Only that settles it: an `--answer` does not.
 
 **`at-end`: you work alone, they drop in.** `go-on` and `drop` hold at once. A keep is `to confirm` and nothing stops: go on, and have the keeps confirmed, with the same command, before `--end`.
 
 **The others** (`every <n> rounds`, `every $<x>`, `on [keep, …]`, the default): `go-on` and `drop` hold; a keep stops the sends until their yes.
 
-**You cannot go on without them**, in any mode: `gbench decide v:<variant> ask '<your question>'`. Every send stops. Their answer: `gbench experiment --answer '<their words>'`; your earlier decision stands again.
+**You cannot go on without them**, in any mode: ask them in the chat, one question, with what they need to answer it there. The page does not show the question, only that something waits for them. `gbench decide v12 ask '<your question>'` sets that mark and stops every send until `gbench experiment --answer '<their words>'`; your earlier decision then stands again.
 
 ## The person's words
 
@@ -50,7 +50,7 @@ Only that settles it: an `--answer` does not.
 
 ## Peers
 
-A peer is a helper the mandate names, with what it looks for. It reads `gbench show v:<variant> --brief --by <peer>` and files `gbench decide v:<variant> go-on|keep|drop '<its finding>' --by <peer>`; until it has filed on the version it sees no decision on it. Its opinion stands beside the judge's, never in its place: you weigh it, and your reason says what you took or set aside when that changed the decision. `show` says who has not filed.
+A peer is a helper the mandate names, with what it looks for. It reads `gbench show v:<variant> --brief --by <peer>` and files `gbench decide v12 go-on|keep|drop '<its finding>' --by <peer>`; until it has filed on the version it sees no decision on it. Its opinion stands beside the judge's, never in its place: you weigh it, and your reason says what you took or set aside when that changed the decision. `show` says who has not filed.
 
 ## The Pause
 

@@ -30,7 +30,7 @@ Draft it from the person's words, show it to them, record their yes. Then check 
 "Read(~/.graph-bench/judges/**)", "Edit(~/.graph-bench/judges/**)"
 ```
 
-`--out <folder>` puts them elsewhere. A judge that may read and not write answers with its lines: hand them over, all judges' together, with `gbench compare v:<a> --picks -`.
+`--out <folder>` puts them elsewhere. A judge that may read and not write answers with its lines: hand them over, all judges' together, with `gbench compare v12 --picks -`.
 
 ## What a judge reads
 
@@ -44,7 +44,7 @@ The rubric, then pairs: what both replies answer, reply 1, reply 2. Never a vers
 - **The verdict is the picks':** each case counts once, whatever its answers; better or worse only when an even share lies outside the interval, and at least 6 cases are not even. With 21 cases and 3 answers each, certain from about 64 %.
 - **The grades say where:** each criterion's difference and its interval. Read them to find what to fix; they decide nothing. A grade is worth something only beside the other of the same comparison.
 - **A look** leans; it never says better. Enough to go on or drop, not to keep.
-- **Differences are never added up.** How far the best version is from the original is measured: `gbench compare v:<kept> original --fresh`.
+- **Differences are never added up.** How far the best version is from the original is measured: `gbench compare v12 original --fresh`.
 - **Not certain:** drop it, go on, or draw more answers and compare on those with `--fresh`. Never compare again and again on the same answers until one says better.
 
 Who wrote a pick the bench cannot see: that is on you. Flags: `gbench compare --help`, `gbench decide --help`.

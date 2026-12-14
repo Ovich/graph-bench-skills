@@ -30,16 +30,16 @@ The work goes **run → show → lab → experiment → resend → compare → d
 
 ## Is it better?
 
-You never judge your own version, with or without peers: a subagent does, and the bench refuses a decision nobody else judged.
+You never judge your own version, with or without peers: a subagent does, and the bench refuses a decision nobody else judged. Versions are numbered in the order they were first sent, `v1`, `v2`, …, beside `original`: the person sees the same numbers on the page, so use them in chat too (`v12` is a version, `v:c7-2` one request of it).
 
 1. Agree with the person on the rubric and the budget: `gbench experiment` ([judging.md](references/judging.md)).
 2. One lab per case, 20 or more. Bring each case's request in, the original first, then each version, and send one answer a case:
    `gbench lab --from-request <case>.json --as <case> --tag <t>`
    `gbench resend --tag <t> --why '<the version, in a line the person understands>' --n 1`
-3. **A look, at once:** `gbench compare v:<new> --pairs 1`. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans.
-4. `gbench decide v:<new> go-on|drop '<reason>'`. More answers only for what goes on, and for the original once: `gbench resend --tag <t> --n 3 --missing`.
-5. **Before a keep, the whole comparison:** `gbench compare v:<new>`, one fresh judge a file, all at once. The same command again gives the verdict: better, worse or not certain.
-6. `gbench decide v:<new> keep '<reason>'`. The person confirms it; it is then the one to beat. Follow `next:`: its answers are drawn again, then measured against the original.
+3. **A look, at once:** `gbench compare v12 --pairs 1`. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans.
+4. `gbench decide v12 go-on|drop '<reason>'`. More answers only for what goes on, and for the original once: `gbench resend --tag <t> --n 3 --missing`.
+5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the verdict: better, worse or not certain.
+6. `gbench decide v12 keep '<reason>'`. The person confirms it; it is then the one to beat. Follow `next:`: its answers are drawn again, then measured against the original.
 
 **Your judge** is one `graph-bench:judge` you start at the first version and keep: send it each new line (resume it, or message it). Start another in its place after three files, when a keep changes the one to beat, and when the rubric changes. Where a subagent cannot be resumed, start a fresh one each time; nothing else changes. It never judges a whole comparison: it has met the one to beat.
 
