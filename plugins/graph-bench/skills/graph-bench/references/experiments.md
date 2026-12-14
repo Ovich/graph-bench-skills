@@ -11,7 +11,7 @@ An experiment is a question asked over one or more labs, its sends counted again
 3. They agree: `gbench experiment --agreed '<their words>'`. Nothing changed is sent before.
 4. Send the original first, then one version after another, all its cases with the same words, as the main page says (*Is it better?*). Edited files are sent lab by lab (`gbench resend <lab> --why '<the version>'`), after `gbench show lab:<lab> --diff` showed nothing else changed; imported requests all at once, `gbench resend --tag <t> --why '<the version>'`.
 5. Have it judged, then decide, by its number:
-   `gbench decide v12 go-on|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a look is enough for `go-on` and `drop`; a `keep` needs a whole comparison, a script's count or the human. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. (`gbench verdict … next` is the old name.)
+   `gbench decide v12 go-on|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a pilot is enough for `go-on` (printed as continue) and `drop`; a `keep` needs a whole comparison, a check or the human. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. (`gbench verdict … next` is the old name.)
 6. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
 
 **The baseline** is what new versions are compared with: the original until a confirmed keep names another, or you do: `gbench experiment --baseline v12`.
@@ -28,7 +28,7 @@ Ask the human which they want; the mandate holds it.
    `gbench decide v12 go-on|keep|drop --agreed '<their words>'`
 Only that settles it: `gbench human --answer` does not.
 
-**`at-end`: you work alone, they drop in.** `go-on` and `drop` hold at once. A keep is `to confirm` and nothing stops: go on, and have the keeps confirmed, with the same command, before `--end`.
+**`at-end`: you work alone, they drop in.** `go-on` and `drop` hold at once. A keep waits for their yes and nothing stops: go on, and have the keeps confirmed, with the same command, before `--end`.
 
 **The others** (`every <n> rounds`, `every $<x>`, `on [keep, …]`, the default): `go-on` and `drop` hold; a keep stops the sends until their yes.
 
@@ -58,6 +58,6 @@ The human can press Pause on the page. Then sends exit 7 "paused by the human". 
 
 ## Reading
 
-`gbench show '@exp'` (or `exp:<n>`): the baseline, then a line for each version judged or decided on: its difference, the decision and what it rests on, how many of its answers a judge has read. `gbench show compare:<n>` has a comparison's pairs, `compare:<n>/<pair>` one of them whole. `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
+`gbench show '@exp'` (or `exp:<n>`): the baseline, then a line for each version judged or decided on: its Δ, the decision and what it rests on, how many of its samples a judge has read. `gbench show compare:<n>` has a comparison's pairs, `compare:<n>/<pair>` one of them whole. `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
 
 Flags: `gbench experiment --help`, `gbench decide --help`, `gbench wait --help`.

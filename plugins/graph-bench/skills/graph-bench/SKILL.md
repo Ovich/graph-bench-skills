@@ -35,18 +35,35 @@ You never judge your own version, with or without peers: a subagent does, and th
 Before the human agrees, two references are enough: [judging.md](references/judging.md) for the rubric, [experiments.md](references/experiments.md) for the mandate. The others when the work reaches them.
 
 1. Agree with the human on the rubric and the budget: `gbench experiment`.
-2. One lab per case, 20 or more. With fewer real ones go on, and tell the human that only a clear difference will show: at 12 cases a version truly better in two cases of three is missed about as often as it is seen. Never invent cases to reach 20. Bring the requests in from a folder, `<case>.json` each, the original first, then each version, and send one answer a case:
+2. One lab per case, 20 or more. With fewer real ones go on, and tell the human that only a clear difference will show: at 12 cases a version truly better in two cases of three is missed about as often as it is seen. Never invent cases to reach 20. Bring the requests in from a folder, `<case>.json` each, the original first, then each version, and send one sample a case:
    `gbench lab --from-request <folder> --tag <t>`
-   `gbench lab --from-request <folder> --tag <t> --why '<the version, in a line the human understands>' --from v2`, the version it was written from
+   `gbench lab --from-request <folder> --tag <t> --why '<the change itself, at most 60 characters>' --from v2`, the version it was written from
    `gbench resend --tag <t> --n 1`
-3. **A look, at once:** `gbench compare v12 --pairs 1`, against the baseline, or `gbench compare v12 v11 --pairs 1` to see whether the last change itself helped. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans.
-4. `gbench decide v12 go-on|drop '<reason>'`. Drop on a look only for a fault you can name; else draw more: a good but slight version leans the wrong way in one look of three. Better, but not at what it was for: the criterion it was for decides, not the verdict; go on only if what else it gained is worth keeping. More answers only for what goes on, and for the original once, each by its name: `gbench resend --tag <t> --version v12 --n 3 --missing`. Without `--version` a tag sends what its labs hold now: the newest version, not the one you mean.
-5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the verdict: better, worse or not certain.
-6. **A keep is the human's.** Show them in the chat what got better, and what did not: the answer names the criteria with no certain difference. On their yes, in one step: `gbench decide v12 keep '<reason>' --agreed '<their words>'`. It is then the baseline. Follow `next:` at once: both are drawn again and compared on answers that chose nothing. No other version is kept before that, or before the human says so. Worse on new answers: show the human, who keeps it or goes back.
+3. **A pilot, at once:** one judge, one sample a case, a direction and no verdict. `gbench compare v12 --pairs 1`, against the baseline, or `gbench compare v12 v11 --pairs 1` to see whether the last change itself helped. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans: improved, regressed or even.
+4. `gbench decide v12 go-on|drop '<reason>'`. `go-on` is printed as continue. Drop on a pilot only for a fault you can name; else draw more: a good but slight version leans regressed in one pilot of three. Improved, but not at what it was for: the criterion it was for decides, not the verdict; continue only if what else it gained is worth keeping. More samples only for what continues, and for the original once, each by its name: `gbench resend --tag <t> --version v12 --n 3 --missing`. Without `--version` a tag sends what its labs hold now: the newest version, not the one you mean.
+5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the verdict: improved, regressed or inconclusive.
+6. **A keep is the human's.** Send them the block that answer ends with, as it stands (*Writing to the human*). On their yes, in one step: `gbench decide v12 keep '<reason>' --agreed '<their words>'`. It is then the baseline. Follow `next:` at once: it is unconfirmed until both are drawn again and compared on fresh samples. No other version is kept before that, or before the human says so. Failed confirmation: show the human, who keeps it or goes back.
 
 **Your judge** is one `graph-bench:judge` you start at the first version and keep: send it each new line (resume it, or message it). Start another in its place after three files, when a keep changes the baseline, and when the rubric changes. Where a subagent cannot be resumed, start a fresh one each time; nothing else changes. Where `graph-bench:judge` does not exist, take any fresh agent: the file tells it all. It never judges a whole comparison: it has met the baseline.
 
-Never send a judge's prompt as a lab, and never work out a share by hand. Not certain is an answer: `gbench show compare:<n>` says what to fix, the lost pairs first.
+Never send a judge's prompt as a lab, and never work out a share by hand. Inconclusive is an answer: `gbench show compare:<n>` says what to fix, the lost pairs first.
+
+## Writing to the human
+
+Technical and short, in the terms the bench prints. `gbench compare` ends its verdict with a block, *for the human, as it stands*: copy it whole. Where a keep is theirs to say it asks; else it is the result. A rubric's change: old and new side by side, why, the question. A mandate: the criteria with what each asks, the budget, the mode.
+
+- Figures and identifiers first; always what did not improve.
+- Never "improved" without the comparison it comes from; no adjectives of your own.
+- One question a message. Another language if they write in it, the terms unchanged.
+- Say what a term means once, the first time it decides something: unconfirmed, its win may be partly luck.
+
+What you write into the records reads the same way:
+
+| | not | but |
+|---|---|---|
+| `--why`, the change itself, at most 60 characters | "Make the dates easier to read by listing them" | "dates as list, 1 line/stop" |
+| `decide`'s reason, criterion and figure | "it reads much better now" | "no closed door +1.5; rest inconclusive" |
+| between steps | "This looks promising, let me try a few more" | "pilot leans improved, n=21; +2 samples/case" |
 
 ## The rules
 
