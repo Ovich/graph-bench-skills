@@ -22,6 +22,21 @@ Open this to write the rubric, and at the first comparison of an experiment. The
 
 Draft it from the human's words, show it to them, record their yes. Then check the judge before you trust it: `gbench compare original original`, two fresh judges. Its two orders should agree on about 7 pairs in 10; if it leans to a place or to the longer reply, reword the rubric.
 
+### When it changes
+
+The rubric is the human's. It changes in two ways and no third:
+
+- **They ask for it:** `gbench experiment --rubric <file> --agreed '<their words>'`. It holds at once, no second yes. If you had to interpret what they said, show them the criterion first.
+- **You propose it:** `gbench experiment --rubric <file> --why '<why>'`. Nothing changes and nothing stops before their yes. Show them old and new side by side in the chat, as the answer prints them, with your reason; then `gbench experiment --agreed '<their words>'`, or `--rubric keep --agreed '<their words>'` for their no.
+
+The file is `{ "good": [ … ], "judge": "<path>" }`, as in the mandate, whole: what it leaves out is dropped. A comparison already with its judges ends under the rubric it began with. `gbench compare --again` has the same answers judged by the new one, by fresh judges, nothing sent; never set its grades against the ones before.
+
+`good` in one sentence is no rubric: no judge can grade by it, and a keep is then the human's alone. Propose criteria.
+
+## Their own judgment
+
+On the page the human can judge a comparison themselves, blind, 12 pairs. While they do, say nothing of what it found. Their picks stand beside the judges', and a keep may rest on them (`--on human`). Replies in a language they do not read: have a fresh subagent translate both sides, without telling it which version is which, and give them with `gbench compare v12 --translations <file>`; they alone see them.
+
 ## The judges' folder
 
 `gbench compare` writes the judges' files under `~/.graph-bench/judges/`, which holds nothing else. If your session asks before it reads or writes there, ask the human **once**, at the first comparison, to allow that folder; without it every judge stops at a prompt. The rule, for their settings (`/permissions`, or `permissions.allow`):
