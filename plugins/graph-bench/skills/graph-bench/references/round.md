@@ -3,7 +3,7 @@
 Reread this at every version. The how is on the main page, in `experiments.md` and `judging.md`.
 
 Before sending
-- [ ] Nothing waits for the human: `gbench show '@exp'` says `running`.
+- [ ] Nothing waits for the human: `gbench show '@exp'` exits 0; 7 names what waits.
 - [ ] The original is sent on the same cases.
 - [ ] `gbench show v:<variant> --diff` holds this version's edit and nothing else.
 - [ ] One version, one `--why`, the same words for every case: the change itself, at most 60 characters. It cannot be changed later.

@@ -11,7 +11,7 @@ The same for every verb; each verb's `--help` ends on the ones it gives.
 | 0 | done | go on |
 | 1 | failed | read the error the answer gives |
 | 2 | refused | read why; the answer says the form that works |
-| 3 | still running | `gbench wait <graph_id>/<run>` |
+| 3 | still running | a run: `gbench wait <graph_id>/<run>`; `compare` (judges out) and `resend --missing`: the same line again |
 | 4 | no progress | the run stopped moving; read it with `show` |
 | 5 | unreachable | `troubleshooting.md` |
 | 6 | interrupted | `gbench show '@interrupted'`, then `resume` |

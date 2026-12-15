@@ -42,7 +42,7 @@ Only that settles it: `gbench human --answer` does not.
 - **They answer a stop** that is not your question (exit 7: a keep outside `together`, the mode's count, a flag): `gbench human '<your question>' --answer '<their words>'`.
 - An answer is not a yes to a keep: that takes `--agreed`.
 
-`gbench wait '@exp' [--for <s>]` returns 0 once nothing waits for them, 7 while it still does.
+`gbench wait '@exp' [--for <s>]` returns 0 once nothing waits for them, 7 while it still does, each thing named: a keep or a decision to say yes to, a question, a change of the rubric, a failed confirmation, a calibration under way.
 
 ## Flags on your own steps
 
