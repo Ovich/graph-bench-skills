@@ -64,6 +64,7 @@ What you write into the records reads the same way:
 | `--why`, the change itself, at most 60 characters | "Make the dates easier to read by listing them" | "dates as list, 1 line/stop" |
 | `decide`'s reason, criterion and figure | "it reads much better now" | "no closed door +1.5; rest inconclusive" |
 | between steps | "This looks promising, let me try a few more" | "pilot leans improved, n=21; +2 samples/case" |
+| a judge's `why`, the fact that decided; the bench asks it so | "Reply 1 is clearer and more helpful" | "1: timed stops; 2: prose, no times" |
 
 ## The rules
 
