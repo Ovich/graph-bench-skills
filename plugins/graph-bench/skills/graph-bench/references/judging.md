@@ -20,7 +20,7 @@ Open this to write the rubric, and at the first comparison of an experiment. The
 - **`judge`, optional:** a file of the project's own instructions: who reads, what they must know of the product. Not what you changed, nor what you hope for.
 - The scale is the bench's, 1 to 10, the same for every project: 10 fully met, 8 one small thing, 6 does the job, 4 a clear fault, 2 not met.
 
-Draft it from the human's words, show it to them, record their yes. Then run a self-check before you trust the judge: `gbench compare original original`, two fresh judges. The self-check should be about 70 %; position and length bias near 50 %, which is none. If not, reword the rubric.
+Draft it from the human's words, show it to them, record their yes. Then run a self-check before you trust the judge: `gbench compare original original`, a version against itself, two fresh judges. Its win rate should be near 50 %, the judge favouring no side; its consistency, the same pick when a pair is shown both ways round, 70 to 90 % as is usual; position and length bias near 50 %, which is none. If not, reword the rubric.
 
 ### When it changes
 
