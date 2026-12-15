@@ -15,7 +15,7 @@ The same for every verb; each verb's `--help` ends on the ones it gives.
 | 4 | no progress | the run stopped moving; read it with `show` |
 | 5 | unreachable | `troubleshooting.md` |
 | 6 | interrupted | `gbench show '@interrupted'`, then `resume` |
-| 7 | waiting for the human | ask them, record their words (`experiments.md`); `gbench wait '@exp'` |
+| 7 | waiting for the human | ask them, record their words (`experiments.md`); `gbench wait '@exp'`. A send the human must allow, and `wait`, exit 7; `show` exits 0 and says `human needed: …` |
 
 ## next: lines
 

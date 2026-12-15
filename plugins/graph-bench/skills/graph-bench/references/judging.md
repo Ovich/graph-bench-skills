@@ -35,7 +35,7 @@ The file is `{ "good": [ … ], "judge": "<path>" }`, as in the mandate, whole: 
 
 ## Calibration
 
-On the page the human can calibrate on a comparison: 12 of its pairs, blind, as the judges saw them; the answer then says `judge agreement 8/12`. While they calibrate, say nothing of what it found. Their picks stand beside the judges', and a keep may rest on them (`--on human`). Replies in a language they do not read: have a fresh subagent translate both sides, without telling it which version is which, and give them with `gbench compare v12 --translations <file>`; they alone see them.
+On the page the human can calibrate on a comparison: one pair a case, blind, as the judges saw them (21 cases, `Calibrate: 21 pairs`); the answer then says `judge agreement 15/21`. While they calibrate, say nothing of what it found. Their picks stand beside the judges', and a keep may rest on them (`--on human`). Replies in a language they do not read: have a fresh subagent translate both sides, without telling it which version is which, and give them with `gbench compare v12 --translations <file>`; they alone see them.
 
 ## Judged outside the bench
 

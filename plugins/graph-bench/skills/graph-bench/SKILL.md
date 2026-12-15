@@ -9,7 +9,7 @@ graph-bench is a local bench for LangGraph projects. It attaches to a running Ag
 
 ## The command
 
-Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.12 …`. Node is all it needs.
+Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.12 …`. Node is all it needs. `gbench --version` says which bench answers; `gbench --help` lists the verbs, the exit codes and the environment it reads.
 
 The first call, from the project's folder:
 
