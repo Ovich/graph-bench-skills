@@ -1,6 +1,6 @@
 # Experiments: the mandate, versions, decisions, the human's words, the Pause
 
-Open this before any send beyond the original's free tries and asks in a lab: every other send is a round of an experiment the human agreed to (rule 3). At each round, reread `round.md`.
+Open this before any send beyond the original's free samples and asks in a lab: every other send is a round of an experiment the human agreed to (rule 3). At each round, reread `round.md`.
 
 An experiment is a question asked over one or more labs, its sends counted against a budget, addressed `'@exp'` (the open one, one per project) or `exp:<n>`. A **version** is what you try: every request sent with exactly the same `--why`, on one lab or several (its **cases**). A decision is on the version. The requests as recorded, sent without a `--why`, are the **original**.
 
@@ -22,7 +22,7 @@ An experiment is a question asked over one or more labs, its sends counted again
 
 Ask the human which they want; the mandate holds it.
 
-**`together`: they decide each version.** Your decision is a proposal. You may add cases until you file it; another version is refused (exit 2, `no verdict yet on …`) until then. Once filed, every send waits (exit 7).
+**`together`: they decide each version.** Your decision is a proposal. You may add cases until you file it; another version is refused (exit 2, `no decision yet on …`) until then. Once filed, every send waits (exit 7).
 1. Put the proposal to them in chat: the finding, what you propose, your next move.
 2. Record what they decide, with their words, the same kind as yours or another:
    `gbench decide v12 go-on|keep|drop --agreed '<their words>'`

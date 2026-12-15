@@ -29,7 +29,7 @@ In an app project, no run at all means recording was off, or the app was not sta
 
 ## A send refused by the API
 
-A try refused by the API shows the API's own error (`<status> <type>: <message>`). A rate limit (429) or overload (529) is retried up to 3 times by itself; a try still failed is counted as failed, never as graded.
+A sample refused by the API shows the API's own error (`<status> <type>: <message>`). A rate limit (429) or overload (529) is retried up to 3 times by itself; a try still failed is counted as failed, never as graded.
 
 ## The human is waited on (exit 7)
 
@@ -43,3 +43,7 @@ Not an error: see `experiments.md`.
 
 A JS server listens on `[::1]`, a Python one often on `127.0.0.1`: both can hold port 2024. The brief prints the address it attached; serve each project on its own port when two run at once.
 
+
+## Marks garbled (`Â·` for `·`)
+
+The bench prints UTF-8, piped or not, so that the block for the human reaches the chat as the page shows it. Windows PowerShell 5.1 reads a pipe in its codepage: set `[Console]::OutputEncoding = [Text.Encoding]::UTF8` in that shell, or `GBENCH_ASCII=1` for plain ASCII marks.

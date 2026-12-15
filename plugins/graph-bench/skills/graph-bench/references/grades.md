@@ -1,6 +1,6 @@
 # Grades: pass or fail stored, counted per node or per lab
 
-Open this to keep your graders' judgments on runs, calls or tries, count them, or gate a prompt change on a tagged set of labs.
+Open this to keep your graders' judgments on runs, calls or samples, count them, or gate a prompt change on a tagged set of labs.
 
 **The bench never grades.** A grader does, most often a script that checks each answer. Which of two versions is better is not a grade: `gbench compare` (`judging.md`). The bench stores what it said and counts it.
 
@@ -10,14 +10,14 @@ Open this to keep your graders' judgments on runs, calls or tries, count them, o
 - `gbench grade -` (or `'@<file>'`) takes many grades, one JSON line each: `{"target","grade","why","by","source"?,"check"?}`. A bad line is named and the others are kept (exit 1). `--by`, `--source` and `--check` on the command fill the lines that lack them.
 - `--check <name>` marks one check of the experiment's rubric; without it the grade is overall. A target `r-<id>` is a reply of a blind read.
 - If the same grader grades the same target and check again, the newer grade is shown, the count says `judged again`, and the earlier one stays in history.
-- A try that failed to send has no answer, and grading it is refused.
+- A sample that failed to send has no answer, and grading it is refused.
 
 Grades show on `show` and in the brief. An experiment counts those filed from its agreement to its end, per grader and check.
 
 ## Rates
 
 - `gbench rates <graph_id> [--by <grader>] [--case <c>] [--version <A>[,<B>]]` counts per node: `n pass / m graded / k calls reached (in r runs)`. Call grades count per call and run grades per run. `--case` takes the run's case (`run --case`, or its input file's name). `--version` takes a commit prefix and compares two at most.
-- `gbench rates --tag <t> [--by <grader>] [--bar <0-1>]` counts per tagged lab: pass / graded / tries of its current variant, with failed sends held apart. It exits 1 when a row is under the bar, not graded, or not sent. It counts overall grades only, never one check's.
+- `gbench rates --tag <t> [--by <grader>] [--bar <0-1>]` counts per tagged lab: pass / graded / samples of its current variant, with failed sends held apart. It exits 1 when a row is under the bar, not graded, or not sent. It counts overall grades only, never one check's.
 
 ## A regression gate on tagged labs
 

@@ -70,7 +70,7 @@ What you write into the records reads the same way:
 
 1. **Install**: run the bench only as `npx -y graph-bench@0.1.12` (the pinned version); never install it globally unless the human asks.
 2. **Keys**: never set or export `ANTHROPIC_API_KEY`, or any `ANTHROPIC_*` variable, in your own shell: Claude Code would bill that key instead of the human's subscription. The bench's own key is `GBENCH_ANTHROPIC_API_KEY`, read from the shell that runs `gbench resend`, and the human sets it. Never write it to a file, print it, or ask for it in chat.
-3. **Spend**: only `gbench resend` costs money. Outside an experiment, only the original's free tries and asks are allowed. Every other send is under an experiment the human agreed to, judging is a subagent's and costs nothing here, and `--agreed` and `--answer` carry the human's words verbatim, never paraphrased or invented. Record what they say unasked too.
+3. **Spend**: only `gbench resend` costs money. Outside an experiment, only the original's free samples and asks are allowed. Every other send is under an experiment the human agreed to, judging is a subagent's and costs nothing here, and `--agreed` and `--answer` carry the human's words verbatim, never paraphrased or invented. Record what they say unasked too.
 4. **The page is the human's**: at your first `gbench` in a project's folder in this conversation, open the address on its `page` line in their browser and give it as a link in chat ([setup.md](references/setup.md), *The page*). Once only, and never from a subagent. Their Pause is lifted (`--continue`) only on their word.
 5. **Recording**: the bench keeps nothing until recording is on. When the brief says `recording: off` and the work needs runs kept, tell the human and ask them to press Record on the page; run `gbench record on` only on their word. They can stop it at any time.
 6. **The contract**: follow the `next:` lines and the exit codes; for a verb's details, run `gbench <verb> --help`, never guess.
@@ -88,7 +88,7 @@ Open a reference only when the work reaches its part:
 - [references/calls.md](references/calls.md): to read a run's model calls, one call, or one block of it, or to find the call that said (or was sent) a text.
 - [references/cost-cache.md](references/cost-cache.md): when asked what a run cost, or why the cache wrote instead of read.
 - [references/labs.md](references/labs.md): to take a call (or a request your app sent) out as files, edit and resend it, compare variants and their answers, or ask a try why.
-- [references/experiments.md](references/experiments.md): before any send beyond the original's free tries: the mandate, versions, who decides, the human's words, the Pause.
+- [references/experiments.md](references/experiments.md): before any send beyond the original's free samples: the mandate, versions, who decides, the human's words, the Pause.
 - [references/judging.md](references/judging.md): to write the rubric, and at the first comparison: the judges' folder, what a judge reads, the numbers.
 - [references/round.md](references/round.md): the checklist, at every round of an experiment.
 - [references/grades.md](references/grades.md): to store pass/fail on runs or calls, count them per node or per lab, or run a tagged set of labs as a regression gate.

@@ -1,18 +1,18 @@
 # Labs: a call as files, resent
 
-Open this to work one model call as text: edit its request, send it, read the replies. Only `resend` costs money (rule 3): read `experiments.md` before any send beyond the original's free tries.
+Open this to work one model call as text: edit its request, send it, read the replies. Only `resend` costs money (rule 3): read `experiments.md` before any send beyond the original's free samples.
 
-A lab is a call taken out to its own folder, its request as plain files, one per block, addressed `lab:<name>`. Each send of the lab's files is a variant, `v:<variant>` (`v:warm-2`), with its tries `v:<variant>/t:<n>` and asks `v:<variant>/t:<n>/ask:<k>`.
+A lab is a call taken out to its own folder, its request as plain files, one per block, addressed `lab:<name>`. Each send of the lab's files is a variant, `v:<variant>` (`v:warm-2`), with its samples `v:<variant>/t:<n>` and asks `v:<variant>/t:<n>/ask:<k>`.
 
 ## The order
 
 1. `gbench lab <graph_id>/<run>/<call> --as <name>`: writes the lab and prints its folder and files, and which files are missing (tools, format, parameters the stream does not carry), to fill from the project's code.
-2. `gbench resend <name>`: sends the original, the files unchanged, `--n` tries (1–20, default 3). The first send checks that the lab matches the recorded call; a mismatch says what is missing. The original's 3 tries and asks are free of any experiment.
+2. `gbench resend <name>`: sends the original, the files unchanged, `--n` samples (1–20, default 3). The first send checks that the lab matches the recorded call; a mismatch says what is missing. The original's 3 samples and asks are free of any experiment.
 3. Edit the files with your own tools, or with `resend --set '<file>.json:<path>=<value>'` or `--patch <file|->`.
 4. `gbench show lab:<name> --diff`: the files against the variant they started from.
 5. `gbench resend <name> --why '<words>'` (or `--why-file <file|->`, out of the shell's quoting): a changed variant, a case of the version those words name (`experiments.md`). `--without '<block>[,<block>]'` sends it without those blocks (a whole turn by its address), the files untouched. `--dry` prints what would be sent and sends nothing.
-6. `gbench show v:<variant>`: its tries. `--diff` against its parent; `--read <path,…>` a mask over the replies, `--varies` only what varies, `--count <regex>`. `--answers` gives each try's answer whole, identical ones grouped (`--json` tries carry `id`, `n`, `text`, `parsed`); `--answers --with v:<other>` sets two variants try by try; `--answers --group '<regex>'` groups tries by the regex's first capture (`--group 'years: (\d+)'`).
-7. `gbench resend v:<variant>/t:<n> --ask '<question>'`: ask a try why it answered so.
+6. `gbench show v:<variant>`: its samples. `--diff` against its parent; `--read <path,…>` a mask over the replies, `--varies` only what varies, `--count <regex>`. `--answers` gives each sample's answer whole, identical ones grouped (`--json` samples carry `id`, `n`, `text`, `parsed`); `--answers --with v:<other>` sets two variants sample by sample; `--answers --group '<regex>'` groups samples by the regex's first capture (`--group 'years: (\d+)'`).
+7. `gbench resend v:<variant>/t:<n> --ask '<question>'`: ask a sample why it answered so.
 
 Other forms: `gbench lab v:<variant> --as <name>` (a lab from a variant's files), `gbench lab --new <name> [--from <call>]` (a lab written by hand). A lab from a failed call has no original; it is sent once its files change.
 
