@@ -32,6 +32,7 @@ Every verb takes `--json`, compact unless `--pretty`. Use it to parse an answer.
 - `'@interrupted'`: threads waiting on a resume.
 - `lab:<name>`; `v:<variant>[/t:<n>[/ask:<k>]]`: a variant, a try, an ask.
 - `'@exp'` | `exp:<n>`: the open experiment, or one by number.
+- `v12`, `original`: a version of it, `v12/<case>` one case's samples; `baseline`; `compare:<n>[/<pair>]`: a comparison, one pair; `tag:<t>`: a tag's labs.
 - `r-<id>`: a reply of a blind read (`judging.md`), for `gbench grade`.
 
 ## Quoting

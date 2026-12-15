@@ -22,7 +22,11 @@ Other forms: `gbench lab v:<variant> --as <name>` (a lab from a variant's files)
 
 ## Tagged labs
 
-`--tag <t>[,<t>]` on any `lab` line tags the lab. `gbench resend --tag <t> [--n <1-20>] [--why '…']` sends each tagged lab's current variant, one lab after another, priced and gated once, one round per lab. Rates per tagged lab, and the regression gate built on it: `grades.md`.
+`--tag <t>[,<t>]` on any `lab` line tags the lab. `gbench resend --tag <t> [--n <1-20>] [--why '…']` sends each tagged lab's current variant, one lab after another, priced and gated once, one round per lab. `--version v12|original` sends each lab's request of that version instead, never what it holds now; without `--tag`, every lab that has it. `--missing` brings each to `--n` samples in all, nothing sent twice.
+
+## A folder of requests
+
+`gbench lab --from-request <folder> --tag <t>`: a lab a `<case>.json`, named after it. The same folder line again with the next requests, `--why '<the version>'` and `--from v7`, the version they were written from: each lab's next request, one version. The original stays the original whichever is sent first. Rates per tagged lab, and the regression gate built on it: `grades.md`.
 
 Next: `experiments.md`; grading the answers, `grades.md`. Flags: `gbench lab --help`, `gbench resend --help`, `gbench show --help`.
 

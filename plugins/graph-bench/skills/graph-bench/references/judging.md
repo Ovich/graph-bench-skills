@@ -37,6 +37,10 @@ The file is `{ "good": [ … ], "judge": "<path>" }`, as in the mandate, whole: 
 
 On the page the human can calibrate on a comparison: 12 of its pairs, blind, as the judges saw them; the answer then says `judge agreement 8/12`. While they calibrate, say nothing of what it found. Their picks stand beside the judges', and a keep may rest on them (`--on human`). Replies in a language they do not read: have a fresh subagent translate both sides, without telling it which version is which, and give them with `gbench compare v12 --translations <file>`; they alone see them.
 
+## Judged outside the bench
+
+Verdicts the human already has, from their own judges: `gbench compare v12 original --import <file>`, a line a pair, `{"a":"v:<variant>/t:<n>","b":"v:<variant>/t:<n>","pick":"a","first":"a","why":"…","judge":"<who>","blind":true}`, grades optional. It is a finished comparison of its own, `imported` on every line: history beside the bench's, never what a keep rests on alone nor what confirms one. Each sample must be its version's; the same file twice is refused. Two lines for one pair, both ways round, give its consistency.
+
 ## The judges' folder
 
 `gbench compare` writes the judges' files under `~/.graph-bench/judges/`, which holds nothing else. If your session asks before it reads or writes there, ask the human **once**, at the first comparison, to allow that folder; without it every judge stops at a prompt. The rule, for their settings (`/permissions`, or `permissions.allow`):
@@ -51,7 +55,7 @@ On the page the human can calibrate on a comparison: 12 of its pairs, blind, as 
 
 The rubric, then pairs: what both replies answer, reply 1, reply 2. Never a version, its prompt or a name.
 
-- **`--replies <file>`** when the reader sees something else than the API gives: a reply in JSON with thinking nobody reads, words and a question the app shows under them. One line a reply: `{"reply":"v:c7-2/t:1","text":"…"}`. One rule for both versions: you are the only one who can see to that.
+- **`--replies <file>`** when the reader sees something else than the API gives: a reply in JSON with thinking nobody reads, words and a question the app shows under them. One line a reply: `{"reply":"v:c7-2/t:1","text":"…"}`. One rule for both versions: you are the only one who can see to that. A reply no reader sees (a lone tool call): `"leftOut":"<why>"` in place of the text; its pair goes, and the verdict says so beside it. Over 1 in 10 of one side left out, there is no verdict.
 - **`--sources <folder>`**, `<case>.txt`, for facts the judge needs. A message that differs between the two versions is kept from it, and the answer counts them: if one holds a fact, give it here.
 
 ## The numbers

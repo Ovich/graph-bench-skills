@@ -30,7 +30,7 @@ The work goes **run → show → lab → experiment → resend → compare → d
 
 ## Is it better?
 
-You never judge your own version, with or without peers: a subagent does, and the bench refuses a decision nobody else judged. Versions are numbered in the order they were first sent, `v1`, `v2`, …, beside `original`: the human sees the same numbers on the page, so use them in chat too, and `gbench show v12` when they name one: it shows the version's newest request, one case of it (`v12` is a version, `v:c7-2` one request of it).
+You never judge your own version, with or without peers: a subagent does, and the bench refuses a decision nobody else judged. Versions are numbered in the order they were first sent, `v1`, `v2`, …, beside `original`: the human sees the same numbers on the page, so use them in chat too, and `gbench show v12` when they name one: the version as the page opens it, `v12/<case>` one case's samples (`v12` is a version, `v:c7-2` one request of it). What the page shows, `show` gives under the same names: `'@exp'`, `compare:<n>`, `baseline` ([experiments.md](references/experiments.md), *Reading*).
 
 Before the human agrees, two references are enough: [judging.md](references/judging.md) for the rubric, [experiments.md](references/experiments.md) for the mandate. The others when the work reaches them.
 

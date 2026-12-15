@@ -44,6 +44,10 @@ Only that settles it: `gbench human --answer` does not.
 
 `gbench wait '@exp' [--for <s>]` returns 0 once nothing waits for them, 7 while it still does, each thing named: a keep or a decision to say yes to, a question, a change of the rubric, a failed confirmation, a calibration under way.
 
+## A model without a price
+
+A send of a model the bench has no price for is refused: ask the human its price, then `gbench experiment --price <model>=<input>/<output>`, dollars a million tokens; it is kept for this project.
+
 ## Flags on your own steps
 
 `gbench experiment --flag out-of-mandate|against-good --why '<why>'`: a step outside the mandate, or a result against what good means.
@@ -58,6 +62,14 @@ The human can press Pause on the page. Then sends exit 7 "paused by the human". 
 
 ## Reading
 
-`gbench show '@exp'` (or `exp:<n>`): the baseline, then a line for each version judged or decided on: its Δ, the decision and what it rests on, how many of its samples a judge has read. `gbench show compare:<n>` has a comparison's pairs, `compare:<n>/<pair>` one of them whole. `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
+What the human sees on the page, you read under the same names, in the same order:
+
+- `gbench show '@exp'` (or `exp:<n>`): the counts (cases, versions, samples, failed, spend; improved, regressed, inconclusive, pilots), the baseline, what waits for the human, then the comparisons and the versions a line each, the newest first. `--rounds` adds every round and the decisions on them, `--rubrics` the rubrics' history (whose, why, what changed, what each judged), `--all` every mark.
+- `gbench show compare:<n>`: the comparison as the page's pane: verdict, the decision on it and who took it, the peers, the diff, both grades by criterion, the checks, how sure, then its pairs, the lost first. `compare:<n>/<pair>`: one pair whole, the human's calibration pick beside the judge's.
+- `gbench show v12`: the version: its head, decision and what it rests on, what it was compared with, its diff against that one (`--diff original|parent|v7` for another), its cases. `gbench show v12/<case>`: that case's samples.
+- `gbench show baseline`: why it is the baseline, its path, its challengers, its weakest criterion.
+- `gbench show tag:<t> [--version v12]`: every sample of the tag's labs, `--out <file>` all of it to a file.
+
+The addresses: `exp:<n>`, `compare:<n>[/<pair>]`, `v12`, `original`, `baseline`, `tag:<t>`, and a request `v:<variant>` (`contract.md`). `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
 
 Flags: `gbench experiment --help`, `gbench decide --help`, `gbench wait --help`.
