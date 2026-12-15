@@ -35,10 +35,12 @@ You never judge your own version, with or without peers: a subagent does, and th
 Before the human agrees, two references are enough: [judging.md](references/judging.md) for the rubric, [experiments.md](references/experiments.md) for the mandate. The others when the work reaches them.
 
 1. Agree with the human on the rubric and the budget: `gbench experiment`.
-2. One lab per case, 20 or more. With fewer real ones go on, and tell the human that only a clear difference will show: at 12 cases a version truly better in two cases of three is missed about as often as it is seen. Never invent cases to reach 20. Bring the requests in from a folder, `<case>.json` each, the original first, then each version, and send one sample a case:
+2. One lab per case, 20 or more. With fewer real ones go on, and tell the human that only a clear difference will show: at 12 cases a version truly better in two cases of three is missed about as often as it is seen. Never invent cases to reach 20. Bring the requests in from a folder, `<case>.json` each, the original first, then each version, and send one sample a case of each:
    `gbench lab --from-request <folder> --tag <t>`
-   `gbench lab --from-request <folder> --tag <t> --why '<the change itself, at most 60 characters>' --from v2`, the version it was written from
-   `gbench resend --tag <t> --n 1`
+   `gbench lab --from-request <folder> --tag <t> --why '<the change itself, at most 60 characters>' --from original`, or `--from v2`: the version it was written from
+   `gbench resend --tag <t> --n 1` sends each lab's newest request, the version just brought in, and only that
+   `gbench resend --tag <t> --version original --n 1` sends the original, once, for the pilot to read it
+   `--dry` first names the requests a line would send.
 3. **A pilot, at once:** one judge, one sample a case, a direction and no verdict. `gbench compare v12 --pairs 1`, against the baseline, or `gbench compare v12 v11 --pairs 1` to see whether the last change itself helped. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans: improved, regressed or even.
 4. `gbench decide v12 go-on|drop '<reason>'`. `go-on` is printed as continue. Drop on a pilot only for a fault you can name; else draw more: a good but slight version leans regressed in one pilot of three. Improved, but not at what it was for: the criterion it was for decides, not the verdict; continue only if what else it gained is worth keeping. More samples only for what continues, and for the original once, each by its name: `gbench resend --tag <t> --version v12 --n 3 --missing`. Without `--version` a tag sends what its labs hold now: the newest version, not the one you mean.
 5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the verdict: improved, regressed or inconclusive.
