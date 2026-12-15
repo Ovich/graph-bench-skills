@@ -20,7 +20,7 @@ Open this to write the rubric, and at the first comparison of an experiment. The
 - **`judge`, optional:** a file of the project's own instructions: who reads, what they must know of the product. Not what you changed, nor what you hope for.
 - The scale is the bench's, 1 to 10, the same for every project: 10 fully met, 8 one small thing, 6 does the job, 4 a clear fault, 2 not met.
 
-Draft it from the human's words, show it to them, record their yes. Then check the judge before you trust it: `gbench compare original original`, two fresh judges. Judge self-agreement should be about 70 %; position and length bias near 50 %, which is none. If not, reword the rubric.
+Draft it from the human's words, show it to them, record their yes. Then run a self-check before you trust the judge: `gbench compare original original`, two fresh judges. The self-check should be about 70 %; position and length bias near 50 %, which is none. If not, reword the rubric.
 
 ### When it changes
 
@@ -33,9 +33,9 @@ The file is `{ "good": [ … ], "judge": "<path>" }`, as in the mandate, whole: 
 
 `good` in one sentence is no rubric: no judge can grade by it, and a keep is then the human's alone. Propose criteria.
 
-## Their own judgment
+## Calibration
 
-On the page the human can judge a comparison themselves, blind, 12 pairs. While they do, say nothing of what it found. Their picks stand beside the judges', and a keep may rest on them (`--on human`). Replies in a language they do not read: have a fresh subagent translate both sides, without telling it which version is which, and give them with `gbench compare v12 --translations <file>`; they alone see them.
+On the page the human can calibrate on a comparison: 12 of its pairs, blind, as the judges saw them; the answer then says `judge agreement 8/12`. While they calibrate, say nothing of what it found. Their picks stand beside the judges', and a keep may rest on them (`--on human`). Replies in a language they do not read: have a fresh subagent translate both sides, without telling it which version is which, and give them with `gbench compare v12 --translations <file>`; they alone see them.
 
 ## The judges' folder
 
