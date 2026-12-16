@@ -65,7 +65,7 @@ The human can press Pause on the page. Then sends exit 7 "paused by the human". 
 What the human sees on the page, you read under the same names, in the same order:
 
 - `gbench show '@exp'` (or `exp:<n>`): the counts (cases, versions, samples, failed, spend; improved, regressed, inconclusive, pilots), the baseline, what waits for the human, then the comparisons and the versions a line each, the newest first. `--rounds` adds every round and the decisions on them, `--rubrics` the rubrics' history (whose, why, what changed, what each judged), `--all` every mark.
-- `gbench show compare:<n>`: the comparison as the page's pane: verdict, the decision on it and who took it, the peers, the diff, both grades by criterion, the checks, how sure, then its pairs, the lost first. `compare:<n>/<pair>`: one pair whole, the human's calibration pick beside the judge's.
+- `gbench show compare:<n>`: the comparison as the page's pane: verdict, the decision on it and who took it, the peers, the diff, both grades by criterion, the checks, how sure, then its pairs by case, the worse case first, with the shared cases that gave no pick and why. `compare:<n>/<pair>`: one pair whole, the human's calibration pick beside the judge's.
 - `gbench show v12`: the version: its head, decision and what it rests on, what it was compared with, its diff against that one (`--diff original|parent|v7` for another), its cases. `gbench show v12/<case>`: that case's samples.
 - `gbench show baseline`: why it is the baseline, its path, its challengers, its weakest criterion.
 - `gbench show tag:<t> [--version v12]`: every sample of the tag's labs, `--out <file>` all of it to a file.
