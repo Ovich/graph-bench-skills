@@ -7,10 +7,21 @@ An experiment is a question asked over one or more labs, its sends counted again
 ## Starting an experiment
 
 1. The question: one sentence on what is to improve, agreed in the chat. No command yet.
-2. The cases: record or import their labs first, outside any experiment (free first sends), the tuning ones under one tag, the held-out ones under another. Then the draft, created with them: `gbench experiment "<question>" --cases tag:<tag> --held tag:<tag> --why '<why>'` (`exp:N (draft)`). One draft at a time; it may exist while another runs. The cases are information for the person, not a choice; there is no baseline to name: it is these cases' current requests.
-3. Fill the rest, any order, each replacing the last, each with a one-line `--why`: `--rubric <file>` (`judging.md`), `--budget <dollars>`, `--involve '<mode>'`. Or, the shortest way, all in one file kept in the repo, re-sent whole: `--setup <file>` (format in `gbench experiment --help`). Fewer than 20 cases is warned, not refused. Every answer says what is missing and ends with one `next:`.
-4. Show the person the draft: `gbench show '@draft' --md`, pasted as it is. Their one yes covers rubric and mandate: `gbench experiment --agreed '<their words>'`. Refused while a part is missing. The page shows the draft on its own start page, a part at a time (cases, rubric, mandate, start), at the part you touched last.
-   Then, nothing to approve: the baseline drawn (the `next:` line: the cases' current requests, 3 samples a case), then the self-check: `gbench compare baseline baseline`. If it fails, propose a new rubric (`--rubric <file> --why`), their yes, check again. No version goes before it holds.
+2. The cases: record or import their labs first, outside any experiment (free first sends), the tuning ones under one tag, the held-out ones under another.
+3. **One step at a time, on the page.** Never collect every part in chat and fill the draft in one go. The steps go in order, cases, rubric, mandate, start; only the open step's command is accepted:
+   - cases: `gbench experiment "<question>" --cases tag:<tag> [--held tag:<tag>] --why '<why>'` creates the draft (`exp:N (draft)`), one at a time;
+   - rubric: `--rubric <file> --why '<why>'` (`judging.md`);
+   - mandate: `--mandate <file> --why '<why>'`: the budget and when the person is asked;
+   - start: nothing to set; its ok is the yes.
+
+   Set the open step, as often as needed: the page shows the latest. Then ask the person the question the `next:` line gives, about that step on the page, and record their reply, verbatim: `gbench experiment --ok '<their words>'`. It closes the step and opens the next. To change a closed step: `gbench experiment --step <name>`; the steps after it keep their content and ask again for an ok. Fewer than 20 cases is warned, not refused.
+4. The ok on start is the yes. Then, nothing to approve: the baseline drawn (the `next:` line: the cases' current requests, 3 samples a case), then the self-check: `gbench compare baseline baseline`. If it fails, reopen the rubric (`--step rubric`), set it, their ok, check again. No version goes before it holds.
+
+**Words the person reads.** The page shows what you write verbatim, to someone who may never have seen gbench: the question, each `--why`, case and criterion names, questions, anchors, briefs, rules. Write each so it reads cold: plain words, short, one idea, specific; no internal names, ids, tags or jargon (`writer call`, `dev`, `e1`, file names); a number with what it counts.
+   - a case description: `15 writer cases (10 dev, 5 held), one case per post with a writer call` → `15 people's CVs, two jobs each: 10 people to tune on, 5 held out`
+   - a why: `the experience lines are most of the CV's text; the summary is decent now (exp:20)` → `Experience lines are most of the CV; the summary was fixed in experiment 20`
+   - a check: `no I, me, my, je, j', mon, ma, mes` → name `no first person`, rule `Written without I or my, in English or French`
+
 5. Then versions, one after another, all its cases with the same words, as the main page says (*Is it better?*). Edited files are sent lab by lab (`gbench resend <lab> --why '<the version>'`), after `gbench show lab:<lab> --diff` showed nothing else changed; imported requests all at once, `gbench resend --tag <t> --why '<the version>'`.
 6. Have it judged, then decide, by its number:
    `gbench decide v12 go-on|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a pilot is enough for `go-on` (printed as continue) and `drop`; a `keep` needs a whole comparison, a check or the human. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. (`gbench verdict … next` is the old name.)

@@ -52,7 +52,7 @@ Never send a judge's prompt as a lab, and never work out a share by hand. Inconc
 
 ## Writing to the human
 
-Technical and short, in the terms the bench prints. `gbench compare` ends its verdict with a block, *for the human, as it stands*: copy it whole. Where a keep is theirs to say it asks; else it is the result. A rubric's change: old and new side by side, why, the question. A draft: `gbench show '@draft' --md`, pasted whole.
+Technical and short, in the terms the bench prints. `gbench compare` ends its verdict with a block, *for the human, as it stands*: copy it whole. Where a keep is theirs to say it asks; else it is the result. A rubric's change: old and new side by side, why, the question. A draft: one step at a time on its page; ask the question the `next:` line gives, never the whole draft in chat (`experiments.md`).
 
 - Figures and identifiers first; always what did not improve.
 - Never "improved" without the comparison it comes from; no adjectives of your own.
