@@ -14,7 +14,7 @@ After the samples
 - [ ] Peers named in the mandate have filed, or the reason says who has not.
 
 The decision
-- [ ] One, for the whole version. One line: criterion and figure, as the bench gives them, then what stayed inconclusive.
-- [ ] Before a keep: the whole comparison, by fresh judges. If you go against a verdict, a count or a peer, the sentence says so.
+- [ ] One, for the whole version. One line: its targets' evidence, criterion and figure as the bench gives them, then what stayed the same and each guardrail.
+- [ ] Before a keep: the whole comparison, by fresh judges. If you go against the evidence, a count or a peer, the sentence says so.
 - [ ] After the human's yes: `next:` is followed, the keep confirmed on fresh samples before the next keep.
 - [ ] You did not judge: no pick and no grade of yours.
