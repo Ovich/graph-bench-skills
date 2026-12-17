@@ -6,19 +6,17 @@ An experiment is a question asked over one or more labs, its sends counted again
 
 ## Starting an experiment
 
-1. `gbench experiment "<question>"`: a draft, at once (`exp:N (draft)`). One draft at a time; it may exist while another runs.
-2. Fill its parts, any order, each replacing the last, each with a one-line `--why`:
-   `--baseline <lab|tag:<tag>|v:<variant>>` (named, never `original`), `--cases <n> --held <n>`, `--rubric <file>` (`judging.md`), `--budget <dollars>`, `--involve '<mode>'`.
-   Baseline not yet recorded: send or import its labs first (outside the experiment), then `--baseline`.
-   Or all in one file kept in the repo, re-sent whole: `--setup <file>` (format in `gbench experiment --help`). Every answer says what is missing and ends with one `next:`.
-3. Show the person the draft: `gbench show '@draft' --md`, pasted as it is. Their yes: `gbench experiment --agreed '<their words>'`. Refused while a part is missing.
-4. Draw the baseline (the `next:` line), then the self-check: `gbench compare baseline baseline`. If it fails, propose a new rubric (`--rubric <file> --why`), their yes, check again. No version goes before it holds.
+1. The question: one sentence on what is to improve, agreed in the chat. No command yet.
+2. The cases: record or import their labs first, outside any experiment (free first sends), the tuning ones under one tag, the held-out ones under another. Then the draft, created with them: `gbench experiment "<question>" --cases tag:<tag> --held tag:<tag> --why '<why>'` (`exp:N (draft)`). One draft at a time; it may exist while another runs. The cases are information for the person, not a choice; there is no baseline to name: it is these cases' current requests.
+3. Fill the rest, any order, each replacing the last, each with a one-line `--why`: `--rubric <file>` (`judging.md`), `--budget <dollars>`, `--involve '<mode>'`. Or all in one file kept in the repo, re-sent whole: `--setup <file>` (format in `gbench experiment --help`). Every answer says what is missing and ends with one `next:`.
+4. Show the person the draft: `gbench show '@draft' --md`, pasted as it is. Their one yes covers rubric and mandate: `gbench experiment --agreed '<their words>'`. Refused while a part is missing. The page shows the draft on its own start page, a part at a time (cases, rubric, mandate, start), at the part you touched last.
+   Then, nothing to approve: the baseline drawn (the `next:` line: the cases' current requests, 3 samples a case), then the self-check: `gbench compare baseline baseline`. If it fails, propose a new rubric (`--rubric <file> --why`), their yes, check again. No version goes before it holds.
 5. Then versions, one after another, all its cases with the same words, as the main page says (*Is it better?*). Edited files are sent lab by lab (`gbench resend <lab> --why '<the version>'`), after `gbench show lab:<lab> --diff` showed nothing else changed; imported requests all at once, `gbench resend --tag <t> --why '<the version>'`.
 6. Have it judged, then decide, by its number:
    `gbench decide v12 go-on|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a pilot is enough for `go-on` (printed as continue) and `drop`; a `keep` needs a whole comparison, a check or the human. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. (`gbench verdict … next` is the old name.)
 7. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
 
-**The baseline** is what new versions are compared with: the draft's, until a confirmed keep names another, or you do: `gbench experiment --baseline v12`. With a draft beside the running one, a flag that fits both needs the address: `gbench experiment exp:N --baseline v12`.
+**The baseline** is what new versions are compared with: the cases' current requests, until a confirmed keep names another, or you do on the running experiment: `gbench experiment --baseline v12`. With a draft beside the running one, a flag that fits both needs the address: `gbench experiment exp:N --rubric <file>`.
 
 **What the next version starts from.** A lab's files go on from its last send, a dropped version included (the send then says `starts from v:…, dropped`). To go on from another version, open a lab on it: `gbench lab v:<variant> --as <name>`, edit, `gbench resend <name> --why '<the version>'`; its original is `v:<variant>`.
 
