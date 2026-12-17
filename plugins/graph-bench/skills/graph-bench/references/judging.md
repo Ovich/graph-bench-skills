@@ -4,23 +4,25 @@ Open this to write the rubric, and at the first comparison of an experiment. The
 
 ## The rubric
 
-`good` in the mandate, what the human agrees to:
+The comparisons' rubric, numbered 1, 2… as it changes; each comparison names the one it was judged by. The file, set on the draft with `--rubric <file> --why`:
 
 ```json
-"good": [
-  { "name": "facts", "asks": "Is every fact the human gave there, as given?" },
-  { "name": "clear", "asks": "Is it understood on one reading?" },
-  { "name": "length", "passes_when": "at most 120 words", "by": "script" }
-],
-"judge": "judges/editor.md"
+{
+  "judged": [
+    { "name": "facts", "asks": "Is every fact the human gave there, as given?" },
+    { "name": "clear", "asks": "Is it understood on one reading?" }
+  ],
+  "checks": [{ "name": "length", "passes_when": "at most 120 words" }],
+  "judge": "judges/editor.md"
+}
 ```
 
 - **2 to 5 criteria for the judge,** each one question asked of **one reply, read alone**. Not "shorter than today's": no judge sees today's. If three things matter, ask three.
-- **What code can tell is a script's** (`by: "script"`): pass or fail, filed with `gbench grade` (`grades.md`). Judges do not see it, so a version that breaks it can still win the picks: ask the judge too about what must be right, or read the check beside the verdict before you decide.
+- **What code can tell is a script's** (`checks`), any number: pass or fail, filed with `gbench grade` (`grades.md`). Judges do not see it, so a version that breaks it can still win the picks: ask the judge too about what must be right, or read the check beside the verdict before you decide.
 - **`judge`, optional:** a file of the project's own instructions: who reads, what they must know of the product. Not what you changed, nor what you hope for.
 - The scale is the bench's, 1 to 10, the same for every project: 10 fully met, 8 one small thing, 6 does the job, 4 a clear fault, 2 not met.
 
-Draft it from the human's words, show it to them, record their yes. Then run a self-check before you trust the judge: `gbench compare original original`, a version against itself, two fresh judges. Its win rate should be near 50 %, the judge favouring no side; its consistency, the same pick when a pair is shown both ways round, 70 to 90 % as is usual; position and length bias near 50 %, which is none. If not, reword the rubric.
+Draft it from the human's words; it is agreed with the draft. Then the self-check, before any version: `gbench compare baseline baseline`, the baseline against itself, fresh judges, one a file, as the tool says. Its win rate should be near 50 %, the judge favouring no side; its consistency, the same pick when a pair is shown both ways round, 70 to 90 % as is usual; position and length bias near 50 %, which is none. If not, reword the rubric.
 
 ### When it changes
 
@@ -29,13 +31,21 @@ The rubric is the human's. It changes in two ways and no third:
 - **They ask for it:** `gbench experiment --rubric <file> --agreed '<their words>'`. It holds at once, no second yes. If you had to interpret what they said, show them the criterion first.
 - **You propose it:** `gbench experiment --rubric <file> --why '<why>'`. Nothing changes and nothing stops before their yes. Show them old and new side by side in the chat, as the answer prints them, with your reason; then `gbench experiment --agreed '<their words>'`, or `--rubric keep --agreed '<their words>'` for their no.
 
-The file is `{ "good": [ … ], "judge": "<path>" }`, as in the mandate, whole: what it leaves out is dropped. A comparison already with its judges ends under the rubric it began with. `gbench compare --again` has the same samples judged by the new one, by fresh judges, nothing sent; never set its grades against the ones before. A keep, and what confirms it, rest on the rubric in force: judge again first, it costs no send.
+The file is the same, whole: what it leaves out is dropped. A comparison already with its judges ends under the rubric it began with. `gbench compare --again` has the same samples judged by the new one, by fresh judges, nothing sent; never set its grades against the ones before. A keep, and what confirms it, rest on the rubric in force: judge again first, it costs no send.
 
-`good` in one sentence is no rubric: no judge can grade by it, and a keep is then the human's alone. Propose criteria.
+A rubric for the next experiment is its draft's: `gbench experiment "<question>"`, then `--rubric <file> --why` on it, while the other runs.
 
-## Calibration
+## Correcting the judges
 
-On the page the human can calibrate on a comparison: one pair a case, blind, as the judges saw them (21 cases, `Calibrate: 21 pairs`); the answer then says `judge agreement 15/21`. While they calibrate, say nothing of what it found. Their picks stand beside the judges', and a keep may rest on them (`--on human`). Replies in a language they do not read: have a fresh subagent translate both sides, without telling it which version is which, and give them with `gbench compare v12 --translations <file>`; they alone see them.
+On the page the human can correct the judges on a comparison (`correct the judges`): 18 pairs, blind, as the judges saw them, mostly close calls (judges split, a pick against its own grades, grades within 1) and 4 clear ones; all of them when fewer. While they judge, say nothing of what it found. Their picks stand beside the judges', never in a judge's file, and a keep may rest on them (`--on human`). Replies in a language they do not read: have a fresh subagent translate both sides, without telling it which version is which, and give them with `gbench compare v12 --translations <file>`; they alone see them.
+
+The loop, when they finished and picked otherwise somewhere (`next:` leads it):
+
+1. `gbench show compare:<n> --disagreements`: only the pairs the judge picked otherwise, both replies whole, both picks and whys, the grades, the facts; then where the judge fails: the longer reply, the one shown first, a criterion graded against their pick.
+2. Propose the revision that fixes that failure, in the rubric or the judges' brief: `gbench experiment --rubric <file> --why '<why>'`. Theirs to approve.
+3. On their yes: `gbench compare v12 original --again`, the same pairs by the new rubric; it says the agreement under both (`8/18 under rubric 1, 13/18 under rubric 2`).
+
+Under 2/3 agreement on decided pairs the verdict says `judges not trusted on this rubric yet`: revise the rubric before a keep rests on it. A warning, not a lock.
 
 ## Judged outside the bench
 

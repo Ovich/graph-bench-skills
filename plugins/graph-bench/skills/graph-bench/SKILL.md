@@ -32,7 +32,7 @@ The work goes **run → show → lab → experiment → resend → compare → d
 
 You never judge your own version, with or without peers: a subagent does, and the bench refuses a decision nobody else judged. Versions are numbered in the order they were first sent, `v1`, `v2`, …, beside `original`: the human sees the same numbers on the page, so use them in chat too, and `gbench show v12` when they name one: the version as the page opens it, `v12/<case>` one case's samples (`v12` is a version, `v:c7-2` one request of it). What the page shows, `show` gives under the same names: `'@exp'`, `compare:<n>`, `baseline` ([experiments.md](references/experiments.md), *Reading*).
 
-Before the human agrees, two references are enough: [judging.md](references/judging.md) for the rubric, [experiments.md](references/experiments.md) for the mandate. The others when the work reaches them.
+Before the human agrees, two references are enough: [judging.md](references/judging.md) for the rubric, [experiments.md](references/experiments.md) for starting the experiment (a draft, its parts, their yes, the self-check). The others when the work reaches them.
 
 1. Agree with the human on the rubric and the budget: `gbench experiment`.
 2. One lab per case, 20 or more. With fewer real ones go on, and tell the human that only a clear difference will show: at 12 cases a version truly better in two cases of three is missed about as often as it is seen. Never invent cases to reach 20. Bring the requests in from a folder, `<case>.json` each, the original first, then each version, and send one sample a case of each:
@@ -52,7 +52,7 @@ Never send a judge's prompt as a lab, and never work out a share by hand. Inconc
 
 ## Writing to the human
 
-Technical and short, in the terms the bench prints. `gbench compare` ends its verdict with a block, *for the human, as it stands*: copy it whole. Where a keep is theirs to say it asks; else it is the result. A rubric's change: old and new side by side, why, the question. A mandate: the criteria with what each asks, the budget, the mode.
+Technical and short, in the terms the bench prints. `gbench compare` ends its verdict with a block, *for the human, as it stands*: copy it whole. Where a keep is theirs to say it asks; else it is the result. A rubric's change: old and new side by side, why, the question. A draft: `gbench show '@draft' --md`, pasted whole.
 
 - Figures and identifiers first; always what did not improve.
 - Never "improved" without the comparison it comes from; no adjectives of your own.
@@ -91,7 +91,7 @@ Open a reference only when the work reaches its part:
 - [references/cost-cache.md](references/cost-cache.md): when asked what a run cost, or why the cache wrote instead of read.
 - [references/labs.md](references/labs.md): to take a call (or a request your app sent) out as files, edit and resend it, compare variants and their answers, or ask a try why.
 - [references/experiments.md](references/experiments.md): before any send beyond the original's free samples: the mandate, versions, who decides, the human's words, the Pause.
-- [references/judging.md](references/judging.md): to write the rubric, and at the first comparison: the judges' folder, what a judge reads, the numbers.
+- [references/judging.md](references/judging.md): to write the rubric, and at the first comparison: the judges' folder, what a judge reads, the numbers; when the human corrected the judges.
 - [references/round.md](references/round.md): the checklist, at every round of an experiment.
 - [references/grades.md](references/grades.md): to store pass/fail on runs or calls, count them per node or per lab, or run a tagged set of labs as a regression gate.
 - [references/contract.md](references/contract.md): exit codes, `--json`, `next:` lines, addresses, quoting `@` in PowerShell.
