@@ -67,6 +67,7 @@ The rubric, then pairs: what both replies answer, reply 1, reply 2. Never a vers
 
 - **`--replies <file>`** when the reader sees something else than the API gives: a reply in JSON with thinking nobody reads, words and a question the app shows under them. One line a reply: `{"reply":"v:c7-2/t:1","text":"…"}`. One rule for both versions: you are the only one who can see to that. A reply no reader sees (a lone tool call): `"leftOut":"<why>"` in place of the text; its pair goes, and the verdict says so beside it. Over 1 in 10 of one side left out, there is no verdict.
 - **`--sources <folder>`**, `<case>.txt`, for facts the judge needs. A message that differs between the two versions is kept from it, and the answer counts them: if one holds a fact, give it here.
+- **Forgot one?** Run the same line again with it: a comparison no judge has picked on yet is drawn again under its number, its old files removed. One with picks stays as it was. `--fresh` reads the sources the last comparison read; its replies it cannot, so it asks for `--replies` again, your file covering the new samples too.
 
 ## The numbers
 
