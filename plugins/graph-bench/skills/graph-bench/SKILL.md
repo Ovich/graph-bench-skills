@@ -5,7 +5,7 @@ description: Use when working on a LangGraph project, served by an Agent Server 
 
 # graph-bench
 
-graph-bench is a local bench for LangGraph projects. It attaches to a running Agent Server by URL, runs its graphs, records every model call, prices it and reads its cache, and lets you work one call as text. Its experiments make prompt work eval-driven: a change is kept only when fresh judges and checks, under the human's rubric, show it better on the project's own cases. An app that runs its graphs in its own process, with no Agent Server, is an **app project**: its calls are captured there. You drive it with the `gbench` CLI; the human watches the same work on a read-only page.
+graph-bench is a local bench for eval-driven development of LangGraph apps: it traces every graph run down to each model call, and measures prompt changes in experiments. It attaches to a running Agent Server by URL, runs its graphs, records every model call, prices it and reads its cache, and lets you work one call as text. Its experiments make prompt work eval-driven: a change is kept only when fresh judges and checks, under the human's rubric, show it better on the project's own cases. An app that runs its graphs in its own process, with no Agent Server, is an **app project**: its calls are captured there. You drive it with the `gbench` CLI; the human watches the same work on a read-only page.
 
 ## The command
 
