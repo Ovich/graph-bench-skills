@@ -12,13 +12,21 @@ The comparisons' rubric, numbered 1, 2… as it changes; each comparison names t
     { "name": "facts", "asks": "Is every fact the human gave there, as given?" },
     { "name": "clear", "asks": "Is it understood on one reading?" }
   ],
-  "checks": [{ "name": "length", "passes_when": "at most 120 words" }],
+  "checks": [
+    { "name": "length", "passes_when": "45 to 120 words", "script": "words 45-120" },
+    { "name": "numbers", "passes_when": "every number is in the sources", "script": "numbers-in-sources" }
+  ],
   "judge": "judges/editor.md"
 }
 ```
 
 - **2 to 5 criteria for the judge,** each one question asked of **one reply, read alone**. Not "shorter than today's": no judge sees today's. If three things matter, ask three.
-- **What code can tell is a script's** (`checks`), any number: pass or fail, filed with `gbench grade` (`grades.md`). Judges do not see it, so a version that breaks it can still win the picks: ask the judge too about what must be right, or read the check beside the verdict before you decide.
+- **What code can tell is a script's** (`checks`), any number: pass or fail. Judges do not see it, so a version that breaks it can still win the picks: make it a gate, or read it beside the verdict before you decide.
+  - **`"script"`: the bench runs it** on both sides of every pair as it draws a comparison, and the verdict says each side's pass rate, `length 27/30 vs 21/30`. Built-ins: `words <min>-<max>` (either end may be left open), `numbers-in-sources` (every number of the reply is in the case's sources; `numbers-in-sources ignore <regex>` skips the numbers it matches). It is a plain check, never a gate.
+  - **A project's own:** `<name>`, the file `checks/<name>.mjs` in the project's folder of the bench's home (`~/.graph-bench/projects/<id>/`), never the project's repository. Its default export takes `{ reply, sources, case, arg }` and returns `{ pass, why }`. `reply` is what the judges read (the `--replies` text when the comparison has it); `sources` is the case's `--sources` text and the messages both sides were sent; `arg` is what follows the name in the rubric. No network, no import of the project's code. A comparison records each script's hash.
+  - **Try it first:** `gbench compare v7 --checks-only [--replies <file>] [--sources <folder>]` runs the scripts on the samples a comparison would read: each side's pass rate and failing examples, no judge, nothing recorded.
+  - **No `"script"`:** you run it, and file it with `gbench grade` (`grades.md`).
+- **`"gate": true`, on any criterion or check:** the winner must not be worse on it. Paired by case, a side is worse on a gate when its cases go down clearly more often than up (a sign test at 5 %); a winner worse on a gate is no verdict, "inconclusive because the winner is worse on a gate". A gate nothing could be read for (no sources) is "not checked", never passed. Gate what must not regress, such as fact accuracy or a format; the rest is what the change tries to improve. A judged gate is graded by the same judge as the other criteria.
 - **`judge`, optional:** a file of the project's own instructions: who reads, what they must know of the product. Not what you changed, nor what you hope for.
 - The scale is the bench's, 1 to 10, the same for every project: 10 fully met, 8 one small thing, 6 does the job, 4 a clear fault, 2 not met.
 
