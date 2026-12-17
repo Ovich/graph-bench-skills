@@ -9,12 +9,12 @@ graph-bench is a local bench for LangGraph projects. It attaches to a running Ag
 
 ## The command
 
-Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.12 …`. Node is all it needs. `gbench --version` says which bench answers; `gbench --help` lists the verbs, the exit codes and the environment it reads.
+Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.13 …`. Node is all it needs. `gbench --version` says which bench answers; `gbench --help` lists the verbs, the exit codes and the environment it reads.
 
 The first call, from the project's folder:
 
 ```sh
-npx -y graph-bench@0.1.12 http://localhost:2024
+npx -y graph-bench@0.1.13 http://localhost:2024
 ```
 
 It starts (or joins) this folder's instance, attaches the server, prints the page's address (`http://localhost:<port>/`, the same on every start unless another program took its port) and the brief: the servers, their graphs, whether the bench records, what happened since the last brief, and a `next:` line. In an app project (no `langgraph.json`), run it bare, without a URL, and read [references/app-projects.md](references/app-projects.md).
@@ -42,7 +42,7 @@ Before the human agrees, two references are enough: [judging.md](references/judg
    `gbench resend --tag <t> --version original --n 1` sends the original, once, for the pilot to read it
    `--dry` first names the requests a line would send.
 3. **A pilot, at once:** one judge, one sample a case, a direction and no verdict. `gbench compare v12 --pairs 1`, against the baseline, or `gbench compare v12 v11 --pairs 1` to see whether the last change itself helped. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans: improved, regressed or even.
-4. `gbench decide v12 go-on|drop '<reason>'`. `go-on` is printed as continue. Drop on a pilot only for a fault you can name; else draw more: a good but slight version leans regressed in one pilot of three. Improved, but not at what it was for: the criterion it was for decides, not the verdict; continue only if what else it gained is worth keeping. More samples only for what continues, and for the original once, each by its name: `gbench resend --tag <t> --version v12 --n 3 --missing`. Without `--version` a tag sends what its labs hold now: the newest version, not the one you mean.
+4. `gbench decide v12 continue|drop '<reason>'`. Drop on a pilot only for a fault you can name; else draw more: a good but slight version leans regressed in one pilot of three. Improved, but not at what it was for: the criterion it was for decides, not the verdict; continue only if what else it gained is worth keeping. More samples only for what continues, and for the original once, each by its name: `gbench resend --tag <t> --version v12 --n 3 --missing`. Without `--version` a tag sends what its labs hold now: the newest version, not the one you mean.
 5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the verdict: improved, regressed or inconclusive.
 6. **A keep is the human's.** Send them the block that answer ends with, as it stands (*Writing to the human*). On their yes, in one step: `gbench decide v12 keep '<reason>' --agreed '<their words>'`. It is then the baseline. Follow `next:` at once: it is unconfirmed until it and the version it was kept over are drawn again and compared on fresh samples. No other version is kept before that, or before the human says so. Failed confirmation: show the human, who keeps it or goes back.
 
@@ -70,7 +70,7 @@ What you write into the records reads the same way:
 
 ## The rules
 
-1. **Install**: run the bench only as `npx -y graph-bench@0.1.12` (the pinned version); never install it globally unless the human asks.
+1. **Install**: run the bench only as `npx -y graph-bench@0.1.13` (the pinned version); never install it globally unless the human asks.
 2. **Keys**: never set or export `ANTHROPIC_API_KEY`, or any `ANTHROPIC_*` variable, in your own shell: Claude Code would bill that key instead of the human's subscription. The bench's own key is `GBENCH_ANTHROPIC_API_KEY`, read from the shell that runs `gbench resend`, and the human sets it. Never write it to a file, print it, or ask for it in chat.
 3. **Spend**: only `gbench resend` costs money. Outside an experiment, only the original's free samples and asks are allowed. Every other send is under an experiment the human agreed to, judging is a subagent's and costs nothing here, and `--agreed` and `--answer` carry the human's words verbatim, never paraphrased or invented. Record what they say unasked too.
 4. **The page is the human's**: at your first `gbench` in a project's folder in this conversation, open the address on its `page` line in their browser and give it as a link in chat ([setup.md](references/setup.md), *The page*). Once only, and never from a subagent. Their Pause is lifted (`--continue`) only on their word.
