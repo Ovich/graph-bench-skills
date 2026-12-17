@@ -41,21 +41,21 @@ Before the human agrees, two references are enough: [judging.md](references/judg
    `gbench resend --tag <t> --n 1` sends each lab's newest request, the version just brought in, and only that
    `gbench resend --tag <t> --version original --n 1` sends the original, once, for the pilot to read it
    `--dry` first names the requests a line would send.
-3. **A pilot, at once:** one judge, one sample a case, a direction and no verdict. `gbench compare v12 --pairs 1`, against the baseline, or `gbench compare v12 v11 --pairs 1` to see whether the last change itself helped. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans: improved, regressed or even.
-4. `gbench decide v12 continue|drop '<reason>'`. Drop on a pilot only for a fault you can name; else draw more: a good but slight version leans regressed in one pilot of three. Improved, but not at what it was for: the criterion it was for decides, not the verdict; continue only if what else it gained is worth keeping. More samples only for what continues, and for the original once, each by its name: `gbench resend --tag <t> --version v12 --n 3 --missing`. Without `--version` a tag sends what its labs hold now: the newest version, not the one you mean.
-5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the verdict: improved, regressed or inconclusive.
+3. **A pilot, at once:** one judge, one sample a case, a direction per criterion and nothing to keep on. `gbench compare v12 --pairs 1`, against the baseline, or `gbench compare v12 v11 --pairs 1` to see whether the last change itself helped. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans on each criterion, its targets first: `pilot, better on clear · same on plain`.
+4. `gbench decide v12 continue|drop '<reason>'`. Drop on a pilot only for a fault you can name; else draw more: a good but slight version leans worse in one pilot of three. Better, but not on its targets: its targets decide; continue only if what else it gained is worth keeping. More samples only for what continues, and for the original once, each by its name: `gbench resend --tag <t> --version v12 --n 3 --missing`. Without `--version` a tag sends what its labs hold now: the newest version, not the one you mean.
+5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the evidence per criterion, the version's `--targets` first (`experiments.md`): `better on clear 68 % (55–79) · same on plain · guardrails held`. Better or worse on a criterion only when its 95 % CI leaves 50; no overall winner.
 6. **A keep is the human's.** Send them the block that answer ends with, as it stands (*Writing to the human*). On their yes, in one step: `gbench decide v12 keep '<reason>' --agreed '<their words>'`. It is then the baseline. Follow `next:` at once: it is unconfirmed until it and the version it was kept over are drawn again and compared on fresh samples. No other version is kept before that, or before the human says so. Failed confirmation: show the human, who keeps it or goes back.
 
 **Your judge** is one `graph-bench:judge` you start at the first version and keep: send it each new line (resume it, or message it). Start another in its place after three files, when a keep changes the baseline, and when the rubric changes. Where a subagent cannot be resumed, start a fresh one each time; nothing else changes. Where `graph-bench:judge` does not exist, take any fresh agent: the file tells it all. It never judges a whole comparison: it has met the baseline.
 
-Never send a judge's prompt as a lab, and never work out a share by hand. Inconclusive is an answer: `gbench show compare:<n>` says what to fix, the lost pairs first.
+Never send a judge's prompt as a lab, and never work out a share by hand. The same on a target is an answer: `gbench show compare:<n>` says what to fix, the worse pairs first.
 
 ## Writing to the human
 
-Technical and short, in the terms the bench prints. `gbench compare` ends its verdict with a block, *for the human, as it stands*: copy it whole. Where a keep is theirs to say it asks; else it is the result. A rubric's change: old and new side by side, why, the question. A draft: one step at a time on its page; ask the question the `next:` line gives, never the whole draft in chat (`experiments.md`).
+Technical and short, in the terms the bench prints. `gbench compare` ends its evidence with a block, *for the human, as it stands*: copy it whole. Where a keep is theirs to say it asks; else it is the result. A rubric's change: old and new side by side, why, the question. A draft: one step at a time on its page; ask the question the `next:` line gives, never the whole draft in chat (`experiments.md`).
 
-- Figures and identifiers first; always what did not improve.
-- Never "improved" without the comparison it comes from; no adjectives of your own.
+- Figures and identifiers first; always what was not better.
+- Never "better" without the criterion and the comparison it comes from; no adjectives of your own.
 - One question a message. Another language if they write in it, the terms unchanged.
 - Say what a term means once, the first time it decides something: unconfirmed, its win may be partly luck.
 
@@ -64,9 +64,9 @@ What you write into the records reads the same way:
 | | not | but |
 |---|---|---|
 | `--why`, the change itself, at most 60 characters | "Make the dates easier to read by listing them" | "dates as list, 1 line/stop" |
-| `decide`'s reason, criterion and figure | "it reads much better now" | "no closed door +1.5; rest inconclusive" |
-| between steps | "This looks promising, let me try a few more" | "pilot leans improved, n=21; +2 samples/case" |
-| a judge's `why`, the fact that decided; the bench asks it so | "Reply 1 is clearer and more helpful" | "1: timed stops; 2: prose, no times" |
+| `decide`'s reason, criterion and figure | "it reads much better now" | "better on no closed door 71 % (58–83); same on the rest" |
+| between steps | "This looks promising, let me try a few more" | "pilot better on clear, n=21; +2 samples/case" |
+| a judge's `why`, per criterion, before its pick; the bench asks it so | "Reply 1 is clearer and more helpful" | `"clear":{"why":"A: timed stops; B: prose, no times","pick":"A"}` |
 
 ## The rules
 
