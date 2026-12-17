@@ -11,15 +11,15 @@ The same for every verb; each verb's `--help` ends on the ones it gives.
 | 0 | done | go on |
 | 1 | failed | read the error the answer gives |
 | 2 | refused | read why; the answer says the form that works |
-| 3 | still running | `gbench wait <graph_id>/<run>` |
+| 3 | still running | a run: `gbench wait <graph_id>/<run>`; `compare` (judges out) and `resend --missing`: the same line again |
 | 4 | no progress | the run stopped moving; read it with `show` |
 | 5 | unreachable | `troubleshooting.md` |
 | 6 | interrupted | `gbench show '@interrupted'`, then `resume` |
-| 7 | waiting on the person | ask them, record their words (`experiments.md`); `gbench wait '@exp'` |
+| 7 | waiting for the human | ask them, record their words (`experiments.md`); `gbench wait '@exp'`. A send the human must allow, and `wait`, exit 7; `show` exits 0 and says `human needed: …` |
 
 ## next: lines
 
-Every answer ends with a `next:` line: the command that comes next, runnable as printed. Follow it unless the person's task says otherwise.
+Every answer ends with a `next:` line: the command that comes next, runnable as printed. Follow it unless the human's task says otherwise.
 
 ## --json
 
@@ -30,8 +30,9 @@ Every verb takes `--json`, compact unless `--pretty`. Use it to parse an answer.
 - `<graph_id>`: a graph. `<graph_id>/<run>`: a run, `r<n>`, its label, or `@last`. `<graph_id>/thread:<id>`: a thread.
 - `<graph_id>/<run>/<call>[:<block>]`: a model call (`0001`…), one block. `:response` and `:system` in place of a block: the answer's text, the system prompt.
 - `'@interrupted'`: threads waiting on a resume.
-- `lab:<name>`; `v:<variant>[/t:<n>[/ask:<k>]]`: a variant, a try, an ask.
+- `lab:<name>`; `v:<variant>[/t:<n>[/ask:<k>]]`: a variant, a sample, an ask.
 - `'@exp'` | `exp:<n>`: the open experiment, or one by number.
+- `v12`, `original`: a version of it, `v12/<case>` one case's samples; `baseline`; `compare:<n>[/<pair>]`: a comparison, one pair; `tag:<t>`: a tag's labs.
 - `r-<id>`: a reply of a blind read (`judging.md`), for `gbench grade`.
 
 ## Quoting

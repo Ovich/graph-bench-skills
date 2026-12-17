@@ -1,6 +1,6 @@
 # graph-bench skills
 
-A Claude Code plugin marketplace with one plugin, `graph-bench`, holding one skill, `graph-bench`, and one agent, `graph-bench:judge`, which marks model replies without knowing which version wrote them. The skill lets a coding agent install and drive [graph-bench](https://www.npmjs.com/package/graph-bench), the local bench for LangGraph projects, served by an Agent Server or run inside an app (runs, model calls, cost, prompt cache, call labs, experiments).
+A Claude Code plugin marketplace with one plugin, `graph-bench`, holding one skill, `graph-bench`, and one agent, `graph-bench:judge`, which judges pairs of model replies without knowing which version wrote them. The skill lets a coding agent install and drive [graph-bench](https://www.npmjs.com/package/graph-bench), the local bench for LangGraph projects, served by an Agent Server or run inside an app (runs, model calls, cost, prompt cache, call labs, experiments).
 
 ## Add it
 

@@ -1,50 +1,56 @@
-# Experiments: the mandate, ideas, verdicts, the person's words, the Pause
+# Experiments: the mandate, versions, decisions, the human's words, the Pause
 
-Open this before any send beyond a lab's baseline tries and asks: every other send is a round of an experiment the person agreed to (rule 3). At each round, reread `round.md`.
+Open this before any send beyond the original's free samples and asks in a lab: every other send is a round of an experiment the human agreed to (rule 3). At each round, reread `round.md`.
 
-An experiment is a question asked over one or more labs, its sends counted against a budget, addressed `'@exp'` (the open one, one per project) or `exp:<n>`. An **idea** is what you try: every changed variant sent with exactly the same `--why`, on one lab or several (its **cases**). A verdict is on the idea. A lab's baseline belongs to none.
+An experiment is a question asked over one or more labs, its sends counted against a budget, addressed `'@exp'` (the open one, one per project) or `exp:<n>`. A **version** is what you try: every request sent with exactly the same `--why`, on one lab or several (its **cases**). A decision is on the version. The requests as recorded, sent without a `--why`, are the **original**.
 
-## The order
+## Starting an experiment
 
-1. Write the mandate as a JSON file: the rubric (`judging.md`), the paths to read in the replies, the budget, how the person is involved, peers if any. `gbench experiment --help` shows the fields and an example.
-2. `gbench experiment "<question>" --mandate <file>`: proposed. Try the rubric on the baselines (`judging.md`), show the mandate to the person in chat and ask.
-3. They agree: `gbench experiment --agreed '<their words>'`. Nothing changed is sent before.
-4. Send each lab's baseline first, its files untouched: `gbench resend <lab> --n 5` (more tries later: `gbench resend v:<lab> --n 2`). Then edit the files, check that nothing else changed (`gbench show lab:<lab> --diff`), and send the cases one after another, all with the same words:
-   ```sh
-   gbench resend <lab> --why '<the idea>' --n 5
-   ```
-   When each tagged lab's new request was imported (`labs.md`), `gbench resend --tag <t> --why '<the idea>'` sends them all at once. It sends what was imported, never files you edited.
-5. Judge it (`judging.md`), then file one verdict for the idea, on any of its cases:
-   `gbench verdict v:<variant> keep|drop|next '<what holds>' --then '<your next move>'`. `next` means the idea leads on to another. A later verdict of yours replaces it.
-6. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
+1. `gbench experiment "<question>"`: a draft, at once (`exp:N (draft)`). One draft at a time; it may exist while another runs.
+2. Fill its parts, any order, each replacing the last, each with a one-line `--why`:
+   `--baseline <lab|tag:<tag>|v:<variant>>` (named, never `original`), `--cases <n> --held <n>`, `--rubric <file>` (`judging.md`), `--budget <dollars>`, `--involve '<mode>'`.
+   Baseline not yet recorded: send or import its labs first (outside the experiment), then `--baseline`.
+   Or all in one file kept in the repo, re-sent whole: `--setup <file>` (format in `gbench experiment --help`). Every answer says what is missing and ends with one `next:`.
+3. Show the person the draft: `gbench show '@draft' --md`, pasted as it is. Their yes: `gbench experiment --agreed '<their words>'`. Refused while a part is missing.
+4. Draw the baseline (the `next:` line), then the self-check: `gbench compare baseline baseline`. If it fails, propose a new rubric (`--rubric <file> --why`), their yes, check again. No version goes before it holds.
+5. Then versions, one after another, all its cases with the same words, as the main page says (*Is it better?*). Edited files are sent lab by lab (`gbench resend <lab> --why '<the version>'`), after `gbench show lab:<lab> --diff` showed nothing else changed; imported requests all at once, `gbench resend --tag <t> --why '<the version>'`.
+6. Have it judged, then decide, by its number:
+   `gbench decide v12 go-on|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a pilot is enough for `go-on` (printed as continue) and `drop`; a `keep` needs a whole comparison, a check or the human. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. (`gbench verdict … next` is the old name.)
+7. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
 
-**What the next idea starts from.** A lab's files go on from its last send, a dropped idea included (the send then says `starts from v:…, dropped`). To go on from another version, open a lab on it: `gbench lab v:<variant> --as <name>`, edit, `gbench resend <name> --why '<the idea>'`; its baseline is `v:<variant>`.
+**The baseline** is what new versions are compared with: the draft's, until a confirmed keep names another, or you do: `gbench experiment --baseline v12`. With a draft beside the running one, a flag that fits both needs the address: `gbench experiment exp:N --baseline v12`.
+
+**What the next version starts from.** A lab's files go on from its last send, a dropped version included (the send then says `starts from v:…, dropped`). To go on from another version, open a lab on it: `gbench lab v:<variant> --as <name>`, edit, `gbench resend <name> --why '<the version>'`; its original is `v:<variant>`.
 
 ## Who decides: `involve`
 
-Ask the person which they want; the mandate holds it.
+Ask the human which they want; the draft's `--involve` holds it.
 
-**`together`: they decide each idea.** Your verdict is a proposal. You may add cases until you file it; another idea is refused (exit 2, `no verdict yet on …`) until then. Once filed, every send waits (exit 7).
+**`together`: they decide each version.** Your decision is a proposal. You may add cases until you file it; another version is refused (exit 2, `no decision yet on …`) until then. Once filed, every send waits (exit 7).
 1. Put the proposal to them in chat: the finding, what you propose, your next move.
 2. Record what they decide, with their words, the same kind as yours or another:
-   `gbench verdict v:<variant> keep|drop|next --agreed '<their words>'`
-Only that settles it: an `--answer` does not.
+   `gbench decide v12 go-on|keep|drop --agreed '<their words>'`
+Only that settles it: `gbench human --answer` does not.
 
-**`at-end`: you work alone, they drop in.** `next` and `drop` hold at once. A keep is `to confirm` and nothing stops: go on, and have the keeps confirmed, with the same command, before `--end`.
+**`at-end`: you work alone, they drop in.** `go-on` and `drop` hold at once. A keep waits for their yes and nothing stops: go on, and have the keeps confirmed, with the same command, before `--end`.
 
-**The others** (`every <n> rounds`, `every $<x>`, `on [keep, …]`, the default): `next` and `drop` hold; a keep stops the sends until their yes.
+**The others** (`every <n> rounds`, `every $<x>`, `on [keep, …]`, the default): `go-on` and `drop` hold; a keep stops the sends until their yes.
 
-**You cannot go on without them**, in any mode: `gbench verdict v:<variant> ask '<your question>'`. Every send stops. Their answer: `gbench experiment --answer '<their words>'`; your earlier verdict stands again.
+**You cannot go on without them**, in any mode: ask them in the chat, one question, with what they need to answer it there. The page does not show the question, only that something waits for them. `gbench human '<your question>'` (on the experiment; `gbench human '<your question>' v12` on that version) sets that mark and stops every send until `gbench human --answer '<their words>'`: use it when something would go on without you, otherwise the chat is enough.
 
-## The person's words
+## The human's words
 
 `--agreed` and `--answer` carry what they said in chat, verbatim; never paraphrased, never invented. The bench cannot know they are theirs: that is on you.
 
-- **They say something you did not ask** ("stop trying tables"): `gbench experiment --answer '<their words>'`. It is kept where it came, on the page too, and lifts nothing. Then follow it.
-- **They answer a stop** that is not an `ask` (exit 7: a keep outside `together`, the mode's count, a flag): `gbench experiment --asked '<your question>' --answer '<their words>'`.
+- **They say something you did not ask** ("stop trying tables"): `gbench human --answer '<their words>'`. It is kept where it came, on the page too, and lifts nothing. Then follow it.
+- **They answer a stop** that is not your question (exit 7: a keep outside `together`, the mode's count, a flag): `gbench human '<your question>' --answer '<their words>'`.
 - An answer is not a yes to a keep: that takes `--agreed`.
 
-`gbench wait '@exp' [--for <s>]` returns 0 once nothing waits on them, 7 while it still does.
+`gbench show '@exp'` names it on a `human needed: …` line and exits 0. `gbench wait '@exp' [--for <s>]` returns 0 once nothing waits for them, 7 while it still does, each thing named: a keep or a decision to say yes to, a question, a change of the rubric, a failed confirmation, a correction of the judges under way.
+
+## A model without a price
+
+A send of a model the bench has no price for is refused: ask the human its price, then `gbench experiment --price <model>=<input>/<output>`, dollars a million tokens; it is kept for this project.
 
 ## Flags on your own steps
 
@@ -52,14 +58,22 @@ Only that settles it: an `--answer` does not.
 
 ## Peers
 
-A peer is a helper the mandate names, with what it looks for. It reads `gbench show v:<variant> --brief --by <peer>` and files `gbench verdict v:<variant> keep|drop|next '<its finding>' --by <peer>`; until it has filed on the idea it sees no verdict on it. Its finding is a note under yours: you weigh it, and your reason says what you took or set aside when that changed the decision. `show` says who has not filed.
+A peer is a helper the mandate names, with what it looks for. It reads `gbench show v:<variant> --brief --by <peer>` and files `gbench decide v12 go-on|keep|drop '<its finding>' --by <peer>`; until it has filed on the version it sees no decision on it. Its opinion stands beside the judge's, never in its place: you weigh it, and your reason says what you took or set aside when that changed the decision. `show` says who has not filed.
 
 ## The Pause
 
-The person can press Pause on the page. Then sends exit 7 "paused by the person". `gbench experiment --continue` lifts it, only on their word (rule 4).
+The human can press Pause on the page. Then sends exit 7 "paused by the human". `gbench experiment --continue` lifts it, only on their word (rule 4).
 
 ## Reading
 
-`gbench show '@exp'` (or `exp:<n>`) starts with `ideas:`: each idea, its standing, what was found, its cases and their counts; what waits on the person first. `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
+What the human sees on the page, you read under the same names, in the same order:
 
-Flags: `gbench experiment --help`, `gbench verdict --help`, `gbench wait --help`.
+- `gbench show '@exp'` (or `exp:<n>`): the counts (cases, versions, samples, failed, spend; improved, regressed, inconclusive, pilots), the baseline, what waits for the human, then the comparisons and the versions a line each, the newest first. `--rounds` adds every round and the decisions on them, `--rubrics` the rubrics' history (whose, why, what changed, what each judged), `--all` every mark.
+- `gbench show compare:<n>`: the comparison as the page's pane: verdict, the decision on it and who took it, the peers, the diff, both grades by criterion, the checks, how sure, then its pairs by case, the worse case first, with the shared cases that gave no pick and why. `compare:<n>/<pair>`: one pair whole, the human's pick beside the judge's. `compare:<n> --disagreements`: the pairs where they differ, for a rubric revision ([judging.md](judging.md#correcting-the-judges)).
+- `gbench show v12`: the version: its head, decision and what it rests on, what it was compared with, its diff against that one (`--diff original|parent|v7` for another), its cases. `gbench show v12/<case>`: that case's samples.
+- `gbench show baseline`: why it is the baseline, its path, its challengers, its weakest criterion.
+- `gbench show tag:<t> [--version v12]`: every sample of the tag's labs, `--out <file>` all of it to a file.
+
+The addresses: `exp:<n>`, `compare:<n>[/<pair>]`, `v12`, `original`, `baseline`, `tag:<t>`, and a request `v:<variant>` (`contract.md`). `gbench experiment --list`: every experiment. To compare answers: `gbench show v:<variant> --answers`, `--with v:<other>`, `--group '<regex>'` (`labs.md`).
+
+Flags: `gbench experiment --help`, `gbench decide --help`, `gbench wait --help`.

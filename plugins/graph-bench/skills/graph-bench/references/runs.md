@@ -16,7 +16,7 @@ A run is one execution of a graph, addressed `<graph_id>/<run>`: `r<n>`, its lab
 
 `gbench show <graph_id> --input-example` may answer "no example: a messages state needs its first message" (or name required fields with no default). It then writes a skeleton file and prints its path:
 
-**The message is the person's to give**: a run spends on their server. Ask for it, unless the task names it.
+**The message is the human's to give**: a run spends on their server. Ask for it, unless the task names it.
 
 **When the message is known**, give the input on stdin with `--input -`, which reads all of stdin as the JSON. A messages state takes its first message as `{"messages": [{"role": "user", "content": "<text>"}]}`:
 
