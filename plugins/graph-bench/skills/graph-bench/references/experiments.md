@@ -7,13 +7,13 @@ An experiment is a question asked over one or more labs, its sends counted again
 ## Starting an experiment
 
 1. The question: one sentence on what is to improve, agreed in the chat. No command yet.
-2. The cases: record or import their labs first, outside any experiment (free first sends), the tuning ones under one tag, the held-out ones under another. Then the draft, created with them: `gbench experiment "<question>" --cases tag:<tag> --held tag:<tag> --why '<why>'` (`exp:N (draft)`). One draft at a time; it may exist while another runs. The cases are information for the person, not a choice; there is no baseline to name: it is these cases' current requests.
-3. Fill the rest, any order, each replacing the last, each with a one-line `--why`: `--rubric <file>` (`judging.md`), `--budget <dollars>`, `--involve '<mode>'`. Or all in one file kept in the repo, re-sent whole: `--setup <file>` (format in `gbench experiment --help`). Every answer says what is missing and ends with one `next:`.
+2. The cases: record or import their labs first, outside any experiment (free first sends), the tuning ones under one tag, the held-out ones under another. Then the draft, created with them: `gbench experiment "<question>" --cases tag:<tag> [--held tag:<tag>] --why '<why>'` (`exp:N (draft)`); `--held` is optional, either may name one lab in place of a tag, and `--source '<where they come from>'` says where the cases come from. One draft at a time; it may exist while another runs. The cases are information for the person, not a choice; there is no baseline to name: it is these cases' current requests.
+3. Fill the rest, any order, each replacing the last, each with a one-line `--why`: `--rubric <file>` (`judging.md`), `--budget <dollars>`, `--involve '<mode>'`. Or all in one file kept in the repo, re-sent whole: `--setup <file>` (format in `gbench experiment --help`). Every answer says what is missing and ends with one `next:`. Only if the person waives the self-check: `"self_check": false` in the setup.
 4. Show the person the draft: `gbench show '@draft' --md`, pasted as it is. Their one yes covers rubric and mandate: `gbench experiment --agreed '<their words>'`. Refused while a part is missing. The page shows the draft on its own start page, a part at a time (cases, rubric, mandate, start), at the part you touched last.
-   Then, nothing to approve: the baseline drawn (the `next:` line: the cases' current requests, 3 samples a case), then the self-check: `gbench compare baseline baseline`. If it fails, propose a new rubric (`--rubric <file> --why`), their yes, check again. No version goes before it holds.
+   Then, nothing to approve: the baseline drawn (the `next:` line: the cases' current requests, 3 samples a case, the held-out ones left out), then the self-check: `gbench compare baseline baseline`. If it fails, propose a new rubric (`--rubric <file> --why`), their yes, check again. No version goes before it holds.
 5. Then versions, one after another, all its cases with the same words, as the main page says (*Is it better?*). Edited files are sent lab by lab (`gbench resend <lab> --why '<the version>'`), after `gbench show lab:<lab> --diff` showed nothing else changed; imported requests all at once, `gbench resend --tag <t> --why '<the version>'`.
 6. Have it judged, then decide, by its number:
-   `gbench decide v12 go-on|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a pilot is enough for `go-on` (printed as continue) and `drop`; a `keep` needs a whole comparison, a check or the human. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. (`gbench verdict … next` is the old name.)
+   `gbench decide v12 continue|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a pilot is enough for `continue` and `drop`; a `keep` needs a whole comparison, a check or the human. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. A reason hard to quote: `--why-file <file|->`. (`gbench verdict … next` is the old name.)
 7. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
 
 **The baseline** is what new versions are compared with: the cases' current requests, until a confirmed keep names another, or you do on the running experiment: `gbench experiment --baseline v12`. With a draft beside the running one, a flag that fits both needs the address: `gbench experiment exp:N --rubric <file>`.
@@ -27,12 +27,12 @@ Ask the human which they want; the draft's `--involve` holds it.
 **`together`: they decide each version.** Your decision is a proposal. You may add cases until you file it; another version is refused (exit 2, `no decision yet on …`) until then. Once filed, every send waits (exit 7).
 1. Put the proposal to them in chat: the finding, what you propose, your next move.
 2. Record what they decide, with their words, the same kind as yours or another:
-   `gbench decide v12 go-on|keep|drop --agreed '<their words>'`
+   `gbench decide v12 continue|keep|drop --agreed '<their words>'`
 Only that settles it: `gbench human --answer` does not.
 
-**`at-end`: you work alone, they drop in.** `go-on` and `drop` hold at once. A keep waits for their yes and nothing stops: go on, and have the keeps confirmed, with the same command, before `--end`.
+**`at-end`: you work alone, they drop in.** `continue` and `drop` hold at once. A keep waits for their yes and nothing stops: go on, and have the keeps confirmed, with the same command, before `--end`.
 
-**The others** (`every <n> rounds`, `every $<x>`, `on [keep, …]`, the default): `go-on` and `drop` hold; a keep stops the sends until their yes.
+**The others** (`every <n> rounds`, `every $<x>`, `on [keep, …]`, the default): `continue` and `drop` hold; a keep stops the sends until their yes.
 
 **You cannot go on without them**, in any mode: ask them in the chat, one question, with what they need to answer it there. The page does not show the question, only that something waits for them. `gbench human '<your question>'` (on the experiment; `gbench human '<your question>' v12` on that version) sets that mark and stops every send until `gbench human --answer '<their words>'`: use it when something would go on without you, otherwise the chat is enough.
 
@@ -40,7 +40,7 @@ Only that settles it: `gbench human --answer` does not.
 
 `--agreed` and `--answer` carry what they said in chat, verbatim; never paraphrased, never invented. The bench cannot know they are theirs: that is on you.
 
-- **They say something you did not ask** ("stop trying tables"): `gbench human --answer '<their words>'`. It is kept where it came, on the page too, and lifts nothing. Then follow it.
+- **They say something you did not ask** ("stop trying tables"): `gbench human --answer '<their words>'`. It is kept where it came, on the page too, and lifts nothing, unless a question of yours waits: then it lifts that. Then follow it.
 - **They answer a stop** that is not your question (exit 7: a keep outside `together`, the mode's count, a flag): `gbench human '<your question>' --answer '<their words>'`.
 - An answer is not a yes to a keep: that takes `--agreed`.
 
@@ -56,7 +56,7 @@ A send of a model the bench has no price for is refused: ask the human its price
 
 ## Peers
 
-A peer is a helper the mandate names, with what it looks for. It reads `gbench show v:<variant> --brief --by <peer>` and files `gbench decide v12 go-on|keep|drop '<its finding>' --by <peer>`; until it has filed on the version it sees no decision on it. Its opinion stands beside the judge's, never in its place: you weigh it, and your reason says what you took or set aside when that changed the decision. `show` says who has not filed.
+A peer is a helper the mandate names, with what it looks for. It reads `gbench show v:<variant> --brief --by <peer>` and files `gbench decide v12 continue|keep|drop '<its finding>' --by <peer>`; until it has filed on the version it sees no decision on it. Its opinion stands beside the judge's, never in its place: you weigh it, and your reason says what you took or set aside when that changed the decision. `show` says who has not filed.
 
 ## The Pause
 

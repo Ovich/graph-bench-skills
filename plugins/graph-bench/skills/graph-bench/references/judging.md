@@ -17,7 +17,7 @@ The comparisons' rubric, numbered 1, 2… as it changes; each comparison names t
 }
 ```
 
-- **2 to 5 criteria for the judge,** each one question asked of **one reply, read alone**. Not "shorter than today's": no judge sees today's. If three things matter, ask three.
+- **At most 5 criteria for the judge, 2 or more in all with the checks,** each one question asked of **one reply, read alone**. Not "shorter than today's": no judge sees today's. If three things matter, ask three.
 - **What code can tell is a script's** (`checks`), any number: pass or fail, filed with `gbench grade` (`grades.md`). Judges do not see it, so a version that breaks it can still win the picks: ask the judge too about what must be right, or read the check beside the verdict before you decide.
 - **`judge`, optional:** a file of the project's own instructions: who reads, what they must know of the product. Not what you changed, nor what you hope for.
 - The scale is the bench's, 1 to 10, the same for every project: 10 fully met, 8 one small thing, 6 does the job, 4 a clear fault, 2 not met.
@@ -65,7 +65,7 @@ Verdicts the human already has, from their own judges: `gbench compare v12 origi
 
 The rubric, then pairs: what both replies answer, reply 1, reply 2. Never a version, its prompt or a name.
 
-- **`--replies <file>`** when the reader sees something else than the API gives: a reply in JSON with thinking nobody reads, words and a question the app shows under them. One line a reply: `{"reply":"v:c7-2/t:1","text":"…"}`. One rule for both versions: you are the only one who can see to that. A reply no reader sees (a lone tool call): `"leftOut":"<why>"` in place of the text; its pair goes, and the verdict says so beside it. Over 1 in 10 of one side left out, there is no verdict.
+- **`--replies <file>`** when the reader sees something else than the API gives: a reply in JSON with thinking nobody reads, words and a question the app shows under them. One line a reply: `{"reply":"v:c7-2/t:1","text":"…"}`. One rule for both versions: you are the only one who can see to that. A reply no reader sees (a lone tool call): `"leftOut":"<why>"` in place of the text; its pair goes, and the verdict says so beside it. Over 1 in 10 of one side left out, there is no verdict. The same samples judged again under another replies file are a pilot, named after the file.
 - **`--sources <folder>`**, `<case>.txt`, for facts the judge needs. A message that differs between the two versions is kept from it, and the answer counts them: if one holds a fact, give it here.
 - **Forgot one?** Run the same line again with it: a comparison no judge has picked on yet is drawn again under its number, its old files removed. One with picks stays as it was. `--fresh` reads the sources the last comparison read; its replies it cannot, so it asks for `--replies` again, your file covering the new samples too.
 
