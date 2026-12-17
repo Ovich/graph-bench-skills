@@ -1,11 +1,11 @@
 ---
 name: graph-bench
-description: Use when working on a LangGraph project, served by an Agent Server or run inside an app's own process, and you need to see what a graph does at the model-call level - run a graph and watch the run, read each model call's full context and answer, what a run cost, what the prompt cache read or wrote and why, or experiment on one call's prompt as plain text (a call lab, resent to the API) under a mandate the human agrees to. Also when the human asks for graph-bench or gbench, or for a page to watch the runs. Not for writing or deploying the graph itself, LangGraph Studio, LangSmith tracing, or projects without LangGraph.
+description: Use when working on a LangGraph project, served by an Agent Server or run inside an app's own process, and you need to see what a graph does at the model-call level - run a graph and watch the run, read each model call's full context and answer, what a run cost, what the prompt cache read or wrote and why, or improve a call's prompt by eval-driven experiments: versions measured on recorded cases against a baseline, graded under a rubric the human approves, under a mandate the human agrees to. Also when the human asks for graph-bench or gbench, or for a page to watch the runs. Not for writing or deploying the graph itself, LangGraph Studio, LangSmith tracing, or projects without LangGraph.
 ---
 
 # graph-bench
 
-graph-bench is a local bench for LangGraph projects. It attaches to a running Agent Server by URL, runs its graphs, records every model call, prices it and reads its cache, and lets you work one call as text. An app that runs its graphs in its own process, with no Agent Server, is an **app project**: its calls are captured there. You drive it with the `gbench` CLI; the human watches the same work on a read-only page.
+graph-bench is a local bench for LangGraph projects. It attaches to a running Agent Server by URL, runs its graphs, records every model call, prices it and reads its cache, and lets you work one call as text. Its experiments make prompt work eval-driven: a change is kept only when fresh judges and checks, under the human's rubric, show it better on the project's own cases. An app that runs its graphs in its own process, with no Agent Server, is an **app project**: its calls are captured there. You drive it with the `gbench` CLI; the human watches the same work on a read-only page.
 
 ## The command
 
