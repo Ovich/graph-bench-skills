@@ -7,18 +7,18 @@ An experiment is a question asked over one or more labs, its sends counted again
 ## Starting an experiment
 
 1. The question: one sentence on what is to improve, agreed in the chat. No command yet.
-2. The cases: record or import their labs first, outside any experiment (free first sends), the tuning ones under one tag, the held-out ones under another. They are information for the person, not a choice; there is no baseline to name: it is these cases' current requests.
+2. The cases: record or import their labs first, outside any experiment (free first sends), the tuning cases under one tag, the test cases under another: the test cases are never tuned on, checked once at the end to see the gain holds on cases you have not seen. They are information for the person, not a choice; there is no baseline to name: it is these cases' current requests.
 3. **One step at a time, on the page.** Never collect every part in chat and fill the draft in one go. The steps go in order, cases, rubric, mandate, start; only the open step's command is accepted:
-   - cases: `gbench experiment "<question>" --cases tag:<tag> [--held tag:<tag>] --why '<why>'` creates the draft (`exp:N (draft)`), one at a time; it may exist while another runs. `--held` is optional, either may name one lab in place of a tag, and `--source '<where they come from>'` says where they come from;
+   - cases: `gbench experiment "<question>" --cases tag:<tag> [--test tag:<tag>] --why '<why>'` creates the draft (`exp:N (draft)`), one at a time; it may exist while another runs. `--test` is optional, either may name one lab in place of a tag, and `--source '<where they come from>'` says where they come from;
    - rubric: `--rubric <file> --why '<why>'` (`judging.md`);
    - mandate: `--mandate <file>`, `{ "budget": <dollars>, "involve": "<mode>", "why": "<why>" }`: the budget and when the person is asked; only if the person waives the self-check, `"self_check": false` there;
    - start: nothing to set; its ok is the yes.
 
-   Set the open step, as often as needed: the page shows the latest. Then ask the person the question the `next:` line gives, about that step on the page, and record their reply, verbatim: `gbench experiment --ok '<their words>'`. It closes the step and opens the next. To change a closed step: `gbench experiment --step <name>`; the steps after it keep their content and ask again for an ok. Fewer than 20 cases is warned, not refused.
-4. The ok on start is the yes. Then, nothing to approve: the baseline drawn (the `next:` line: the cases' current requests, 3 samples a case), then the self-check: `gbench compare baseline baseline`. The held-out cases are left out of the baseline. If it fails, reopen the rubric (`--step rubric`), set it, their ok, check again. No version goes before it holds.
+   Set the open step, as often as needed: the page shows the latest. Then ask the person the question the answer gives (`ask the person "…"`), about that step on the page, and record their reply, verbatim: `gbench experiment --ok '<their words>'`. It closes the step and opens the next. To change a closed step: `gbench experiment --step <name>`; the steps after it keep their content and ask again for an ok. Fewer than 20 cases is warned, not refused.
+4. The ok on start is the yes. Then, nothing to approve: the baseline drawn (the `next:` line: the cases' current requests, 3 samples a case), then the self-check: `gbench compare baseline baseline`. The test cases are left out of the baseline. If it fails, propose a new rubric (`--rubric <file> --why '<why>'`), their yes (`--agreed '<their words>'`), check again. No version goes before it holds.
 
-**Words the person reads.** The page shows what you write verbatim, to someone who may never have seen gbench: the question, each `--why`, case and criterion names, questions, anchors, briefs, rules. Write each so it reads cold: plain words, short, one idea, specific; no internal names, ids, tags or jargon (`writer call`, `dev`, `e1`, file names); a number with what it counts.
-   - a case description: `15 writer cases (10 dev, 5 held), one case per post with a writer call` → `15 people's CVs, two jobs each: 10 people to tune on, 5 held out`
+**Words the person reads.** The page shows what you write verbatim, to someone who may never have seen gbench: the question, each `--why`, criterion names, questions, anchors, briefs, rules. Write each so it reads cold: plain words, short, one idea, specific; no internal names, ids, tags or jargon (`writer call`, `dev`, `e1`, file names); a number with what it counts.
+   - a case description: `15 writer cases (10 dev, 5 held), one case per post with a writer call` → `CVs of 15 people, two jobs each`
    - a why: `the experience lines are most of the CV's text; the summary is decent now (exp:20)` → `Experience lines are most of the CV; the summary was fixed in experiment 20`
    - a check: `no I, me, my, je, j', mon, ma, mes` → name `no first person`, rule `Written without I or my, in English or French`
 
@@ -49,7 +49,7 @@ Only that settles it: `gbench human --answer` does not.
 
 ## The human's words
 
-`--agreed` and `--answer` carry what they said in chat, verbatim; never paraphrased, never invented. The bench cannot know they are theirs: that is on you.
+`--ok`, `--agreed` and `--answer` carry what they said in chat, verbatim; never paraphrased, never invented. The bench cannot know they are theirs: that is on you.
 
 - **They say something you did not ask** ("stop trying tables"): `gbench human --answer '<their words>'`. It is kept where it came, on the page too, and lifts nothing, unless a question of yours waits: then it lifts that. Then follow it.
 - **They answer a stop** that is not your question (exit 7: a keep outside `together`, the mode's count, a flag): `gbench human '<your question>' --answer '<their words>'`.
