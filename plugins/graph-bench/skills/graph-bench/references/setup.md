@@ -60,7 +60,7 @@ Do it once: not on later verbs, nor after a restart. If the port moved, give the
 
 Over SSH, in a container or in CI, or when the open fails: give the link only, say the page was not opened, and go on. The page listens on 127.0.0.1, so over SSH the human needs a port forward (`ssh -L <port>:localhost:<port> <host>`).
 
-Every project on the machine is listed at one index, `http://localhost:4174` (`GBENCH_PORT` moves it): each project's page, its app data path and size, and a "purge older than" control. Any verb starts it; `gbench projects` prints the same list, `gbench hub stop` stops it.
+Every project on the machine is listed at one index, `http://localhost:4174` (`GBENCH_PORT` moves the index alone; each project's page keeps the port its folder gives it): each project's page, its app data path and size, and a "purge older than" control. Any verb starts it; `gbench projects` prints the same list, `gbench hub stop` stops it.
 
 ## The key
 
