@@ -26,6 +26,7 @@ An experiment is a question asked over one or more labs, its sends counted again
 6. Have it judged, then decide, by its number:
    `gbench decide v12 continue|keep|drop '<reason>' --then '<your next move>'`. It rests on someone else's judgment: a pilot is enough for `continue` and `drop`; a `keep` needs a whole comparison, a check or the human. Without one it is refused, and the answer is the command that gets it. A version that never answered may be dropped. A later decision of yours replaces it. A reason hard to quote: `--why-file <file|->`. (`gbench verdict … next` is the old name.)
 7. `gbench experiment --end`: closes it with its summary. A keep is confirmed before, never after.
+   `gbench experiment exp:<n> --reopen` runs an ended one again as it was (rubric, mandate, cases, keeps, budget), when the person wants more of it, e.g. a larger confirmation run; one experiment at a time.
 
 **The baseline** is what new versions are compared with: the cases' current requests, until a confirmed keep names another, or you do on the running experiment: `gbench experiment --baseline v12`. With a draft beside the running one, a flag that fits both needs the address: `gbench experiment exp:N --rubric <file>`.
 
