@@ -34,6 +34,10 @@ An experiment is a question asked over one or more labs, its sends counted again
 
 **What the next version starts from.** A lab's files go on from its last send, a dropped version included (the send then says `starts from v:…, dropped`). To go on from another version, open a lab on it: `gbench lab v:<variant> --as <name>`, edit, `gbench resend <name> --why '<the version>'`; its original is `v:<variant>`.
 
+## Cases are recorded calls
+
+An experiment's cases (tuning and test) are the graph's own recorded calls, never requests written or imported by hand: `--cases` refuses a lab that doesn't trace back to a recorded call. Record a batch (`gbench record on`, run the graph on your fixtures), then open one lab a matching call with `gbench lab --from-runs <graph_id>[/recording:<n>] --call <node|n> --tag <t>`; running it again only tags what is already open. Each case shows its origin ("run r4, call 2"). Experiments drafted before this rule read "N cases not from the graph" and keep working.
+
 ## Who decides: `involve`
 
 Ask the human which they want; the draft's mandate file holds it (`"involve"`).
