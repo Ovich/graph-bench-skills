@@ -1,20 +1,40 @@
-# The checklist of a version
+# A round, and its checklist
 
-Reread this at every version. The how is on the main page, in `experiments.md` and `judging.md`.
+Reread this at every round. The how is in `experiments.md`, `replay.md` and `judging.md`.
 
-Before sending
-- [ ] Nothing waits for the human: `gbench show '@exp'` has no `human needed:` line.
-- [ ] The original is sent on the same cases.
-- [ ] `gbench show v:<variant> --diff` holds this version's edit and nothing else.
-- [ ] One version, one `--why`, the same words for every case: the change itself, at most 60 characters. It cannot be changed later.
+## The round
 
-After the samples
-- [ ] The pilot is with your judge, its line and nothing else in the message.
-- [ ] Scripts have run on the checks that are theirs, on the original too.
-- [ ] Peers named in the mandate have filed, or the reason says who has not.
+```sh
+gbench resend --tag <t> --versions original,v2 --n 3 --dry
+gbench resend --tag <t> --versions original,v2 --n 3
+```
 
-The decision
-- [ ] One, for the whole version. One line: its targets' evidence, criterion and figure as the bench gives them, then what stayed the same and each guardrail.
-- [ ] Before a keep: the whole comparison, by fresh judges. If you go against the evidence, a count or a peer, the sentence says so.
-- [ ] After the human's yes: `next:` is followed, the keep confirmed on fresh samples before the next keep.
+Each case of the tag replayed `--n` times (1–20) on each version, ids `exp:<n>/<case>/<version>/<k>`, every call recorded and priced.
+
+- **Gated before any spend**: the experiment started, not paused, no question waiting on the person, every case checked on every version ([replay.md](replay.md), the refusals), its estimate within the mandate's budget and the project's cap. A refusal sends nothing and says why.
+- `--dry`: checked and priced, nothing sent. Always first; read its estimate against what is left.
+- `--through <node>`: each sample runs on through that later top-level node, for criteria that read what it made of the output.
+- The original's samples are reused from an earlier round or experiment while its commit is unchanged: only the missing ones are sent.
+- `--missing`: brings each case and version to `--n` in all, nothing sent twice. A round that stopped (exit 3) is finished with the same line and `--missing`.
+- `--for <s>`: how long a version's server has to answer (default 120). `--unpriced-ok '<their words>'`: `experiments.md`.
+
+Then `gbench compare original v2` ([judging.md](judging.md)).
+
+## Before sending
+
+- [ ] Nothing waits for the person: `gbench show '@exp'` asks them nothing.
+- [ ] `gbench version list`: each version's files against the original hold its change and nothing else; its `--why` names that change.
+- [ ] The `--dry` line read: every case checked on every version, its estimate within what is left.
+
+## After the samples
+
+- [ ] A few samples read on each side (`gbench show sample <id>`), a note on each failure you saw (`gbench note`).
+- [ ] The judges' files each with a fresh judge, the path and nothing else in its message.
+- [ ] The comparison read once all its files are in: verdicts per criterion, guardrails, too few cases.
+
+## The decision
+
+- [ ] One per version, on a comparison with the original, its reason the criterion and figure as the bench gives them, then what stayed the same and each guardrail.
+- [ ] Before a keep: the person's yes in chat, quoted in the reason.
+- [ ] After a keep: `gbench confirm` on the test cases before any other keep.
 - [ ] You did not judge: no pick and no grade of yours.

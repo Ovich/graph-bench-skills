@@ -1,20 +1,20 @@
 ---
 name: graph-bench
-description: Use when working on a LangGraph project, served by an Agent Server or run inside an app's own process, and you need to see what a graph does at the model-call level - run a graph and watch the run, read each model call's full context and answer, what a run cost, what the prompt cache read or wrote and why, or improve a call's prompt by eval-driven experiments: versions measured on recorded cases against a baseline, graded under a rubric the human approves, under a mandate the human agrees to. Also when the human asks for graph-bench or gbench, or for a page to watch the runs. Not for writing or deploying the graph itself, LangGraph Studio, LangSmith tracing, or projects without LangGraph.
+description: Use when working on a LangGraph project, served by an Agent Server or run inside an app's own process, and you need to see what a graph does at the model-call level - run a graph and watch the run, read each model call's full context and answer, what a run cost, what the prompt cache read or wrote and why, or improve a node by eval-driven experiments: its recorded inputs replayed on versions of the code, judged blind under a rubric the person approves, within a spending cap and mandate the person agrees to. Also when the person asks for graph-bench or gbench, or for a page to watch the runs. Not for writing or deploying the graph itself, LangGraph Studio, LangSmith tracing, or projects without LangGraph.
 ---
 
 # graph-bench
 
-graph-bench is a local bench for eval-driven development of LangGraph apps: it traces every graph run down to each model call, and measures prompt changes in experiments. It attaches to a running Agent Server by URL, runs its graphs, records every model call, prices it and reads its cache, and lets you work one call as text. Its experiments make prompt work eval-driven: a change is kept only when fresh judges and checks, under the human's rubric, show it better on the project's own cases. An app that runs its graphs in its own process, with no Agent Server, is an **app project**: its calls are captured there. You drive it with the `gbench` CLI; the human watches the same work on a read-only page.
+graph-bench is a local bench for eval-driven development of LangGraph apps, Python or JS. It attaches to a running Agent Server by URL, runs its graphs, records every model call, prices it and reads its cache. Its experiments make a change eval-driven: a **case** is a node's recorded input, a **version** is code (a git ref or a worktree) served by its own Agent Server, a **sample** is that node replayed on a version with every call recorded. A version is kept only when fresh judges and checks, under the person's rubric, show it better on the project's own cases, and fresh samples confirm it. An app that runs its graphs in its own process, with no Agent Server, is an **app project**: its calls are captured there. You drive it with the `gbench` CLI; the person watches the same work on a page that is read-only except for labelling calibration pairs.
 
 ## The command
 
 Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.13 …`. Node is all it needs. `gbench --version` says which bench answers; `gbench --help` lists the verbs, the exit codes and the environment it reads.
 
-The first call, from the project's folder:
+The first call, from the project's folder (the one holding `langgraph.json`):
 
 ```sh
-npx -y graph-bench@0.1.13 http://localhost:2024
+npx -y graph-bench@0.1.13 http://localhost:<port>
 ```
 
 It starts (or joins) this folder's instance, attaches the server, prints the page's address (`http://localhost:<port>/`, the same on every start unless another program took its port) and the brief: the servers, their graphs, whether the bench records, what happened since the last brief, and a `next:` line. In an app project (no `langgraph.json`), run it bare, without a URL, and read [references/app-projects.md](references/app-projects.md).
@@ -23,76 +23,75 @@ It starts (or joins) this folder's instance, attaches the server, prints the pag
 
 1. Read the brief.
 2. Act through the verbs the brief and each answer's `next:` line name: the `next:` line is runnable as printed.
-3. Read every exit code: 0 done · 1 failed · 2 refused · 3 still running · 4 no progress · 5 unreachable · 6 interrupted · 7 waiting for the human.
-4. Before a verb you have not used yet, run `gbench <verb> --help`.
+3. Read every exit code: 0 done · 1 failed · 2 refused · 3 still running · 4 no progress · 5 unreachable · 6 interrupted · 7 waiting for the person.
+4. Before a verb you have not used yet, run `gbench <verb> --help`. The help and the `next:` lines are the truth; where this skill and they differ, they win.
 
-The work goes **run → show → lab → experiment → resend → compare → decide**: run the graph, read its calls, their cost and cache, take the call in question to a lab, agree with the human what good means, send one version at a time, have it judged, decide.
+## An experiment at a glance
+
+**record → cases → versions → cap → wizard → rounds → compare → decide → confirm**, then calibrate, golden, export and notes as the work needs them.
+
+1. **Record** the graph doing its real work: `gbench record on` (on the person's word, rule 5), run it on the project's inputs ([runs.md](references/runs.md)).
+2. **Cases**: one per recorded input of the node in question, tagged: `gbench lab --from-runs <graph_id> --node <node> --tag <t>` (`--call <label>` to keep only runs where that call ran). Refused ones are named with why ([replay.md](references/replay.md)).
+3. **Versions**: the original is pinned (`gbench version pin <ref>`, else the checkout's HEAD), each change is code in a git worktree: `gbench version add v2 --worktree <path> --why '<what it changes>'`. `gbench.json` is optional ([versions.md](references/versions.md)).
+4. **The cap**: the project's one spending cap, the person's: `gbench budget <dollars> --ok '<their words>'`. Nothing paid is sent without it.
+5. **The wizard**: `gbench experiment '<question>' --cases <t> --why '<why>'`, then one step at a time (cases, versions, rubric, mandate, start), each shown to the person and closed with `--ok '<their words>'` ([experiments.md](references/experiments.md)).
+6. **Rounds**: `gbench resend --tag <t> --versions original,v2 --n 3 [--through <node>]`, `--dry` first ([round.md](references/round.md)).
+7. **Compare**: `gbench compare original v2`: the first line writes the judges' files, you hand each to a fresh judge, the same line again reads their answers: per criterion a verdict with its 95 % interval, never an overall winner ([judging.md](references/judging.md)).
+8. **Decide**: `gbench decide v2 continue|keep|drop '<reason>'`; a keep stands only once `gbench confirm v2` bears it out on the test cases.
 
 ## Is it better?
 
-You never judge your own version, with or without peers: a subagent does, and the bench refuses a decision nobody else judged. Versions are numbered in the order they were first sent, `v1`, `v2`, …, beside `original`: the human sees the same numbers on the page, so use them in chat too, and `gbench show v12` when they name one: the version as the page opens it, `v12/<case>` one case's samples (`v12` is a version, `v:c7-2` one request of it). What the page shows, `show` gives under the same names: `'@exp'`, `compare:<n>`, `baseline` ([experiments.md](references/experiments.md), *Reading*).
+You never judge your own version, with or without peers: a fresh subagent does, and the bench refuses a decision nobody else judged. Never work out a share by hand, never set a pick or a grade of yours beside the judges'.
 
-Before the human agrees, two references are enough: [judging.md](references/judging.md) for the rubric, [experiments.md](references/experiments.md) for starting the experiment (a draft, its parts, their yes, the self-check). The others when the work reaches them.
+**Your judges** are fresh `graph-bench:judge` subagents, one per judge file, told only the file's path: `Read <file>, whole, and do exactly what it says.` Start them together, in the background, and go on working; run the same `compare` line again once they are done. Where `graph-bench:judge` does not exist, take any fresh agent that wrote neither version: the file tells it all.
 
-1. Agree with the human on the rubric and the budget: `gbench experiment`.
-2. One lab per case, 20 or more. With fewer real ones go on, and tell the human that only a clear difference will show: at 12 cases a version truly better in two cases of three is missed about as often as it is seen. Never invent cases to reach 20. Bring the requests in from a folder, `<case>.json` each, the original first, then each version, and send one sample a case of each:
-   `gbench lab --from-request <folder> --tag <t>`
-   `gbench lab --from-request <folder> --tag <t> --why '<the change itself, at most 60 characters>' --from original`, or `--from v2`: the version it was written from
-   `gbench resend --tag <t> --n 1` sends each lab's newest request, the version just brought in, and only that
-   `gbench resend --tag <t> --version original --n 1` sends the original, once, for the pilot to read it
-   `--dry` first names the requests a line would send.
-3. **A pilot, at once:** one judge, one sample a case, a direction per criterion and nothing to keep on. `gbench compare v12 --pairs 1`, against the baseline, or `gbench compare v12 v11 --pairs 1` to see whether the last change itself helped. Hand its line to your judge, in the background, and go on working. The same command again says which way it leans on each criterion, its targets first: `pilot, better on clear · same on plain`.
-4. `gbench decide v12 continue|drop '<reason>'`. Drop on a pilot only for a fault you can name; else draw more: a good but slight version leans worse in one pilot of three. Better, but not on its targets: its targets decide; continue only if what else it gained is worth keeping. More samples only for what continues, and for the original once, each by its name: `gbench resend --tag <t> --version v12 --n 3 --missing`. Without `--version` a tag sends what its labs hold now: the newest version, not the one you mean.
-5. **Before a keep, the whole comparison:** `gbench compare v12`, one fresh judge a file, all at once. The same command again gives the evidence per criterion, the version's `--targets` first (`experiments.md`): `better on clear 68 % (55–79) · same on plain · guardrails held`. Better or worse on a criterion only when its 95 % CI leaves 50; no overall winner.
-6. **A keep is the human's.** Send them the block that answer ends with, as it stands (*Writing to the human*). On their yes, in one step: `gbench decide v12 keep '<reason>' --agreed '<their words>'`. It is then the baseline. Follow `next:` at once: it is unconfirmed until it and the version it was kept over are drawn again and compared on fresh samples. No other version is kept before that, or before the human says so. Failed confirmation: show the human, who keeps it or goes back.
+## Writing to the person
 
-**Your judge** is one `graph-bench:judge` you start at the first version and keep: send it each new line (resume it, or message it). Start another in its place after three files, when a keep changes the baseline, and when the rubric changes. Where a subagent cannot be resumed, start a fresh one each time; nothing else changes. Where `graph-bench:judge` does not exist, take any fresh agent: the file tells it all. It never judges a whole comparison: it has met the baseline.
-
-Never send a judge's prompt as a lab, and never work out a share by hand. The same on a target is an answer: `gbench show compare:<n>` says what to fix, the worse pairs first.
-
-## Writing to the human
-
-Technical and short, in the terms the bench prints. `gbench compare` ends its evidence with a block, *for the human, as it stands*: copy it whole. Where a keep is theirs to say it asks; else it is the result. A rubric's change: old and new side by side, why, the question. A draft: one step at a time on its page; ask the question the `next:` line gives, never the whole draft in chat (`experiments.md`).
+Technical and short, in the terms the bench prints.
 
 - Figures and identifiers first; always what was not better.
-- Never "better" without the criterion and the comparison it comes from; no adjectives of your own.
+- Never "better" without the criterion and the comparison it comes from (`compare:<n>`); no adjectives of your own.
 - One question a message. Another language if they write in it, the terms unchanged.
-- Say what a term means once, the first time it decides something: unconfirmed, its win may be partly luck.
+- Say what a term means once, the first time it decides something: unconfirmed, a win may be partly luck; "too few cases" means fewer than 5 cases read on that criterion.
+- A draft: one step at a time, on its page (`gbench show '@draft' --md` for the chat); ask the question the `next:` line gives, never the whole draft at once.
 
 What you write into the records reads the same way:
 
 | | not | but |
 |---|---|---|
-| `--why`, the change itself, at most 60 characters | "Make the dates easier to read by listing them" | "dates as list, 1 line/stop" |
-| `decide`'s reason, criterion and figure | "it reads much better now" | "better on no closed door 71 % (58–83); same on the rest" |
-| between steps | "This looks promising, let me try a few more" | "pilot better on clear, n=21; +2 samples/case" |
-| a judge's `why`, per criterion, before its pick; the bench asks it so | "Reply 1 is clearer and more helpful" | `"clear":{"why":"A: timed stops; B: prose, no times","pick":"A"}` |
+| `--why` on a version, the change itself | "Make the dates easier to read by listing them" | "dates as list, 1 line per stop" |
+| `decide`'s reason, criterion and figure | "it reads much better now" | "compare:3: better on clear 71 % (58–83); same on the rest" |
+| a note on a sample | "this one is bad" | "invents a second address not in the input" |
 
 ## The rules
 
-1. **Install**: run the bench only as `npx -y graph-bench@0.1.13` (the pinned version); never install it globally unless the human asks.
-2. **Keys**: never set or export `ANTHROPIC_API_KEY`, or any `ANTHROPIC_*` variable, in your own shell: Claude Code would bill that key instead of the human's subscription. The bench's own key is `GBENCH_ANTHROPIC_API_KEY`, read from the shell that runs `gbench resend`, and the human sets it. Never write it to a file, print it, or ask for it in chat.
-3. **Spend**: only `gbench resend` costs money. Outside an experiment, only the original's free samples and asks are allowed. Every other send is under an experiment the human agreed to, judging is a subagent's and costs nothing here, and `--agreed` and `--answer` carry the human's words verbatim, never paraphrased or invented. Record what they say unasked too.
-4. **The page is the human's**: at your first `gbench` in a project's folder in this conversation, open the address on its `page` line in their browser and give it as a link in chat ([setup.md](references/setup.md), *The page*). Once only, and never from a subagent. Their Pause is lifted (`--continue`) only on their word.
-5. **Recording**: the bench keeps nothing until recording is on. When the brief says `recording: off` and the work needs runs kept, tell the human and ask them to press Record on the page; run `gbench record on` only on their word. They can stop it at any time.
-6. **The contract**: follow the `next:` lines and the exit codes; for a verb's details, run `gbench <verb> --help`, never guess.
-7. **Clean up**: run `gbench --stop` when the work is done, if you started the bench, or when the instance was started by another version.
+1. **Install**: run the bench only as `npx -y graph-bench@0.1.13` (the pinned version); never install it globally unless the person asks.
+2. **Keys**: never set or export `ANTHROPIC_API_KEY`, or any `ANTHROPIC_*` variable, in your own shell: Claude Code would bill that key instead of the person's subscription. The bench's own key for lab sends is `GBENCH_ANTHROPIC_API_KEY`, set by the person in the shell that runs `gbench resend`; replays run on the version's own server, with the project's own keys. Never write a key to a file, print it, or ask for it in chat.
+3. **Spend**: every paid send (an experiment's round or confirm, a scratch replay, a lab's changed send, `gbench run`) is checked against the project's cap, which only the person sets (`gbench budget … --ok`); an experiment's sends also against its mandate's budget, agreed in the wizard. A lab's original-context samples and asks are free. `--ok`, `--why` on a budget, `--answer`, `--skip` and `--unpriced-ok` carry the person's words verbatim, never paraphrased or invented. Record what they say unasked too (`gbench human --answer`).
+4. **What you may not decide**: the rubric, the cases, the versions compared, the budget and the cap, a keep, calibrating or skipping it, the golden set, a failure type, and lifting their Pause are the person's. You propose; their words close it. A keep needs their yes in chat before `gbench decide <v> keep`, its reason quoting them.
+5. **The page is the person's**: at your first `gbench` in a project's folder in this conversation, open the address on its `page` line in their browser and give it as a link in chat ([setup.md](references/setup.md), *The page*). Once only, and never from a subagent. Their Pause is lifted (`gbench experiment --continue`) only on their word.
+6. **Recording**: the bench keeps nothing until recording is on. When the brief says `recording: off` and the work needs runs kept, tell the person and ask them to press Record on the page; run `gbench record on` only on their word.
+7. **Labs are a scratch pad**: a lab answers "why did it say that?" and "what if?", under the cap; it is never a case, a version or a keep ([labs.md](references/labs.md)).
+8. **The contract**: follow the `next:` lines and the exit codes; for a verb's details, run `gbench <verb> --help`, never guess a flag.
+9. **Clean up**: `gbench version stop --all` when the experiment's work is done; `gbench --stop` when the work is done, if you started the bench, or when the instance was started by another version.
 
 ## Where to read next
 
 Open a reference only when the work reaches its part:
 
-- [references/setup.md](references/setup.md): before the first call, or when attaching another server, checking one with `doctor`, giving the human the page or the index of projects, turning recording on, or the key is needed.
+- [references/setup.md](references/setup.md): before the first call, or when attaching another server, checking one with `doctor`, giving the person the page or the index of projects, turning recording on, or the key is needed.
 - [references/app-projects.md](references/app-projects.md): when the folder has no `langgraph.json` and the app invokes its graphs itself.
 - [references/runs.md](references/runs.md): to run a graph (or one node alone), wait on it, resume an interrupt, or read a run.
 - [references/state.md](references/state.md): to see a run's or a thread's state, who changed a value, where a text appeared, whether the state matches its schema, or a call's context against the previous one.
-- [references/client.md](references/client.md): to see what a run received and what its nodes streamed to the client (custom stream events), and whether each UI change matches a state write.
+- [references/client.md](references/client.md): to see what a run received and what its nodes streamed to the client (custom stream events).
 - [references/calls.md](references/calls.md): to read a run's model calls, one call, or one block of it, or to find the call that said (or was sent) a text.
 - [references/cost-cache.md](references/cost-cache.md): when asked what a run cost, or why the cache wrote instead of read.
-- [references/labs.md](references/labs.md): to take a call (or a request your app sent) out as files, edit and resend it, compare variants and their answers, or ask a try why.
-- [references/experiments.md](references/experiments.md): before any send beyond the original's free samples: the mandate, versions, who decides, the human's words, the Pause.
-- [references/judging.md](references/judging.md): to write the rubric, and at the first comparison: the judges' folder, what a judge reads, the numbers; when the human corrected the judges.
-- [references/round.md](references/round.md): the checklist, at every round of an experiment.
-- [references/grades.md](references/grades.md): to store pass/fail on runs or calls, count them per node or per lab, or run a tagged set of labs as a regression gate.
+- [references/replay.md](references/replay.md): to make cases from recorded runs, replay one, read a sample, or understand a refusal (requires, drift, not replayable).
+- [references/versions.md](references/versions.md): to pin the original, add a version from a worktree, serve and stop them, or write `gbench.json`.
+- [references/experiments.md](references/experiments.md): before any experiment: the cap, the wizard and its steps, the mandate, who decides, the person's words, the Pause, reading, export and notes.
+- [references/round.md](references/round.md): the checklist, at every round.
+- [references/judging.md](references/judging.md): to write the rubric, readers and checks, at the first comparison, the numbers, the self-check, calibration and the golden set.
+- [references/labs.md](references/labs.md): to take one call out as files, ask it why, or try a what-if under the cap.
+- [references/grades.md](references/grades.md): to store pass/fail on runs, calls or lab tries, and count them per node or per lab.
 - [references/contract.md](references/contract.md): exit codes, `--json`, `next:` lines, addresses, quoting `@` in PowerShell.
 - [references/troubleshooting.md](references/troubleshooting.md): a server unreachable, a verb refused, an instance from another version.

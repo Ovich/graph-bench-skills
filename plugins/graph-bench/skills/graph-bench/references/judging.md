@@ -1,102 +1,112 @@
-# Judging: the rubric, the judges, the numbers
+# Judging: the rubric, readers and checks, the judges, the numbers
 
-Open this to write the rubric, and at the first comparison of an experiment. The loop itself is on the main page (*Is it better?*).
+Open this to write the rubric, at the first comparison, and to calibrate the judges.
 
 ## The rubric
 
-The comparisons' rubric, numbered 1, 2… as it changes; each comparison names the one it was judged by. The file, set on the draft with `--rubric <file> --why`:
+The wizard's step 3, `gbench experiment --rubric <file> --why '<why>'`. Draft it from the person's words; it is agreed with the draft and fixed once the experiment starts.
 
 ```json
 {
-  "judged": [
-    { "name": "facts", "asks": "Is every fact the human gave there, as given?" },
-    { "name": "clear", "asks": "Is it understood on one reading?" }
-  ],
-  "checks": [
-    { "name": "length", "passes_when": "45 to 120 words", "script": "words 45-120" },
-    { "name": "numbers", "passes_when": "every number is in the sources", "script": "numbers-in-sources" }
+  "criteria": [
+    { "name": "tone", "asks": "Which reads warmer?", "nodes": ["write"] },
+    { "name": "facts", "asks": "Is every fact backed by the input?", "grader": "single", "nodes": ["write"],
+      "scale": ["mostly unbacked", "several unbacked", "one or two unbacked", "one vague phrase", "every fact backed"],
+      "brief": "Flag every claim the input does not back.", "threshold": { "min": 4, "share": 0.9 }, "guardrail": true },
+    { "name": "length", "asks": "45 to 65 words?", "grader": "programmatic", "check": "words 45-65 --node write", "guardrail": true }
   ],
   "judge": "judges/editor.md"
 }
 ```
 
-- **At most 5 criteria for the judge, 2 or more in all with the checks,** each one question asked of **one reply, read alone**. Not "shorter than today's": no judge sees today's. If three things matter, ask three.
-- **Graders.** A criterion names its grader, and the page marks it: **LLM grader · pairwise**, **LLM grader · single** (both judgements, they can vary between runs), or a check's **programmatic grader** (deterministic: the same reply always gets the same result). "Judge" is the subagent that runs a judge file. Each judge gives, per criterion, its reason first, then its pick.
-- **What code can tell is a script's** (`checks`), any number: pass or fail. Judges do not see it, so a version that breaks it can still win the picks: make it a guardrail, or read it beside the evidence before you decide.
-  - **`"script"`: the bench runs it** on both sides of every pair as it draws a comparison, and the comparison says each side's pass rate, `length 27/30 vs 21/30`. Built-ins: `words <min>-<max>` (either end may be left open; `words 65` is at most 65), `numbers-in-sources` (every number of the reply is in the case's sources; `numbers-in-sources ignore <regex>` skips a number when the regex matches it with the up to 3 words after it, so `ignore (years?|ans)` skips `10 years of career` and `27 ans`). A computed figure (years summed from dates) is in no source: make a project script that computes it the guardrail, not this one.
-  - **A project's own:** `<name>`, `<name>.mjs` in the scripts folder every draft prints (`scripts: <path>`), never the project's repository. Its default export takes `{ reply, sources, case, arg }` and returns `{ pass, why }`, or `null` when it has nothing to read. `reply` is a string, what the judges read: the `--replies` text when the comparison has it, else the answer as gbench reads it (a JSON answer pretty-printed); `sources` is the case's `--sources` text and the messages both sides were sent; `arg` is what follows the name in the rubric. It must not use the network nor import the project's code: the bench does not stop it, the evidence would rest on more than the reply. 10 seconds a reply at most. A throw, a timeout or another shape than `{ pass, why }` is reported with the count of replies it hit and grades nothing: "not checked", never a pass. The rubric is refused while the file is missing. A comparison records each script's hash.
-  - **Try it first:** `gbench compare v7 --checks-only [--sources <folder>]` runs the scripts on the samples a comparison would read: each side's pass rate and failing examples, no judge, nothing recorded; a guardrail's line says `guardrail held` or `guardrail breached (v7 worse on 4 of 10 cases)`. With no sources it says so, `no sources: scripts see none`: a script reading them answers wrongly or nothing. It runs the rubric you proposed while it waits for the human's yes, else the one in force, and names which. In a draft it reads the samples its cases already hold, the versions of the experiment that last sent on them (`v7`, `original` as numbered there), and says so: try a script before the human agrees to make it a guardrail. The rubric step, once set with a script, offers this dry run as its first `next:`, before the person's ok.
-  - **No `"script"`:** you run it, and file it with `gbench grade` (`grades.md`).
-- **`"guardrail": true`, on any criterion or check:** the version must not be clearly worse on it. Paired by case, it is **breached** when the version's cases go down clearly more often than up (a sign test at 5 %), else **held**; one nothing could be read for (no sources, a script that failed) is **not checked**, never held. A breached guardrail counts against the version whatever its targets say; a confirm on one not checked says `guardrail not checked`, never confirmed. Make a guardrail of what must not regress, such as fact accuracy or a format; the rest is what the change tries to improve. A pairwise-graded guardrail is graded by the LLM that picks, so its grade can still sway the others', unless it has a single grader; a programmatic one cannot. The rubric's history and `show '@draft'` name each guardrail and script, and a change of either, so the human sees what they agree to.
-- **`"threshold"`, optional, on any criterion or check:** a bar each side is read against, `{ "min": 4, "share": 0.9 }` (90 % of replies graded 4 or more), a check's `{ "share": 0.9 }` (its pass rate). The comparison says each side `meets bar` or `below bar`. It never blocks a keep and is no guardrail.
-- **`judge`, optional:** a file of the project's own instructions: who reads, what they must know of the product. Not what you changed, nor what you hope for.
-- **The pairwise judge picks, it does not grade:** per criterion, reply 1, reply 2 or a tie, reason first. A single grader and a script grade; the scale of a single grader is 1 to 10 (10 fully met, 8 one small thing, 6 does the job, 4 a clear fault, 2 not met), or 1 to 5 by its anchors.
-- **`"scale"`, on a judged criterion: its anchors,** `{ "1": "<what a 1 is>", "2": …, "5": "…" }`, five lines, one line each. A single grader grades 1 to 5 by them instead of 1 to 10; the pairwise judge picks the reply that stands higher on them. Anchors that name what each grade looks like spread the grades where a free scale bunches them at 5 to 7. The page shows them folded under the criterion; `show '@draft' --md` lists them.
-- **`"grader"`, on a judged criterion: `"pairwise"` (the default: the LLM that reads both replies picks on it) or `"single"`: an LLM of its own** grades it, each reply alone, never beside the other, against what its case gives (the sources too). The picking judge does not see it, so it cannot sway the picks: give a single grader to a criterion that sways the others (facts sway everything). Add `"brief"`, what that single grader is told beside the question: what to flag. It flags the passages that lower the grade, each with why; the pair shows them. As a guardrail its grades are compared by case like any other's. One such criterion costs one more set of judge files a comparison, not one judge a criterion: keep it for those that need it.
+- **At most 5 criteria graded by an LLM**, any number of checks. Each asks one question of one output read alone: not "shorter than today's", no judge sees today's.
+- **`nodes`**: the nodes whose output the criterion reads, `["<node>", …]` or `"*"` (the default). Each must be a node of the cases' graph; a fault names the graph's nodes.
+- **`grader`**: `"pairwise"` (the default: an LLM reads both outputs and picks A, B or tie, each pair shown both ways round), `"single"` (an LLM grades each output alone, 1 to 5 by the anchors, against what its case gives; it cannot sway the picks, so give it to what sways everything, such as facts), or `"programmatic"` (a check, pass or fail, deterministic).
+- **`scale`**: five anchors, grade 1 first, one line each (a list, or `{ "1": …, "5": … }`). Anchors that say what each grade looks like spread the grades; the pairwise judge picks the output that stands higher on them.
+- **`brief`**: a single grader's, what to flag beside the question.
+- **`threshold`**: a bar each side is read against, `{ "min": 4, "share": 0.9 }` (a check: `{ "share": 0.9 }`). It says `meets bar` or `below bar`; it never blocks a keep.
+- **`guardrail`**: `true` (on the nodes it reads) or `["<node>", …]`. The version must not be clearly worse on it, case by case; a breached guardrail counts against the version whatever else it won. Make a guardrail of what must not regress.
+- **`judge`**: a file of the project's own instructions for every judge, relative to the project's folder: who reads the output, what they must know of the product. Never what you changed, nor what you hope for.
 
-```json
-{ "name": "no BS", "asks": "Is every claim backed by the sources, and nothing said for show?", "grader": "single", "guardrail": true,
-  "brief": "Flag every claim the sources do not back, filler and buzzwords, vague or unfalsifiable claims, and sentences that add nothing for the posting.",
-  "scale": { "1": "mostly unbacked claims or filler", "2": "several unbacked or vague claims", "3": "one or two unbacked claims, or filler",
-             "4": "one vague phrase, every claim backed", "5": "every claim backed, nothing said for show" } }
+## Readers: what a judge reads of a sample
+
+A sample is each node's output and the node's input (its **sources**). By default a node whose output holds messages reads as its last AI message's text, any other output as its JSON pretty-printed, and several nodes each under `### <node>`; the sources are what the node was given.
+
+When the person reads something else (a field of a dict, the text the app shows), write a reader: `readers/<name>.mjs` in the project's bench folder (a missing one is refused with its full path), then `gbench compare original v2 --reader <name>`:
+
+```js
+// nodes: [{ node, output }], each node's output as recorded (its state update); sources: the node's input
+export default ({ nodes, sources }) => {
+  const out = nodes.find((each) => each.node === "write")?.output;
+  if (!out?.summary) return { leftOut: "no summary" };
+  return out.summary;
+};
 ```
 
-Draft it from the human's words; it is agreed with the draft. Then the self-check, before any version: `gbench compare baseline baseline`, the baseline against itself, fresh judges, one a file, as the tool says. A rubric with a single grader adds its files, `single-<criterion>-1.txt`, to the same list: start them with the others, each a fresh agent told the same line, `Read <file>, whole, and do exactly what it says.`. Start the judges and wait: gbench records each judge's file as it comes in, and the page shows `k of N judges in`. Run the comparison's line once they are all done: it reads the evidence. A file that stopped half written says `judge file <file> failed: <why>`; start a fresh judge on that same file. Its win rate on every criterion should be near 50 %, the judge favouring no side; its consistency, the same pick when a pair is shown both ways round, 70 to 90 % as is usual; position and length bias near 50 %, which is none. If not, reword the rubric. Then calibrate (below).
+It returns the text, or `{ leftOut: '<why>' }` for a sample nobody would read; the comparison counts what was left out and why. One reader for both versions; it must not use the network nor import the project's code.
 
-### When it changes
+## Checks: what code can tell
 
-The rubric is the human's. It changes in two ways and no third:
+A programmatic criterion's `check` is a built-in or a file:
 
-- **They ask for it:** `gbench experiment --rubric <file> --agreed '<their words>'`. It holds at once, no second yes. If you had to interpret what they said, show them the criterion first.
-- **You propose it:** `gbench experiment --rubric <file> --why '<why>'`. Nothing changes and nothing stops before their yes. Show them old and new side by side in the chat, as the answer prints them, with your reason; then `gbench experiment --agreed '<their words>'`, or `--rubric keep --agreed '<their words>'` for their no.
+- `words <range> [--node <n>]`: `45-65`, `45-`, `-65`, or one number for at most it.
+- `numbers-in-sources [ignore <regex>] [--node <n>]`: every number of the output is in the node's input; `ignore` skips a number the regex matches with up to 3 words after it (`ignore (years?|days)`).
+- `<name>`: `checks/<name>.mjs` in the project's bench folder, declaring the nodes it reads:
 
-The file is the same, whole: what it leaves out is dropped. A comparison already with its judges ends under the rubric it began with. `gbench compare --again` has the same samples judged by the new one, by fresh judges, nothing sent; never set its grades against the ones before. A keep, and what confirms it, rest on the rubric in force: judge again first, it costs no send.
-
-A rubric for the next experiment is its draft's: `gbench experiment "<question>"`, then `--rubric <file> --why` on it, while the other runs.
-
-## Calibrating the judges
-
-After the self-check, `gbench calibrate` draws 30 baseline pairs, 15 by lot and 15 where the judges split, and the person labels them on the page, blind, as the judges saw them: A, tie or B on each criterion. Labels never reach a judge. While they label, say nothing of what the judges picked. Replies in a language they do not read: have a fresh subagent translate both sides, without telling it which is which, and give them with `gbench compare <a> <b> --translations <file>`; they alone see them. Run `gbench calibrate` again for how far they are (exit 7 while they label), then each criterion's agreement and Cohen's κ with its 95 % range: **trusted from 0.6**. A criterion not trusted is said beside its evidence wherever it shows.
-
-- **How the person labels:** one criterion at a time, all its pairs, then the next; each screen one question and A, tie or B, the pairs in a new order per criterion. They can go back to any pair and change a label; after the last one comes a review, and the labels count only once they confirm it there. Until then calibration reads as waiting.
-- **`--judge-model <name>`** with the draw: the judges' model. Another one later, or a change of a criterion's question, levels, grader or brief, asks that criterion again.
-- **Across rubrics:** a criterion keeps its calibration while its definition is unchanged; only the changed ones are due, and a new draw or `--verify` asks only those. `--rubric <n>` reads an older rubric's labels.
-- **A criterion not trusted:** `gbench calibrate --disagreements '<criterion>'` lists the pairs labelled otherwise, both replies, both picks and the judge's why, and prints the page link where the person sees them side by side, on a phone too. Give them the link, ask why in the chat, then propose the rubric fix (`gbench experiment --rubric <file> --why`). `--verify` is refused until that criterion is reworded: on their yes to the new wording, `gbench calibrate --verify '<criterion>'`, 20 fresh pairs on that criterion, none labelled before.
-- **They choose not to:** `gbench calibrate --skip '<their words>'`; the rubric shows `not calibrated`.
-- **Golden samples, the other check:** replies written to earn a known grade on a criterion, e.g. one story split over three lines (expected 1), over two (2), told in one line (5). Write them to a file, `[{ "id", "title", "text", "expect": { "<criterion>": <grade> }, "why" }]` (`heading` or `case` for what it answers, `sources` for its facts, `reply` for a raw answer the experiment's reader reads), and store them with `gbench golden <file> --why '<why>'`. It prints the list: show it to the person in the chat, then record their ok, `gbench golden --ok '<their words>'`. Then `gbench calibrate --golden`: start each file it names with a fresh judge, as for a comparison; they are shaped as real samples, so a judge cannot tell. Run it again: per criterion, `matched 11 of 12 · within one 12 of 12`, and the samples its judges split on; `--golden --misses '<criterion>'` gives them with the judges' whys. A change to a sample asks for the ok again; a reworded criterion is graded again. Fast and cheap: use it for rule-like criteria, and the person's labels for taste.
-- **Examples in the rubric:** a judged criterion may carry `"examples": [{ "text", "grade", "why" }]`, replies its judges are shown as examples of a level. A golden sample that is also an example is never scored: `calibrate --golden` refuses it, naming it.
-
-## Judged outside the bench
-
-Verdicts the human already has, from their own judges: `gbench compare v12 original --import <file>`, a line a pair, a pick per criterion: `{"a":"v:<variant>/t:<n>","b":"v:<variant>/t:<n>","first":"a","criteria":{"clear":"a","fits the posting":"tie"},"why":"…","judge":"<who>","blind":true}`, grades optional. A line with one pick for the whole pair (`"pick"`) is refused. It is a finished comparison of its own, `imported` on every line: history beside the bench's, never what a keep rests on alone nor what confirms one. Each sample must be its version's; the same file twice is refused. Two lines for one pair, both ways round, give its consistency.
-
-## The judges' folder
-
-`gbench compare` writes the judges' files under `~/.graph-bench/judges/`, which holds nothing else. If your session asks before it reads or writes there, ask the human **once**, at the first comparison, to allow that folder; without it every judge stops at a prompt. The rule, for their settings (`/permissions`, or `permissions.allow`):
-
-```json
-"Read(~/.graph-bench/judges/**)", "Edit(~/.graph-bench/judges/**)"
+```js
+export const nodes = ["write"];       // or "*"
+export default ({ nodes, sources, arg }) => {
+  const summary = nodes.find((each) => each.node === "write")?.output?.summary ?? "";
+  return /\bI\b/.test(summary) ? { pass: false, why: "written in the first person" } : { pass: true, why: "no first person" };
+};
 ```
 
-`--out <folder>` puts them elsewhere. A picking judge answers a line a pair, `{"pair":"<id>","criteria":{"<name>":{"why":"…","pick":"A"|"B"|"tie"}}}`, A the reply shown first, its reason before its pick; a judge file in an older shape is failed, and its judge is run again on the same file. A judge that may read and not write answers with its lines: hand them over, all judges' together, with `gbench compare v12 --picks -`.
+`arg` is what follows the name in the rubric. A check that throws or answers another shape is reported as failed, never a pass. Try the checks alone, no judge: `gbench compare original v2 --checks-only`.
 
-## What a judge reads
+## A comparison
 
-The rubric, then pairs: what both replies answer, reply 1, reply 2. Never a version, its prompt or a name.
+```sh
+gbench compare original v2 [--targets <criterion>[,..]] [--reader <name>]
+```
 
-- **`--replies <reader>`** when the reader sees something else than the API gives: a reply in JSON with thinking nobody reads, words and a question the app shows under them. Write the rule once, `<reader>.mjs` in the readers folder every draft prints (`readers: <path>`): `export default ({ reply, case }) => text`, `reply` a string (a JSON answer pretty-printed), or `{ leftOut: '<why>' }` for a reply no reader sees (a lone tool call). Give it once: in the draft (`gbench experiment --replies <reader> --sources <folder>`, or `"replies"` and `"sources"` in the mandate file), or on the first compare. The experiment keeps both; every later compare, `--fresh` and `--checks-only` too, reads them with no flag and says so in one line. A flag overrides. One rule for both versions, so a reader, not lines you write per sample. Its pair goes when left out, and the comparison says so beside it; over 1 in 10 of one side left out, its evidence is read with care, said why. A file of lines, `{"reply":"v:c7-2/t:1","text":"…"}` one a sample, still works, given again each compare. The same samples judged again under another reader are a pilot, named after it.
-- **`--sources <folder>`**, `<case>.txt`, for facts the judge needs. A message that differs between the two versions is kept from it, and the answer counts them: if one holds a fact, give it here.
-- **Forgot one?** Run the same line again with it: a comparison no judge has picked on yet is drawn again under its number, its old files removed. One with picks stays as it was. `--fresh` reads the sources the last comparison read; its replies it cannot, so it asks for `--replies` again, your file covering the new samples too.
+1. The first line draws the pairs from the rounds' samples and writes the judges' files, one per criterion and order, under the bench home's `judges/<project>/compare-<n>/`; it lists them as `judge files waiting`.
+2. Start one fresh `graph-bench:judge` per file, together, in the background, each told only `Read <file>, whole, and do exactly what it says.` A judge writes its answers beside its file (`.jsonl`), read as they come; the page shows how many are in. A judge that may not write there answers with its lines: write them to that `.jsonl` path yourself, unchanged.
+3. The same line again reads the answers: per criterion a verdict with its 95 % interval, per case its paired difference.
+
+- `--targets`: only these criteria. `--checks-only`: only the programmatic ones. `--again`: the same samples judged again as a new comparison, the old kept. A comparison whose judges answered is never drawn again: new samples are judged with `--again`.
+- `gbench show compare:<n>` the whole comparison; `compare:<n>/p<k>` one pair with every answer on it.
+- **The judges' folder**: if your session asks before it reads or writes there, ask the person once, at the first comparison, to allow it, e.g. `"Read(~/.graph-bench/judges/**)", "Edit(~/.graph-bench/judges/**)"` (or under their `GBENCH_HOME`). Without it every judge stops at a prompt.
 
 ## The numbers
 
-- **Each criterion on its own:** its win rate on cases, a case counted once as the mean of its pairs, a tie as half, with its 95 % CI: `clear 68 % (95 % CI 55–79)  14 W · 3 T · 4 L on 21 cases`. Better or worse on it only when 50 lies outside the interval, else the same. There is no overall pick and no verdict.
-- **The targets lead:** a version's `--targets` (`experiments.md`) open its evidence line, `better on clear 68 % (55–79) · same on plain · guardrails held`; a keep is measured, and confirmed, on them.
-- **Grades explain, never decide:** a single grader's and a script's, case by case beside the picks.
-- **A pilot** leans; enough to continue or drop, not to keep. With one sample a case, every comparison is a pilot.
-- **Differences are never added up.** How far the best version is from the original is measured: `gbench compare v12 original --fresh`.
-- **The same on a target:** this many samples cannot tell the two apart. Drop it, continue, or draw more samples and compare on those with `--fresh`. A finished comparison stands: only fresh samples open another, and it says how many came before it.
-- **The more versions, the more luck:** some look better without being so. The block says how many were tested; fresh samples on the same cases settle it.
-- **What the human kept, only the human drops.**
+- **Each criterion on its own**: a pairwise criterion's win rate on cases, a single grader's difference in grades, each with its 95 % interval; better or worse only when the interval leaves no difference out, else the same. There is no overall winner.
+- **Too few cases**: below 5 cases a criterion reads `too few cases` and decides nothing; draw more cases, not more samples.
+- **Per case**: `gbench rates exp:<n>` gives each case's paired delta, lowest first: read the worst cases' samples before you decide.
+- Differences are never added up across criteria or comparisons.
 
-Who wrote a pick the bench cannot see: that is on you. Flags: `gbench compare --help`, `gbench decide --help`.
+## The self-check
+
+Before any version is judged: `gbench compare original original`, fresh judges. Pairwise: the same pick when a pair is shown both ways round (position consistency, 70 to 90 % is usual); single: the same grade twice (test–retest). A criterion that could not be measured is never failed. If one fails, propose a reworded rubric to the person: a started experiment's rubric is fixed, so end it and draft again.
+
+## Calibrating the judges
+
+`gbench calibrate` draws 30 pairs its comparisons judged (half where the judges split, half by lot, never the test set); the person labels them on the page's Calibration screen, blind and shuffled, A, tie or B, one criterion per pass, editable until they confirm. Say nothing of the judges' picks while they label. `gbench calibrate` again: how far they are (exit 7 while they label), then per criterion the agreement and Cohen's κ with its 95 % range, **trusted from 0.6**.
+
+- Outputs in a language they do not read: have a fresh subagent translate both sides without telling it which is which, then `gbench compare --translations <file>`, one line a sample `{"sample":"exp:<n>/<case>/<version>/<k>","text":"…"}`; only the person sees them.
+- `--judge-model <model>` with the draw: the judges' model; another later makes every criterion due again.
+- A criterion not trusted: `gbench calibrate --disagreements <criterion>` lists the pairs labelled otherwise, both outputs and the judge's reason; ask the person why, propose a reworded criterion for the next draft, then `gbench calibrate --verify <criterion>`, 20 fresh pairs.
+- They choose not to: `gbench calibrate --skip '<their words>'`; the rubric shows not calibrated.
+- Labels carry to a later rubric that left a criterion's words alone.
+
+## Golden samples
+
+Outputs written to earn a known grade on a criterion, in the sample shape:
+
+```json
+[{ "id": "short-1", "case": "t-r4-s2", "nodes": [{ "node": "write", "output": "…" }], "sources": "…",
+   "expect": { "facts": 5 }, "why": "every fact from the input" }]
+```
+
+`gbench golden <file> --why '<why>'` stores them (a sample of the same id is replaced) and prints the list: show it to the person, then `gbench golden --ok '<their words>'`. A recorded sample as a golden one: `gbench golden exp:3/t-r4-s2/v2/1 --expect '{"facts":5}' --why '<why>'`. `gbench golden --drop <id> --why '<why>'` removes one; any change asks for the ok again. Then `gbench calibrate --golden [<criterion>]`: hand each file it names to a fresh judge, as for a comparison; they read as real samples. Run it again for each criterion's matched and within-one counts. Fast and cheap: golden samples for rule-like criteria, the person's labels for taste.
+
+Flags: `gbench compare --help`, `gbench calibrate --help`, `gbench golden --help`.

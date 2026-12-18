@@ -15,11 +15,11 @@ The same for every verb; each verb's `--help` ends on the ones it gives.
 | 4 | no progress | the run stopped moving; read it with `show` |
 | 5 | unreachable | `troubleshooting.md` |
 | 6 | interrupted | `gbench show '@interrupted'`, then `resume` |
-| 7 | waiting for the human | ask them, record their words (`experiments.md`); `gbench wait '@exp'`. A send the human must allow, and `wait`, exit 7; `show` exits 0 and says `human needed: …` |
+| 7 | waiting for the person | ask them, record their words (`experiments.md`); `gbench wait '@exp'`. A send the person must allow, and `wait`, exit 7; `show` exits 0 and says `human needed: …` |
 
 ## next: lines
 
-Every answer ends with a `next:` line: the command that comes next, runnable as printed. Follow it unless the human's task says otherwise.
+Every answer ends with a `next:` line: the command that comes next, runnable as printed. Follow it unless the person's task says otherwise.
 
 ## --json
 
@@ -31,9 +31,11 @@ Every verb takes `--json`, compact unless `--pretty`. Use it to parse an answer.
 - `<graph_id>/<run>/<call>[:<block>]`: a model call (`0001`…), one block. `:response` and `:system` in place of a block: the answer's text, the system prompt.
 - `'@interrupted'`: threads waiting on a resume.
 - `lab:<name>`; `v:<variant>[/t:<n>[/ask:<k>]]`: a variant, a sample, an ask.
-- `'@exp'` | `exp:<n>`: the open experiment, or one by number.
-- `v12`, `original`: a version of it, `v12/<case>` one case's samples; `baseline`; `compare:<n>[/<pair>]`: a comparison, one pair; `tag:<t>`: a tag's labs.
-- `r-<id>`: a reply of a blind read (`judging.md`), for `gbench grade`.
+- `'@exp'` | `'@draft'` | `exp:<n>`: the open experiment, the draft, or one by number.
+- `original`, `v2`: versions, by the names `gbench version` gives them (`versions.md`).
+- `case <name>`, `sample exp:<n>/<case>/<version>/<k>`: a case, a sample (`gbench show case …`, `gbench show sample …`); a sample id is the same in `note`, `golden` and every exported row.
+- `compare:<n>[/p<k>]`: a comparison, one pair.
+- `tag:<t>`: every sample of a tag's labs.
 
 ## Quoting
 
