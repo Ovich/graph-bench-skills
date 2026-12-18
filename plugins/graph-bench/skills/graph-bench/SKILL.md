@@ -9,12 +9,12 @@ graph-bench is a local bench for eval-driven development of LangGraph apps, Pyth
 
 ## The command
 
-Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.1.13 …`. Node is all it needs. `gbench --version` says which bench answers; `gbench --help` lists the verbs, the exit codes and the environment it reads.
+Every command in this skill and its references is written `gbench …` and is run as `npx -y graph-bench@0.2.0 …`. Node is all it needs. `gbench --version` says which bench answers; `gbench --help` lists the verbs, the exit codes and the environment it reads.
 
 The first call, from the project's folder (the one holding `langgraph.json`):
 
 ```sh
-npx -y graph-bench@0.1.13 http://localhost:<port>
+npx -y graph-bench@0.2.0 http://localhost:<port>
 ```
 
 It starts (or joins) this folder's instance, attaches the server, prints the page's address (`http://localhost:<port>/`, the same on every start unless another program took its port) and the brief: the servers, their graphs, whether the bench records, what happened since the last brief, and a `next:` line. In an app project (no `langgraph.json`), run it bare, without a URL, and read [references/app-projects.md](references/app-projects.md).
@@ -65,7 +65,7 @@ What you write into the records reads the same way:
 
 ## The rules
 
-1. **Install**: run the bench only as `npx -y graph-bench@0.1.13` (the pinned version); never install it globally unless the person asks.
+1. **Install**: run the bench only as `npx -y graph-bench@0.2.0` (the pinned version); never install it globally unless the person asks.
 2. **Keys**: never set or export `ANTHROPIC_API_KEY`, or any `ANTHROPIC_*` variable, in your own shell: Claude Code would bill that key instead of the person's subscription. The bench's own key for lab sends is `GBENCH_ANTHROPIC_API_KEY`, set by the person in the shell that runs `gbench resend`; replays run on the version's own server, with the project's own keys. Never write a key to a file, print it, or ask for it in chat.
 3. **Spend**: every paid send (an experiment's round or confirm, a scratch replay, a lab's changed send, `gbench run`) is checked against the project's cap, which only the person sets (`gbench budget … --ok`); an experiment's sends also against its mandate's budget, agreed in the wizard. A lab's original-context samples and asks are free. `--ok`, `--why` on a budget, `--answer`, `--skip` and `--unpriced-ok` carry the person's words verbatim, never paraphrased or invented. Record what they say unasked too (`gbench human --answer`).
 4. **What you may not decide**: the rubric, the cases, the versions compared, the budget and the cap, a keep, calibrating or skipping it, the golden set, a failure type, and lifting their Pause are the person's. You propose; their words close it. A keep needs their yes in chat before `gbench decide <v> keep`, its reason quoting them.

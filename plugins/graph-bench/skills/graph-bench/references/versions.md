@@ -16,13 +16,15 @@ Any branch, tag or commit (`main`, `v1.4.0`, `HEAD`, `3f2a9c1`); gbench makes a 
 
 1. Make the change in a git worktree of the project's repository, never in the checkout the person works in: `git worktree add ../<repo>-v2 -b try/v2`, edit there, commit.
 2. `gbench version add v2 --worktree ../<repo>-v2 --why '<what it changes>'`: installed once per lockfile, the copy files put in, served on a free port; `--for <s>` how long its server has to answer (default 120). A subfolder of the worktree names the worktree.
-3. `gbench version list`: the pinned original, then each version, its commit, its files against the original, served or stopped.
+3. `gbench version list`: the pinned original, then each version, its commit, its files against the original, served, stopped or missing.
 
 A name is a letter, then letters, digits, `.`, `_` or `-`; `original` and `all` are taken. `--why` is the change itself, short, in words the person reads cold: it shows on their page. One change is one version: a further change is a new commit and a new name (`v3`), so every sample names the code it ran.
 
 ## Stopping them
 
-`gbench version stop <name>` or `gbench version stop --all`: the server ended, its port confirmed free, the copied files deleted. Stop them when the experiment's work is done; a round or a replay serves them again when it needs them. There is no verb that forgets a version.
+`gbench version stop <name>` or `gbench version stop --all`: the server ended, its port confirmed free, the copied files deleted. Stop them when the experiment's work is done; a round or a replay serves them again when it needs them.
+
+`gbench version rm <name>`: the version dropped, its server stopped first; a worktree is removed only when gbench made it (the pinned original's), never yours. A version whose worktree is gone is listed `missing`: never offered by default, refused in a round; drop it with `rm`.
 
 ## gbench.json, all optional
 

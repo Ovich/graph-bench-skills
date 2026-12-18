@@ -30,9 +30,11 @@ The wizard's step 3, `gbench experiment --rubric <file> --why '<why>'`. Draft it
 
 ## Readers: what a judge reads of a sample
 
-A sample is each node's output and the node's input (its **sources**). By default a node whose output holds messages reads as its last AI message's text, any other output as its JSON pretty-printed, and several nodes each under `### <node>`; the sources are what the node was given.
+A sample is each node's output and the node's input (its **sources**). A judge reads the outputs only: by default a node whose output holds messages reads as its last AI message's text, any other output as its JSON pretty-printed, and several nodes each under `### <node>`. What the node was given never shows to a judge unless a reader brings it in.
 
-When the person reads something else (a field of a dict, the text the app shows), write a reader: `readers/<name>.mjs` in the project's bench folder (a missing one is refused with its full path), then `gbench compare original v2 --reader <name>`:
+The project's readers and checks live in two folders of its bench folder; the draft (`gbench show '@draft'`), the rubric step and every `compare` answer name them, `readers: <path>` and `checks: <path>`.
+
+When the person reads something else (a field of a dict, the text the app shows), or a judge needs the input beside the output, write a reader: `<name>.mjs` in the readers folder, then `gbench compare original v2 --reader <name>`:
 
 ```js
 // nodes: [{ node, output }], each node's output as recorded (its state update); sources: the node's input
@@ -51,7 +53,7 @@ A programmatic criterion's `check` is a built-in or a file:
 
 - `words <range> [--node <n>]`: `45-65`, `45-`, `-65`, or one number for at most it.
 - `numbers-in-sources [ignore <regex>] [--node <n>]`: every number of the output is in the node's input; `ignore` skips a number the regex matches with up to 3 words after it (`ignore (years?|days)`).
-- `<name>`: `checks/<name>.mjs` in the project's bench folder, declaring the nodes it reads:
+- `<name>`: `<name>.mjs` in the checks folder, declaring the nodes it reads:
 
 ```js
 export const nodes = ["write"];       // or "*"
@@ -70,7 +72,7 @@ gbench compare original v2 [--targets <criterion>[,..]] [--reader <name>]
 ```
 
 1. The first line draws the pairs from the rounds' samples and writes the judges' files, one per criterion and order, under the bench home's `judges/<project>/compare-<n>/`; it lists them as `judge files waiting`.
-2. Start one fresh `graph-bench:judge` per file, together, in the background, each told only `Read <file>, whole, and do exactly what it says.` A judge writes its answers beside its file (`.jsonl`), read as they come; the page shows how many are in. A judge that may not write there answers with its lines: write them to that `.jsonl` path yourself, unchanged.
+2. Start one fresh `graph-bench:judge` per file, together, in the background, each told only `Read <file>, whole, and do exactly what it says.` A judge writes its answers beside its file (`.jsonl`), read as they come; the page shows how many are in. A judge that may not write there answers with its lines: hand them over unchanged, all judges' together, `gbench compare original v2 --picks -` (or `--picks <file>`); each line goes to the file holding its id, the first answer on an item stands, and a line set aside is named (exit 1).
 3. The same line again reads the answers: per criterion a verdict with its 95 % interval, per case its paired difference.
 
 - `--targets`: only these criteria. `--checks-only`: only the programmatic ones. `--again`: the same samples judged again as a new comparison, the old kept. A comparison whose judges answered is never drawn again: new samples are judged with `--again`.
