@@ -39,7 +39,7 @@ Once started, the cases, versions and rubric are fixed: to change them, `gbench 
 - `--pause` and `--continue` (a pause stops every send; lift it only on their word), `--end`, `--list` (every experiment);
 - `gbench experiment exp:<n> --reopen`: an ended one running again, its samples, comparisons and decisions kept.
 
-After the start, before any version is judged: the **self-check**, `gbench compare original original`, then **calibration**, `gbench calibrate` ([judging.md](judging.md)). Then rounds ([round.md](round.md)) and comparisons.
+After the start, in this order: the first round ([round.md](round.md)), then the **self-check** on its samples, `gbench compare original original`, then **calibration**, `gbench calibrate` ([judging.md](judging.md)), and only then `gbench compare original <v>`. The `next:` lines after the start and after a complete round route through the self-check while the experiment has none: follow them, never skip to `compare original <v>`.
 
 ## Decisions
 

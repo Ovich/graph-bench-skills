@@ -34,6 +34,8 @@ A sample is each node's output and the node's input (its **sources**). A judge r
 
 The project's readers and checks live in two folders of its bench folder; the draft (`gbench show '@draft'`), the rubric step and every `compare` answer name them, `readers: <path>` and `checks: <path>`.
 
+**A criterion that needs the input** (does the answer fit the question, follow the request, use the sources) cannot be judged on the outputs alone: add a reader that names those sources and shows them beside the output. `compare` warns when a criterion's words mention the input, the request, the question, the prompt or the sources and no reader is set.
+
 When the person reads something else (a field of a dict, the text the app shows), or a judge needs the input beside the output, write a reader: `<name>.mjs` in the readers folder, then `gbench compare original v2 --reader <name>`:
 
 ```js
@@ -85,6 +87,7 @@ gbench compare original v2 [--targets <criterion>[,..]] [--reader <name>]
 - **Too few cases**: below 5 cases a criterion reads `too few cases` and decides nothing; draw more cases, not more samples.
 - **Per case**: `gbench rates exp:<n>` gives each case's paired delta, lowest first: read the worst cases' samples before you decide.
 - Differences are never added up across criteria or comparisons.
+- **Identical pairs**: a pair whose two outputs are the same is tied without a judge. When every pair of a criterion is identical it reads `<n> pairs identical · tied`, with no win rate and no interval: the versions do not differ there, and no judge was asked.
 
 ## The self-check
 
