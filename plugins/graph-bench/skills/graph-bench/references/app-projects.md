@@ -1,6 +1,6 @@
 # App projects: graphs an app runs in its own process
 
-Open this when the folder has no `langgraph.json` and the app (an API, a worker, a script) invokes its compiled graphs itself.
+Open this when the folder has no `langgraph.json`, above or below, and the app (an API, a worker, a script) invokes its compiled graphs itself.
 
 Only request files, no app to run? Nothing here is needed: `gbench lab --from-request <folder> --tag <t>` brings them in (`labs.md`).
 

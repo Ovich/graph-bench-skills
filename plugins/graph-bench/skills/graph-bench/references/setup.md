@@ -8,7 +8,8 @@ From the LangGraph project's folder:
 
 1. Bare `gbench`: starts this folder's instance (or joins it) and prints the page's address and the brief.
    - **A server already answers on port 2024** (`127.0.0.1` or `[::1]`): its graphs are attached.
-   - **Nothing served yet, a `langgraph.json` found** (this folder, or up to the git root): the brief names its graphs and prints the exact start command as `next:`. Serving is the person's: tell them the command. Start it yourself, in the background, only when the person says yes; the server takes its key from the project's own `.env`, never from your shell. The bench attaches by itself once the server answers.
+   - **Nothing served yet, a `langgraph.json` found** (this folder, up to the git root, or the only one below the project's folder): the brief names its graphs and prints the exact start command as `next:`. Serving is the person's: tell them the command. Start it yourself, in the background, only when the person says yes; the server takes its key from the project's own `.env`, never from your shell. The bench attaches by itself once the server answers.
+   - **Several servers named**: the project holds more than one `langgraph.json`; attach the one you work on, or run from its folder.
    - **No `langgraph.json`**: the bench reads the folder as an app project. If the app invokes its graphs in its own process, go to `app-projects.md`. To serve the graphs with LangGraph's Agent Server instead, propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
 2. `gbench <server url>`: attach a server on another address or port.
 
