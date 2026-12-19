@@ -75,7 +75,7 @@ gbench compare original v2 [--targets <criterion>[,..]] [--reader <name>]
 
 1. The first line draws the pairs from the rounds' samples and writes the judges' files, one per criterion and order, under the bench home's `judges/<project>/compare-<n>/`; it lists them as `judge files waiting`.
 2. Start one fresh `graph-bench:judge` per file, together, in the background, each told only `Read <file>, whole, and do exactly what it says.` A judge writes its answers beside its file (`.jsonl`), read as they come; the page shows how many are in. A judge that may not write there answers with its lines: hand them over unchanged, all judges' together, `gbench compare original v2 --picks -` (or `--picks <file>`); each line goes to the file holding its id, the first answer on an item stands, and a line set aside is named (exit 1).
-3. The same line again reads the answers: per criterion a verdict with its 95 % interval, per case its paired difference.
+3. The same line again reads the answers: per criterion a verdict with its interval, per case its paired difference.
 
 - `--targets`: only these criteria. `--checks-only`: only the programmatic ones. `--again`: the same samples judged again as a new comparison, the old kept. A comparison whose judges answered is never drawn again: new samples are judged with `--again`.
 - `gbench show compare:<n>` the whole comparison; `compare:<n>/p<k>` one pair with every answer on it.
@@ -83,7 +83,7 @@ gbench compare original v2 [--targets <criterion>[,..]] [--reader <name>]
 
 ## The numbers
 
-- **Each criterion on its own**: a pairwise criterion's win rate on cases, a single grader's difference in grades, each with its 95 % interval; better or worse only when the interval leaves no difference out, else the same. There is no overall winner.
+- **Each criterion on its own**: a pairwise criterion's win rate on cases, a single grader's difference in grades, each with its interval; better or worse only when the interval leaves no difference out, else the same. There is no overall winner. The interval is at 95 %; stricter at each later look at the test cases, and, in an experiment with no test cases, over the versions tried (four tried: 98.75 %).
 - **Too few cases**: below 5 cases a criterion reads `too few cases` and decides nothing; draw more cases, not more samples.
 - **Per case**: `gbench rates exp:<n>` gives each case's paired delta, lowest first: read the worst cases' samples before you decide.
 - Differences are never added up across criteria or comparisons.

@@ -5,8 +5,10 @@ Reread this at every round. The how is in `experiments.md`, `replay.md` and `jud
 ## The round
 
 ```sh
-gbench resend --tag <t> --versions original,v2 --n 3 --dry
-gbench resend --tag <t> --versions original,v2 --n 3
+gbench resend --tag <t> --versions original --n 3 --dry   # the first: the original alone
+gbench resend --tag <t> --versions original --n 3
+gbench resend --tag <t> --versions v2 --n 3 --dry         # then each version, as it is written: it joins
+gbench resend --tag <t> --versions v2 --n 3
 ```
 
 Each case of the tag replayed `--n` times (1–20) on each version, ids `exp:<n>/<case>/<version>/<k>`, every call recorded and priced.
@@ -14,7 +16,9 @@ Each case of the tag replayed `--n` times (1–20) on each version, ids `exp:<n>
 - **Gated before any spend**: the experiment started, not paused, no question waiting on the person, every case checked on every version ([replay.md](replay.md), the refusals), its estimate within the mandate's budget and the project's cap. A refusal sends nothing and says why.
 - `--dry`: checked and priced, nothing sent. Always first; read its estimate against what is left.
 - `--through <node>`: each sample runs on through that later top-level node, for criteria that read what it made of the output.
-- The original's samples are reused from an earlier round or experiment while its commit is unchanged: only the missing ones are sent.
+- The original's samples are reused from an earlier experiment while its commit is unchanged. Name only the version that joins: naming the original too sends more of its samples, unless with `--missing`.
+- A version's code is fixed by its first sample: edit its worktree after that and the round is refused, with the line that adds the change as a new version. Edited while it is replayed, its samples are left out.
+- `<t>` is the tuning cases' tag: the test cases are `gbench confirm`'s alone.
 - `--missing`: brings each case and version to `--n` in all, nothing sent twice. A round that stopped (exit 3) is finished with the same line and `--missing`.
 - `--for <s>`: how long a version's server has to answer (default 120). `--unpriced-ok '<their words>'`: `experiments.md`.
 
@@ -34,6 +38,7 @@ Then `gbench compare original v2` ([judging.md](judging.md)).
 
 ## The decision
 
+- [ ] Made from another version of the experiment: that comparison too (`gbench compare v2 v3`, its `next:` line offers it), shown beside the verdict; the decision rests on the one with the original.
 - [ ] One per version, on a comparison with the original, its reason the criterion and figure as the bench gives them, then what stayed the same and each guardrail.
 - [ ] Before a keep: the person's yes in chat, quoted in the reason.
 - [ ] After a keep: `gbench confirm` on the test cases before any other keep.
