@@ -16,7 +16,7 @@ gbench lab --from-runs <graph_id> --node <node> --call <label> --tag <t>
 - One case per recorded input of the node, named after the tag, the run and the step (`t-r4-s2`); running the line again adds only what is new.
 - `--call <label|*.pattern>` keeps the inputs of runs where that model call ran in the node (its run name, tag or label).
 - **Known limit, app-started JS runs**: a run your app starts, captured by the Node hook only, gives its calls the node as their only label (the model's own tags and metadata reach LangChain's callbacks, not the hook). `--call <label>` then matches nothing, and its `next:` says so. Give the calls labels: name the run with the label (`runName`, or the model's `toJSON` id), or record through `gbench run`; or match by `--node` alone.
-- `--from-runs <graph_id>/recording:<n>` takes only that recording's runs of the graph.
+- `--from-runs <graph_id>/recording:<n>` takes only that recording's runs of the graph; `--thread <id>[,<id>]` only those conversations'. A wrong id is answered with the threads there are and their runs.
 - **One subgraph level down**: a node inside a subgraph of the graph is a case too; it replays with the subgraph's state, the subgraph runs on to its end, and only that node's output is kept (the sample says so).
 - Each refused input is named, with why, and the others are made: `refused <run>: <why>`.
 - Tag the tuning cases and the test cases apart (`--tag draft-tune`, `--tag draft-test`): the wizard takes them as `--cases <t> --test <t>` ([experiments.md](experiments.md)). A verdict needs cases from 6 threads at least, in each tag: the turns of one conversation, or cases of one input, count as one.
