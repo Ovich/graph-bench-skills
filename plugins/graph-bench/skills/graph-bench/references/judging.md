@@ -25,7 +25,7 @@ The wizard's step 3, `gbench experiment --rubric <file> --why '<why>'`. Draft it
 - **`scale`**: five anchors, grade 1 first, one line each (a list, or `{ "1": …, "5": … }`). Anchors that say what each grade looks like spread the grades; the pairwise judge picks the output that stands higher on them.
 - **`brief`**: a single grader's, what to flag beside the question.
 - **`threshold`**: a bar each side is read against, `{ "min": 4, "share": 0.9 }` (a check: `{ "share": 0.9 }`). It says `meets bar` or `below bar`; it never blocks a keep.
-- **`guardrail`**: `true` (on the nodes it reads) or `["<node>", …]`. The version must not be clearly worse on it, case by case; a breached guardrail counts against the version whatever else it won. Make a guardrail of what must not regress.
+- **`guardrail`**: `true` (on the nodes it reads) or `["<node>", …]`. The version must not be clearly worse on it, case by case; a breached guardrail counts against the version whatever else it won, and such a version is kept only on the person's own words (`--ok`). Make a guardrail of what must not regress.
 - **`judge`**: a file of the project's own instructions for every judge, relative to the project's folder: who reads the output, what they must know of the product. Never what you changed, nor what you hope for.
 
 ## Readers: what a judge reads of a sample
