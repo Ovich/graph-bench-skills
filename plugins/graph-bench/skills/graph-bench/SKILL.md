@@ -52,7 +52,7 @@ Technical and short, in the terms the bench prints.
 - Figures and identifiers first; always what was not better.
 - Never "better" without the criterion and the comparison it comes from (`compare:<n>`); no adjectives of your own.
 - One question a message. Another language if they write in it, the terms unchanged.
-- Say what a term means once, the first time it decides something: unconfirmed, a win may be partly luck; "too few cases" means fewer than 5 cases read on that criterion.
+- Say what a term means once, the first time it decides something: unconfirmed, a win may be partly luck; "too few cases" means the cases come from fewer recorded runs than a verdict needs, which the line names.
 - A draft: one step at a time, on its page (`gbench show '@draft' --md` for the chat); ask the question the `next:` line gives, never the whole draft at once.
 
 What you write into the records reads the same way:
