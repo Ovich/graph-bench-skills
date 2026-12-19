@@ -33,9 +33,10 @@ A draft is set in order, **1 cases, 2 versions, 3 rubric, 4 mandate, 5 start**. 
 
 ## Running
 
-Once started, the cases and the rubric are fixed: to change them, `gbench experiment --end` and draft another. What can change while it runs:
+Once started, the cases are fixed: to change them, `gbench experiment --end` and draft another. What can change while it runs:
 
 - **a version joins with its first round**, no ok needed within the agreed budget: `gbench version add v3 …`, then `gbench resend --tag <t> --versions v3 --n 3` (`--dry` says `v3 joins exp:<n>` and changes nothing). One with the same code as a version already in it is refused;
+- **the rubric**, on the person's word: `gbench experiment --rubric <file> --why '<why>'` proposes it, with the whole rubric in the file; show them both (`gbench show '@exp' --rubrics`), then `gbench experiment --ok '<their words>'`, or `gbench experiment --rubric keep --ok '<their words>'` for their no. Nothing changes and nothing stops before that. When they asked for the change themselves, `--rubric`, `--why` and `--ok` go in one line. A comparison stays with the rubric that judged it, and its figures are never set beside another rubric's. The `next:` lines then name what to judge again, `gbench compare original <v> --again`: the same samples, nothing sent;
 - the budget, on the person's word: `gbench experiment --budget <dollars> --why '<their words>'`;
 - `--pause` and `--continue` (a pause stops every send; lift it only on their word), `--end`, `--list` (every experiment);
 - `gbench experiment exp:<n> --reopen`: an ended one running again, its samples, comparisons and decisions kept.
@@ -69,7 +70,7 @@ A send whose recorded calls name a model the bench has no price for is refused. 
 
 What the person sees on the page, you read under the same names:
 
-- `gbench show '@exp'` (or `exp:<n>`, `--md` for the chat): its steps, cases, versions, rubric, mandate, spend, questions to the person.
+- `gbench show '@exp'` (or `exp:<n>`, `--md` for the chat): its steps, cases, versions, rubric, mandate, spend, questions to the person; `--rubrics` every rubric it was judged by: whose, why, what changed, what it judged.
 - `gbench show compare:<n>`: per criterion its verdict and interval, per case its paired difference, no overall winner; how many versions were tried by then and since, and how often one reads better by chance (an earlier verdict is never read again); `compare:<n>/p<k>` one pair, both sides and every judge's answer.
 - `gbench rates exp:<n> [--tag <t>]`: each comparison per criterion, then every case's paired delta, lowest first.
 - `gbench show sample <id> [--node <n>]`, `gbench show case <name>` ([replay.md](replay.md)).

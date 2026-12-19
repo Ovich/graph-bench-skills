@@ -4,7 +4,7 @@ Open this to write the rubric, at the first comparison, and to calibrate the jud
 
 ## The rubric
 
-The wizard's step 3, `gbench experiment --rubric <file> --why '<why>'`. Draft it from the person's words; it is agreed with the draft and fixed once the experiment starts.
+The wizard's step 3, `gbench experiment --rubric <file> --why '<why>'`. Draft it from the person's words; it is agreed with the draft, and changes later only with the person's yes ([experiments.md](experiments.md), *Running*).
 
 ```json
 {
@@ -91,7 +91,7 @@ gbench compare original v2 [--targets <criterion>[,..]] [--reader <name>]
 
 ## The self-check
 
-Before any version is judged: `gbench compare original original`, fresh judges. Pairwise: the same pick when a pair is shown both ways round (position consistency, 70 to 90 % is usual); single: the same grade twice (test–retest). A criterion that could not be measured is never failed. If one fails, propose a reworded rubric to the person: a started experiment's rubric is fixed, so end it and draft again.
+Before any version is judged: `gbench compare original original`, fresh judges. Pairwise: the same pick when a pair is shown both ways round (position consistency, 70 to 90 % is usual); single: the same grade twice (test–retest). A criterion that could not be measured is never failed. If one fails, propose a reworded rubric to the person; once agreed, the self-check again with `--again`.
 
 ## Calibrating the judges
 
@@ -99,7 +99,7 @@ Before any version is judged: `gbench compare original original`, fresh judges. 
 
 - Outputs in a language they do not read: have a fresh subagent translate both sides without telling it which is which, then `gbench compare --translations <file>`, one line a sample `{"sample":"exp:<n>/<case>/<version>/<k>","text":"…"}`; only the person sees them.
 - `--judge-model <model>` with the draw: the judges' model; another later makes every criterion due again.
-- A criterion not trusted: `gbench calibrate --disagreements <criterion>` lists the pairs labelled otherwise, both outputs and the judge's reason; ask the person why, propose a reworded criterion for the next draft, then `gbench calibrate --verify <criterion>`, 20 fresh pairs.
+- A criterion not trusted: `gbench calibrate --disagreements <criterion>` lists the pairs labelled otherwise, both outputs and the judge's reason; ask the person why, propose a reworded criterion (`gbench experiment --rubric <file> --why '<why>'`), and once it is agreed and compared again, `gbench calibrate --verify <criterion>`, 20 fresh pairs.
 - They choose not to: `gbench calibrate --skip '<their words>'`; the rubric shows not calibrated.
 - Labels carry to a later rubric that left a criterion's words alone.
 
