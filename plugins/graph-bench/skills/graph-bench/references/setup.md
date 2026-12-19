@@ -12,11 +12,11 @@ From the LangGraph project's folder:
    - **No `langgraph.json`**: the bench reads the folder as an app project. If the app invokes its graphs in its own process, go to `app-projects.md`. To serve the graphs with LangGraph's Agent Server instead, propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
 2. `gbench <server url>`: attach a server on another address or port.
 
-One instance per project folder; run every verb from that folder (a git worktree or a copy of the project is a project of its own). The instance stops by itself once unused.
+One project and one instance for every checkout of a git repository; run every verb from the checkout you work in. Runs, labs and experiments are shared; the attached server, the recording switch, `@last` and `--stop` are your checkout's own. With several checkouts in use, attach yours by address once: the brief names the servers it finds. A copy outside git is a project of its own. The instance stops by itself once unused.
 
 ## Recording
 
-The bench keeps nothing until recording is on. One switch covers every graph of the project: the page's Record button (the sonar dot), or `gbench record`.
+The bench keeps nothing until recording is on. One switch covers every graph your checkout runs: `gbench record`, or the page's Record button (the sonar dot), which switches every checkout in use.
 
 - `gbench record`: whether the bench records, and the recordings, newest first. The brief says `recording: off` too.
 - When it is off and the work needs runs kept: tell the person, and ask them to press Record on the page. `gbench record on` only on their word.
@@ -68,6 +68,6 @@ Only `gbench resend` sends to the API. It uses `GBENCH_ANTHROPIC_API_KEY` (and `
 
 ## Stop
 
-`gbench --stop` from the project's folder, when the work is done (rule 7). It also ends an instance that no longer answers.
+`gbench --stop` from your checkout, when the work is done (rule 7): the instance ends once no other checkout uses it, else the answer names who does. It also ends an instance that no longer answers.
 
 Flags: `gbench --help`, `gbench attach --help`, `gbench doctor --help`, `gbench record --help`.

@@ -27,7 +27,7 @@ Every verb takes `--json`, compact unless `--pretty`. Use it to parse an answer.
 
 ## Addresses
 
-- `<graph_id>`: a graph. `<graph_id>/<run>`: a run, `r<n>`, its label, or `@last`. `<graph_id>/thread:<id>`: a thread.
+- `<graph_id>`: a graph. `<graph_id>/<run>`: a run, `r<n>`, its label, or `@last` (your checkout's newest; with none there, the project's, its checkout named). `<graph_id>/thread:<id>`: a thread.
 - `<graph_id>/<run>/<call>[:<block>]`: a model call (`0001`…), one block. `:response` and `:system` in place of a block: the answer's text, the system prompt.
 - `'@interrupted'`: threads waiting on a resume.
 - `lab:<name>`; `v:<variant>[/t:<n>[/ask:<k>]]`: a variant, a sample, an ask.
