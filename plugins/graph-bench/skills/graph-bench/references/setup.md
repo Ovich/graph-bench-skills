@@ -20,7 +20,7 @@ The bench keeps nothing until recording is on. One switch covers every graph you
 
 - `gbench record`: whether the bench records, and the recordings, newest first. The brief says `recording: off` too.
 - When it is off and the work needs runs kept: tell the person, and ask them to press Record on the page. `gbench record on` only on their word.
-- `gbench record off` closes the recording (a run still running is cut there). The person can stop it at any time; stopping the bench ends it too, and the next start is a new one.
+- `gbench record off` closes the recording (a run still running is cut there). The person can stop it at any time; stopping the bench, or your checkout's use of it, leaves it open and on hold: your checkout's next command goes on with it.
 - `gbench record <n>`: one recording's runs, one per line, by graph then thread: start time, status, calls, and for an app's run the nodes it went through. `--from HH:MM[:SS]` and `--to HH:MM[:SS]` (local time) keep only the runs active in that window.
 
 ## Attach

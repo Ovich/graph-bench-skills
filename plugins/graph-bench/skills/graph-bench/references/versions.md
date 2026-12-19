@@ -45,7 +45,7 @@ The nearest `gbench.json` up from the project's folder, every key optional. With
 
 - `versions.install`: run once per worktree and lockfile.
 - `versions.serve`: the command that serves a version; `{port}` is the free port gbench picked.
-- `versions.copy`: files a worktree lacks (not in git) copied in byte for byte while it is served, never read or printed, deleted at stop.
+- `versions.copy`: files a worktree lacks (not in git) copied in byte for byte while it is served, compared by hash and never shown, deleted at stop. They come from your checkout when it holds them all, else whole from another one, which the answer names. The original is shared: it is given your checkout's files, and its server started again, when another checkout's were there; while that checkout replays on it, yours waits. A worktree's own file stays, and the answer says when it differs from the one the other versions are given.
 - `replay.<graph>.requires`: what a recorded run must hold for its cases to replay (`configurable.<key>`); a case without it is refused before any spend ([replay.md](replay.md)).
 
 The key is `versions`, plural: `version` is refused with the rename as `next:`. Write the file only with the person's ok: it sits in their repository.
