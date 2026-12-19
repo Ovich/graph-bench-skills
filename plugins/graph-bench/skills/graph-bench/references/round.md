@@ -40,7 +40,7 @@ Then `gbench compare original v2` ([judging.md](judging.md)).
 
 - [ ] Made from another version of the experiment: that comparison too (`gbench compare v2 v3`, its `next:` line offers it), shown beside the verdict; the decision rests on the one with the original.
 - [ ] The rubric changed since: that comparison judged again first (`gbench compare original <v> --again`); a keep and its confirmation rest on the rubric in force.
-- [ ] One per version, on a comparison with the original, its reason the criterion and figure as the bench gives them, then what stayed the same and each guardrail.
+- [ ] One per version, on a comparison with the original, its reason the criterion and figure as the bench gives them, then what was not settled and how much it could hide, each guardrail as the line says it, and every case a check passed before and fails now.
 - [ ] Before a keep: the person's yes in chat, quoted in the reason; worse on a criterion or a guardrail breached, their own words with `--ok`.
 - [ ] After a keep: `gbench confirm` before any other keep, on the test cases (with none, on fresh samples of the tuning cases).
 - [ ] You did not judge: no pick and no grade of yours.
