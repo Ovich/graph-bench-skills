@@ -16,7 +16,7 @@ Any branch, tag or commit (`main`, `v1.4.0`, `HEAD`, `3f2a9c1`); gbench makes a 
 
 1. Make the change in a git worktree of the project's repository, never in the checkout the person works in: `git worktree add ../<repo>-v2 -b try/v2`, edit there, commit.
 2. `gbench version add v2 --worktree ../<repo>-v2 --why '<what it changes>'`: installed once per lockfile, the copy files put in, served on a free port; `--for <s>` how long its server has to answer (default 120). A subfolder of the worktree names the worktree.
-3. `gbench version list`: the pinned original, then each version, its commit, its files against the original, what it changes against the one added before it, served, stopped or missing. `the same code as v2` means just that: samples of both measure noise, so fix the worktree or drop one.
+3. `gbench version list`: the pinned original, then each version, its commit, its files against the original, what it changes against its parent (the version it was branched from, as git shows it; else the one added before it), served, stopped or missing. `the same code as v2` means just that: samples of both measure noise, so fix the worktree or drop one.
 
 A name is a letter, then letters, digits, `.`, `_` or `-`; `original` and `all` are taken. `--why` is the change itself, short, in words the person reads cold: it shows on their page. One change is one version: a further change is a new commit and a new name (`v3`), so every sample names the code it ran.
 

@@ -7,13 +7,14 @@ Open this before the first call, or when a server has to be attached, checked, r
 From the LangGraph project's folder:
 
 1. Bare `gbench`: starts this folder's instance (or joins it) and prints the page's address and the brief.
-   - **A server already answers on port 2024** (`127.0.0.1` or `[::1]`): its graphs are attached.
+   - **A server already runs from this checkout**, on any port: its graphs are attached, and the brief says so. Several: they are named, attach the one you work on. Another checkout's is never attached. None: one that answers on port 2024 (`127.0.0.1` or `[::1]`) is, while yours is the only checkout in use.
+   - **`its folder not known`**: a Python server on Windows does not tell where it was started; attach it by its address if it is this project's.
    - **Nothing served yet, a `langgraph.json` found** (this folder, up to the git root, or the only one below the project's folder): the brief names its graphs and prints the exact start command as `next:`. Serving is the person's: tell them the command. Start it yourself, in the background, only when the person says yes; the server takes its key from the project's own `.env`, never from your shell. The bench attaches by itself once the server answers.
    - **Several servers named**: the project holds more than one `langgraph.json`; attach the one you work on, or run from its folder.
    - **No `langgraph.json`**: the bench reads the folder as an app project. If the app invokes its graphs in its own process, go to `app-projects.md`. To serve the graphs with LangGraph's Agent Server instead, propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
-2. `gbench <server url>`: attach a server on another address or port.
+2. `gbench <server url>`: attach a server by its address, one on another machine or in a container too.
 
-One project and one instance for every checkout of a git repository; run every verb from the checkout you work in. Runs, labs and experiments are shared; the attached server, the recording switch, `@last` and `--stop` are your checkout's own. With several checkouts in use, attach yours by address once: the brief names the servers it finds. A copy outside git is a project of its own. The instance stops by itself once unused.
+One project and one instance for every checkout of a git repository; run every verb from the checkout you work in. Runs, labs and experiments are shared; the attached server, the recording switch, `@last` and `--stop` are your checkout's own. Each checkout's own server is attached by itself. A copy outside git is a project of its own. The instance stops by itself once unused.
 
 ## Recording
 
