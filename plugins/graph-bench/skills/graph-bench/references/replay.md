@@ -19,7 +19,7 @@ gbench lab --from-runs <graph_id> --node <node> --call <label> --tag <t>
 - `--from-runs <graph_id>/recording:<n>` takes only that recording's runs of the graph.
 - **One subgraph level down**: a node inside a subgraph of the graph is a case too; it replays with the subgraph's state, the subgraph runs on to its end, and only that node's output is kept (the sample says so).
 - Each refused input is named, with why, and the others are made: `refused <run>: <why>`.
-- Tag the tuning cases and the test cases apart (`--tag draft-tune`, `--tag draft-test`): the wizard takes them as `--cases <t> --test <t>` ([experiments.md](experiments.md)). A verdict needs cases from 6 recorded runs at least, in each tag.
+- Tag the tuning cases and the test cases apart (`--tag draft-tune`, `--tag draft-test`): the wizard takes them as `--cases <t> --test <t>` ([experiments.md](experiments.md)). A verdict needs cases from 6 threads at least, in each tag: the turns of one conversation, or cases of one input, count as one.
 
 `gbench show case <name>`: the node it replays, its recorded input, the run it comes from, the node its state is written as.
 

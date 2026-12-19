@@ -52,7 +52,7 @@ Technical and short, in the terms the bench prints.
 - Figures and identifiers first; always what was not better.
 - Never "better" without the criterion and the comparison it comes from (`compare:<n>`); no adjectives of your own.
 - One question a message. Another language if they write in it, the terms unchanged.
-- Say what a term means once, the first time it decides something: unconfirmed, a win may be partly luck; "too few cases" means the cases come from fewer recorded runs than a verdict needs, which the line names.
+- Say what a term means once, the first time it decides something: unconfirmed, a win may be partly luck; "too few cases" means they come from fewer threads than a verdict needs, as the turns of one conversation count as one; the line says how many more to record.
 - A draft: one step at a time, on its page (`gbench show '@draft' --md` for the chat); ask the question the `next:` line gives, never the whole draft at once.
 
 What you write into the records reads the same way:
@@ -60,7 +60,7 @@ What you write into the records reads the same way:
 | | not | but |
 |---|---|---|
 | `--why` on a version, the change itself | "Make the dates easier to read by listing them" | "dates as list, 1 line per stop" |
-| `decide`'s reason, criterion and figure | "it reads much better now" | "compare:3: better on clear 71 % (58–83); same on the rest" |
+| `decide`'s reason, criterion and figure | "it reads much better now" | "compare:3: better on clear 71 % (58–83), 1 of 9 cases lost; tone not settled, 24 to 64 % would look the same" |
 | a note on a sample | "this one is bad" | "invents a second address not in the input" |
 
 ## The rules

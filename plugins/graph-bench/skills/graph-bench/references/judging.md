@@ -10,9 +10,9 @@ The wizard's step 3, `gbench experiment --rubric <file> --why '<why>'`. Draft it
 {
   "criteria": [
     { "name": "tone", "asks": "Which reads warmer?", "nodes": ["write"] },
-    { "name": "facts", "asks": "Is every fact backed by the input?", "grader": "single", "nodes": ["write"],
-      "scale": ["mostly unbacked", "several unbacked", "one or two unbacked", "one vague phrase", "every fact backed"],
-      "brief": "Flag every claim the input does not back.", "threshold": { "min": 4, "share": 0.9 }, "guardrail": true },
+    { "name": "plain", "asks": "Would a new customer understand every sentence?", "grader": "single", "nodes": ["write"],
+      "scale": ["mostly lost", "several unclear", "one or two unclear", "one clumsy phrase", "every sentence clear"],
+      "brief": "Flag every word or step a new customer would not know.", "threshold": { "min": 4, "share": 0.9 }, "guardrail": true },
     { "name": "length", "asks": "45 to 65 words?", "grader": "programmatic", "check": "words 45-65 --node write", "guardrail": true }
   ],
   "judge": "judges/editor.md"
@@ -73,11 +73,11 @@ export default ({ nodes, sources, arg }) => {
 gbench compare original v2 [--targets <criterion>[,..]] [--reader <name>]
 ```
 
-1. The first line draws the pairs from the rounds' samples and writes the judges' files (per criterion two for every 10 pairs, each pair the other way round in the second, or one for every 20 outputs), under the bench home's `judges/<project>/compare-<n>/`; it lists them as `judge files waiting`.
+1. The first line draws the pairs from the rounds' samples and writes the judges' files (per criterion two for every 20 pairs, each pair the other way round in the second, or one for every 30 outputs), under the bench home's `judges/<project>/compare-<n>/`; it lists them as `judge files waiting`.
 2. Start one fresh `graph-bench:judge` per file, together, in the background, each told only `Read <file>, whole, and do exactly what it says.` A judge writes its answers beside its file (`.jsonl`), read as they come; the page shows how many are in. A judge that may not write there answers with its lines: hand them over unchanged, all judges' together, `gbench compare original v2 --picks -` (or `--picks <file>`); each line goes to the file holding its id, the first answer on an item stands, and a line set aside is named (exit 1).
 3. The same line again reads the answers: per criterion a verdict with its interval, per case its paired difference.
 
-- `--targets`: only these criteria. `--checks-only`: only the programmatic ones. `--again`: the same samples judged again as a new comparison, the old kept; each judging of the same samples under one rubric is read stricter (95 %, 97.5 %, 98.75 %), so it is no way to a better answer. A comparison whose judges answered is never drawn again: new samples are judged with `--again`.
+- `--targets`: only these criteria. `--checks-only`: only the programmatic ones. `--again`: the same samples judged again as a new comparison, the old kept; each judging of the same samples under one rubric is read stricter for a "better" (95 %, 97.5 %, 98.75 %), while a "worse" is read at 95 % and stands: it is no way to a better answer. A comparison whose judges answered is never drawn again: new samples are judged with `--again`.
 - `gbench show compare:<n>` the whole comparison; `compare:<n>/p<k>` one pair with every answer on it.
 - **The judges' folder**: if your session asks before it reads or writes there, ask the person once, at the first comparison, to allow it, e.g. `"Read(~/.graph-bench/judges/**)", "Edit(~/.graph-bench/judges/**)"` (or under their `GBENCH_HOME`). Without it every judge stops at a prompt.
 
@@ -87,7 +87,8 @@ gbench compare original v2 [--targets <criterion>[,..]] [--reader <name>]
 - **`no clear difference` never means "the same"**: the cases could not tell. The line gives what they could have missed, `44 %: 24 % to 64 % would look the same`; say it so to the person, with the figure, and never as "unchanged". `better` comes with how many cases it lost: read those.
 - **A guardrail says what was seen, not that it held**: `no drop seen in 10 cases, 6 down would breach it`; `3 of 10 cases down, not clear`; `cannot break on 5 cases`, where even every case down would not show. For a check every case is listed that `passed before, fails now`, `3/3 → 0/3`: read each one before you call a version good, and tell the person.
 - **How sure**: the interval is at 95 %; stricter at each later look at the test cases, and, in an experiment with no test cases, over the versions tried (four tried: 98.75 %). A comparison marked `drawn under older rules` keeps the verdicts it was shown with; one with the wider win-rate interval missed most real gains under 25 cases, so `--again` before you drop a version on it.
-- **Too few cases**: a verdict needs cases from 6 recorded runs at 95 %, 7 at 97.5 %, 8 at 98.75 %; below, a criterion reads `too few cases` and decides nothing. Cases of one run count as one, `12 cases from 4 runs` are 4: record more runs, not more samples or more cases of the same ones. The cases step, `resend --dry` and `confirm --dry` say how many are needed and how many there are.
+- **Too few cases**: a verdict needs cases from 6 threads at 95 %, 7 at 97.5 %, 8 at 98.75 %; below, a criterion reads `too few cases` and decides nothing. Cases of one thread or of one recorded input count as one, `9 cases from 2 threads` are 2: record more conversations, not more samples or more turns of the same ones. The cases step, `resend --dry` and `confirm --dry` say how many are needed and how many there are.
+- **`judge unchecked`, `agrees`, `disagrees`**: how that criterion's judge stands against the person's own labels (*Calibrating the judges*). It blocks nothing; say it when a decision rests on an unchecked or doubted one.
 - **Per case**: `gbench rates exp:<n>` gives each case's paired delta, lowest first: read the worst cases' samples before you decide.
 - Differences are never added up across criteria or comparisons.
 - **Identical pairs**: a pair whose two outputs are the same is tied without a judge. When every pair of a criterion is identical it reads `<n> pairs identical · tied`, with no win rate and no interval: the versions do not differ there, and no judge was asked.
@@ -112,9 +113,9 @@ Outputs written to earn a known grade on a criterion, in the sample shape:
 
 ```json
 [{ "id": "short-1", "case": "t-r4-s2", "nodes": [{ "node": "write", "output": "…" }], "sources": "…",
-   "expect": { "facts": 5 }, "why": "every fact from the input" }]
+   "expect": { "plain": 5 }, "why": "every sentence clear to a newcomer" }]
 ```
 
-`gbench golden <file> --why '<why>'` stores them (a sample of the same id is replaced) and prints the list: show it to the person, then `gbench golden --ok '<their words>'`. A recorded sample as a golden one: `gbench golden exp:3/t-r4-s2/v2/1 --expect '{"facts":5}' --why '<why>'`. `gbench golden --drop <id> --why '<why>'` removes one; any change asks for the ok again. Then `gbench calibrate --golden [<criterion>]`: hand each file it names to a fresh judge, as for a comparison; they read as real samples. Run it again for each criterion's matched and within-one counts. Fast and cheap: golden samples for rule-like criteria, the person's labels for taste.
+`gbench golden <file> --why '<why>'` stores them (a sample of the same id is replaced) and prints the list: show it to the person, then `gbench golden --ok '<their words>'`. A recorded sample as a golden one: `gbench golden exp:3/t-r4-s2/v2/1 --expect '{"plain":5}' --why '<why>'`. `gbench golden --drop <id> --why '<why>'` removes one; any change asks for the ok again. Then `gbench calibrate --golden [<criterion>]`: hand each file it names to a fresh judge, as for a comparison; they read as real samples. Run it again for each criterion's matched and within-one counts. Fast and cheap: golden samples for rule-like criteria, the person's labels for taste.
 
 Flags: `gbench compare --help`, `gbench calibrate --help`, `gbench golden --help`.
