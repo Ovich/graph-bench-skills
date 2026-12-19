@@ -20,6 +20,7 @@ Each case of the tag replayed `--n` times (1–20) on each version, ids `exp:<n>
 - A version's code is fixed by its first sample: edit its worktree after that and the round is refused, with the line that adds the change as a new version. Edited while it is replayed, its samples are left out.
 - `<t>` is the tuning cases' tag: the test cases are `gbench confirm`'s alone.
 - `--missing`: brings each case and version to `--n` in all, nothing sent twice. A round that stopped (exit 3) is finished with the same line and `--missing`.
+- **A replay that fails on the version itself is a sample**: its code raised an error, or the API found its request wrong (400). It is kept with the error (`failed on v2, and counts`), never asked again, and counts as the worst there is on every criterion: its pair lost, the lowest grade, the check failed. `compare` says how many, `v2 failed on 4 of 30 samples`: say it to the person. One that failed on the model's API (401, 429, 5xx), a connection or a time limit is `not counted`: send it again with `--missing`. The same error on both versions is the project's: look there first.
 - `--for <s>`: how long a version's server has to answer (default 120). `--unpriced-ok '<their words>'`: `experiments.md`.
 
 Then `gbench compare original v2` ([judging.md](judging.md)).
