@@ -18,7 +18,7 @@ It has no period: it stands until they raise it. `0` is allowed: then nothing pa
 
 A draft is set in order, **1 cases, 2 versions, 3 rubric, 4 mandate, 5 start**. For each step: set it (as often as needed; the page shows the latest), show it (`gbench show '@draft' --md`, or the page), ask the person the question the `next:` line gives, and close it with their words: `gbench experiment --ok '<their words>'`. Never collect every part in chat and fill the draft in one go.
 
-1. **Cases**: `gbench experiment '<question>' --cases <t> [--test <t>] --why '<why>'` creates the draft. The bare tag, not `tag:<t>`. The test cases are kept apart: never tuned on, read once at the end by `confirm` to see the gain holds on cases you have not seen.
+1. **Cases**: `gbench experiment '<question>' --cases <t> [--test <t>] --why '<why>'` creates the draft. The bare tag, not `tag:<t>`. The test cases are kept apart: never tuned on, read once at the end by `confirm` to see the gain holds on cases you have not seen. Each tag needs cases from 6 recorded runs at least, or no verdict, and no confirmation, can come of it: on made-up judges a version that wins 3 of 4 judgements was kept and confirmed 3 times in 4 with 12 and 12, 1 time in 3 with 8 and 6. `⚠` lines say what these cases cannot do (too few, several from one run, one run in both tags): settle them before the person's ok, the cases are fixed once started.
 2. **Versions**: nothing to set. The pinned original alone, the step closes by itself and nobody is asked; versions that exist already are included, and the person says yes to them. `gbench experiment --versions original,v2` names fewer. No original pinned: `gbench version pin <ref>` ([versions.md](versions.md)).
 3. **Rubric**: `gbench experiment --rubric <file> --why '<why>'` ([judging.md](judging.md)). Every fault is said at once.
 4. **Mandate**: `gbench experiment --budget <dollars> --why '<why>'`, or `--mandate <file>` holding `{ "budget": <dollars>, "why": "<why>" }`: dollars across the samples, every version's. `0` is a $0 experiment. The draft says what one version's round may cost (`est. $0.004 a version`): propose a budget for the several versions you expect to try, as each one that joins spends from it.
@@ -28,7 +28,7 @@ A draft is set in order, **1 cases, 2 versions, 3 rubric, 4 mandate, 5 start**. 
 
 **Words the person reads.** The page shows what you write verbatim, to someone who may never have seen gbench: the question, each `--why`, criterion names and questions, anchors, briefs. Write each to read cold: plain words, short, one idea; no internal names, ids, tags or jargon; a number with what it counts.
 
-- a case description: `12 writer cases (8 tune, 4 held), one per run with a summary call` → `12 summaries of real support threads`
+- a case description: `14 writer cases (8 tune, 6 held), one per run with a summary call` → `12 summaries of real support threads`
 - a why: `the summary node is most of the cost; draft is ok now (exp:2)` → `Summaries cost the most; the draft step was fixed in experiment 2`
 
 ## Running
