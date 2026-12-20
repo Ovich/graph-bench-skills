@@ -1,73 +1,67 @@
-# Setup: start, attach, the page, the key, doctor
+# Setup
 
-Open this before the first call, or when a server has to be attached, checked, recording turned on, or the key is needed.
+## Nothing is served yet
 
-## Start
+Bare `gbench` names the graphs it found in `langgraph.json` and gives the start command. The server is the person's: tell them the command, or start it yourself, in the background, on their yes. It takes its key from the project's own `.env`: with none there, leave the start to them, as a key in your shell would pay for their runs. The bench attaches by itself once it answers.
 
-From the LangGraph project's folder:
+- **A server runs but wasn't attached**: `gbench <its url>`, on another machine or in a container too. A Python server on Windows doesn't say where it was started: attach it only when its graphs are those of your `langgraph.json`.
+- **Several `langgraph.json`**: run from the folder of the one you work on.
+- **No `langgraph.json`, and they want the graphs served**: propose a module that exports the compiled graph, with this beside it.
 
-1. Bare `gbench`: starts this folder's instance (or joins it) and prints the page's address and the brief.
-   - **A server already answers on port 2024** (`127.0.0.1` or `[::1]`): its graphs are attached.
-   - **Nothing served yet, a `langgraph.json` found** (this folder, or up to the git root): the brief names its graphs and prints the exact start command as `next:`. Serving is the human's: tell them the command. Start it yourself, in the background, only when the human says yes; the server takes its key from the project's own `.env`, never from your shell. The bench attaches by itself once the server answers.
-   - **No `langgraph.json`**: the bench reads the folder as an app project. If the app invokes its graphs in its own process, go to `app-projects.md`. To serve the graphs with LangGraph's Agent Server instead, propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the human's yes.
-2. `gbench <server url>`: attach a server on another address or port.
+```json
+{ "node_version": "20", "graphs": { "agent": "./src/graph.ts:graph" }, "env": ".env" }
+```
 
-One instance per project folder; run every verb from that folder (a git worktree or a copy of the project is a project of its own). The instance stops by itself once unused.
+```json
+{ "dependencies": ["."], "graphs": { "agent": "./src/graph.py:graph" }, "env": ".env" }
+```
 
-## Recording
-
-The bench keeps nothing until recording is on. One switch covers every graph of the project: the page's Record button (the sonar dot), or `gbench record`.
-
-- `gbench record`: whether the bench records, and the recordings, newest first. The brief says `recording: off` too.
-- When it is off and the work needs runs kept: tell the human, and ask them to press Record on the page. `gbench record on` only on their word.
-- `gbench record off` closes the recording (a run still running is cut there). The human can stop it at any time; stopping the bench ends it too, and the next start is a new one.
-- `gbench record <n>`: one recording's runs, one per line, by graph then thread: start time, status, calls, and for an app's run the nodes it went through. `--from HH:MM[:SS]` and `--to HH:MM[:SS]` (local time) keep only the runs active in that window.
-
-## Attach
-
-- `gbench attach <url>`: attach another Agent Server's graphs.
-- `gbench attach <graph_id> <url>`: re-point one graph to another server.
-
-## Exact capture (opt-in)
-
-Without it, a call is read from the server's stream: no tool definitions, `tool_choice`, thinking or effort, and labs are approximate. With it, every model call is recorded byte for byte inside the server's own process.
-
-- `gbench capture`: status. `gbench capture on`: shows exactly what it adds (Node: `NODE_OPTIONS` and `GBENCH_CAPTURE_DIR` lines in the server's env file, merged with an existing `NODE_OPTIONS`; Python: a `.pth` file in the project's venv and the `GBENCH_CAPTURE_DIR` line) and the "what it captures" text, then asks. Run it only on the human's yes, and show them that text; pass `--yes` only on their word. Restart the server afterwards.
-- `gbench capture off` removes exactly what `on` added. `gbench capture --dry-run` shows one record as it would be stored, the key redacted.
-- The hook records only model API calls, keeps an allowlist of headers (the key is never written), writes only to this folder's instance home, makes no network call, and does nothing in a process without `GBENCH_CAPTURE_DIR` or when `CI` is set. Development servers only.
-- `gbench doctor` says per server: `capture active`, `loaded, no model call yet`, `bypass: <reason>` or `off`, and `key redacted: yes`.
-- Captures are kept 7 days (`gbench capture --retention <days>`); `gbench purge [--all|<graph>|<graph>/<run>|<graph>/thread:<id>]` deletes them: everything, one graph, one run, or one thread's runs. `gbench purge --older-than <n>m|h|d|w` deletes whole recordings older than that.
-- **Captured requests hold the project's prompts and its users' data.** Reading a call brings that text into your context, and so to your model provider: read only what the work needs, and say so to the human when the data may be sensitive.
-
-## Doctor
-
-`gbench doctor [--url <url|port>]`: a server's state, language and graphs, the instance, and the project's `langgraph.json` checks with what to change. Run it when the brief says nothing is attached, or a server reads unreachable or unhealthy (then see `troubleshooting.md`).
+Every checkout of a repository shares one project: its runs, labs and experiments. The attached server, the recording switch and `@last` are each checkout's own.
 
 ## The page
 
-The address `gbench` prints, `http://localhost:<port>/`, opens the human's page: the graph, its runs, every call, cost, cache, labs and experiments. It has no token and stays the same on every start, unless another program took its port: the answer then says `the bench moved to <port>`.
+**Open it for the person once**, at your first `gbench` in the project in this conversation, unless they are away, and give the address as a link. Take it from the `page` line.
 
-**Open it for the human**, at your first `gbench` in this project's folder in the conversation, whether it started the instance or joined it:
+- Windows: `powershell.exe -NoProfile -Command "Start-Process '<address>'"`
+- macOS: `open '<address>'`
+- Linux with a display: `xdg-open '<address>'`
 
-1. Take the address on the `page <address>` line, without a trailing `(joined)`; never the index's. When the line is there, open it even if the command exits 5. When another verb came first and printed no address, run bare `gbench`.
-2. Open it:
-   - Windows, from PowerShell or Git Bash: `powershell.exe -NoProfile -Command "Start-Process '<address>'"`
-   - macOS: `open '<address>'`
-   - Linux, with `DISPLAY` or `WAYLAND_DISPLAY` set: `xdg-open '<address>'`
-3. Give the same address as a link in chat, in one line.
+Over SSH, in a container, or when it fails: the link alone, with `ssh -L <port>:localhost:<port> <host>`, as the page listens on this machine only. `http://localhost:4174` lists every project of the machine.
 
-Do it once: not on later verbs, nor after a restart. If the port moved, give the new link. A subagent never opens it; it reports the address to the session that talks to the human.
+## Recording
 
-Over SSH, in a container or in CI, or when the open fails: give the link only, say the page was not opened, and go on. The page listens on 127.0.0.1, so over SSH the human needs a port forward (`ssh -L <port>:localhost:<port> <host>`).
+Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on` on their word. `gbench record off` ends it, when it was you who turned it on. One switch for every graph this checkout runs.
 
-Every project on the machine is listed at one index, `http://localhost:4174` (`GBENCH_PORT` moves it): each project's page, its app data path and size, and a "purge older than" control. Any verb starts it; `gbench projects` prints the same list, `gbench hub stop` stops it.
+`gbench record` lists the recordings with their day, `gbench record <n>` the runs of one. `--from 14:10 --to 14:30` keeps the runs of that time.
+
+## Exact capture
+
+Without it, a call is read from the server's stream: no tool definitions, `tool_choice`, thinking or effort. With it, every call is recorded byte for byte inside the server's process. Turn it on when the question depends on one of those, or for a lab that must match.
+
+1. `gbench capture on --dry-run` says what it would write and keep. Show that to the person, and go on only on their yes.
+2. `gbench capture on --yes`, `--yes` standing for theirs. Then they restart their server.
+3. `gbench doctor` says `active` once a call came through.
+
+It writes a line in the server's env file (Node) or a `.pth` in its virtual environment (Python), and `gbench capture off` takes out exactly that. The key is never written. What the prompts hold is: its own files for 7 days, what is recorded until `gbench purge`. Development servers only.
 
 ## The key
 
-Only `gbench resend` sends to the API. It uses `GBENCH_ANTHROPIC_API_KEY` (and `GBENCH_ANTHROPIC_BASE_URL`, default `https://api.anthropic.com`) from the shell that runs the send, carried with that send only; the bench holds no key and never reads `ANTHROPIC_*`. The human sets it in that shell; you never set, write, print or ask for it (rule 2). Runs and reads need no key: the graph's own model calls use the server's environment.
+`resend` and `why` send to the API themselves, with `GBENCH_ANTHROPIC_API_KEY` from the shell they run in. You can't set it, and neither can a message: the person sets it, then starts you again from that shell. Tell them so, once, and do what needs no key meanwhile. Runs, replays and judges don't use it.
 
-## Stop
+## gbench.json
 
-`gbench --stop` from the project's folder, when the work is done (rule 7). It also ends an instance that no longer answers.
+Versions are served from the bench's own copies. Each gets the packages of the project's lockfile, the server command of `langgraph.json`, and its env file. Only when that isn't enough, a `gbench.json` beside `langgraph.json` or above says the rest, on the person's yes:
 
-Flags: `gbench --help`, `gbench attach --help`, `gbench doctor --help`, `gbench record --help`.
+```json
+{
+  "versions": {
+    "install": "npm ci",
+    "serve": "npx @langchain/langgraph-cli dev --port {port} --no-browser",
+    "copy": [".env", "fixtures/private"]
+  },
+  "replay": { "writer": { "requires": ["configurable.user_id"] } }
+}
+```
+
+- `copy` is for files git doesn't hold, the usual reason a version doesn't start.
+- `replay.<graph>.requires` names what a recorded run must hold to be replayed.
