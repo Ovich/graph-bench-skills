@@ -60,7 +60,7 @@ agent:                           # yours; a line moves up when they decide it
 - **A question about warmth can end up measuring length**: the longer reply wins, whatever it says. Ask about the wish, not the words, as `kind` does, and read three losses before you reword it.
 - **`safe to replay`**: these steps run for real at every replay. Read their code first. One that sends or writes for real is made safe, or not listed.
 
-`gbench start experiment.yaml --check` is free: every fault at its line, and what the run will cost.
+`gbench start experiment.yaml --check` is free: every fault at its line, and what the run will cost. Its first lines say what would leave a question without an answer. They stop nothing: go on only if you meant it.
 
 ## The loop
 
