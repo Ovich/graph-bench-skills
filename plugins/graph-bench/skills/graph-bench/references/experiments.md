@@ -154,7 +154,7 @@ The code stays as it is: the version is a commit in your folder, and taking it i
 
 ## What you tell the person
 
-Five lines at most, as [SKILL.md](../SKILL.md) says to write:
+Five lines in all, as [SKILL.md](../SKILL.md) says to write:
 
 > With this version customers would read the arrival day in the first sentence. It did better in 9 conversations of 10, and no loss was seen in kindness or facts. It is the commit "the day first" on `desk-work`, not merged. The replies side by side: http://localhost:4174/open/4e24acad1cc80eba?home=4911fa#exp:1/compare:3
 
