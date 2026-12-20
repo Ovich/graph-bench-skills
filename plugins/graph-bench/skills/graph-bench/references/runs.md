@@ -32,7 +32,7 @@ Read the skeleton (or `gbench show <graph_id> --read schema`) only for the shape
 
 **Never start the run until the input is final**: write the input, then run, one command after the other, never side by side.
 
-`--label <name>` names the run. `--case <name>` names the case it runs, for `rates` (default: `--input-file`'s base name). `--interrupt-before <node,…>` or `--interrupt-after <node,…>` stops it there. `--background` returns at once (exit 3). `--config-file <path|->` gives the run's `configurable` (a JSON object), sent and recorded, shown as a `config:` hash; `'@last'` reuses the last run's, and `resume` carries it. While an experiment is open, a run counts in its spend; `--no-exp` leaves it out.
+`--label <name>` names the run. `--interrupt-before <node,…>` or `--interrupt-after <node,…>` stops it there. `--background` returns at once (exit 3). `--config-file <path|->` gives the run's `configurable` (a JSON object), sent and recorded, shown as a `config:` hash; `'@last'` reuses the last run's, and `resume` carries it.
 
 ## Run one node
 
@@ -61,4 +61,4 @@ A run that exits 6 is interrupted: its thread waits on a resume.
 
 Runs another client started (the developer's app, Studio) appear too; their calls hold only what the thread's state keeps. A run the bench starts records everything.
 
-Next: a run's calls, `calls.md`; its cost, `cost-cache.md`; grading it, `grades.md`. Flags: `gbench run --help`, `gbench wait --help`, `gbench resume --help`, `gbench show --help`.
+Next: a run's calls, `calls.md`; its cost, `cost-cache.md`. Flags: `gbench run --help`, `gbench wait --help`, `gbench resume --help`, `gbench show --help`.

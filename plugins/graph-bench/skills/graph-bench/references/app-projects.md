@@ -15,7 +15,7 @@ From the app's folder (the one with its `package.json` or Python project file):
    - **Node**: prints the start line per shell (PowerShell, cmd, bash), with `NODE_OPTIONS` and `GBENCH_CAPTURE_DIR` before the app's own start command. Nothing is written in the app.
    - **Python**: writes a `.pth` file in the app's virtual environment; the app is then started with the `GBENCH_CAPTURE_DIR` it prints.
    - **Bun**: not supported yet.
-3. Recording on, on the person's word (rule 5): calls made before it are not kept.
+3. Recording on, on the person's word (rule 3): calls made before it are not kept.
 4. The app is restarted with that line, then used as usual.
 
 Name each graph where the app invokes it: `{ metadata: { graph_id: "<name>" } }` in the invoke's config. Runs with no name show under `app`. This edits the person's code: propose it first.
@@ -28,7 +28,7 @@ One invoke is one run; a graph invoked inside another stays in the outer run, it
 - `gbench find "<text>"`: from a sentence seen in the app to the call that wrote it.
 - `gbench show <graph_id>/<run>`, then its calls (`calls.md`), cost and cache (`cost-cache.md`) and labs (`labs.md`), as for any run.
 
-An app's run has calls only: no graph drawing, state, checkpoints or client events, and `run`, `resume` and `--node` need an Agent Server. So do experiments: a case is a node's recorded input and state, replayed on each version's own Agent Server (`replay.md`, `versions.md`); an app with no `langgraph.json` and no `versions.serve` in `gbench.json` has no server to replay on.
+An app's run has calls only: no graph drawing, state, checkpoints or client events, and `run`, `resume` and `--node` need an Agent Server. So do experiments: conversations are replayed on an Agent Server, which an app with no `langgraph.json` and no `versions.serve` in `gbench.json` (`setup.md`) does not have.
 
 ## Turn it off
 

@@ -15,11 +15,11 @@ Once the server answers, run bare `gbench`: it sees the server come back.
 
 ## Refused (exit 2)
 
-The answer says why and the form that works. Common ones: JSON given inline that does not parse (give it with `--input-file`, `--value-file` or `-`), a bare `@` read by PowerShell (quote it, `contract.md`), a call number the run does not have, a paid send with no cap or over it (`gbench budget`), a round before the experiment started or while something waits on the person (`experiments.md`), a case or a replay that cannot run (`replay.md`). Run `gbench <verb> --help`; never guess a flag.
+The answer says why and the form that works. Common ones: JSON given inline that does not parse (give it with `--input-file`, `--value-file` or `-`), a bare `@` read by PowerShell (quote it, `contract.md`), a call number the run does not have, a paid send with no budget or over it (the answer gives the line that raises it, for the person), files not committed in the folder `try` was given. Run `gbench <verb> --help`; never guess a flag.
 
 ## An instance from another version
 
-An instance started by an older or newer bench keeps running and answers the new CLI. When answers look wrong for this version, or a verb it should know is refused: `gbench --stop` from the project's folder, then `gbench <server url>` to start again (rule 7). `--stop` also ends an instance that no longer answers.
+An instance started by an older or newer bench keeps running and answers the new CLI. When answers look wrong for this version, or a verb it should know is refused: `gbench --stop` from the project's folder, then `gbench <server url>` to start again (rule 6). `--stop` also ends an instance that no longer answers.
 
 ## Nothing was kept
 
@@ -29,11 +29,11 @@ In an app project, no run at all means recording was off, or the app was not sta
 
 ## A send refused by the API
 
-A sample refused by the API shows the API's own error (`<status> <type>: <message>`). A rate limit (429) or overload (529) is retried up to 3 times by itself; a try still failed is counted as failed, never as graded.
+A sample refused by the API shows the API's own error (`<status> <type>: <message>`). A rate limit (429) or overload (529) is retried up to 3 times by itself; a try still failed is counted as failed. A replay that failed on the service is not counted, and the same line sends it again; one that failed on the version's own code counts against it.
 
-## The person is waited on (exit 7)
+## A version is not ready
 
-Not an error: see `experiments.md`.
+`v3 not ready: …; its log: <path>`: read the log. A missing package or file is usually its install or a copied file (`setup.md`, *gbench.json*).
 
 ## The project is not served, or a graph failed to import
 

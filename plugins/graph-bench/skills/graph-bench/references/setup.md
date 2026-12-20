@@ -1,6 +1,6 @@
-# Setup: start, attach, the page, the key, doctor
+# Setup: start, attach, the page, recording, the key, gbench.json, doctor
 
-Open this before the first call, or when a server has to be attached, checked, recording turned on, or the key is needed.
+Open this when the first call does not settle it: a server to attach or check, recording, exact capture, the key, or a project with needs of its own.
 
 ## Start
 
@@ -21,7 +21,7 @@ One project and one instance for every checkout of a git repository; run every v
 The bench keeps nothing until recording is on. One switch covers every graph your checkout runs: `gbench record`, or the page's Record button (the sonar dot), which switches every checkout in use.
 
 - `gbench record`: whether the bench records, and the recordings, newest first. The brief says `recording: off` too.
-- When it is off and the work needs runs kept: tell the person, and ask them to press Record on the page. `gbench record on` only on their word.
+- When it is off and the work needs runs kept: tell the person, and ask them to press Record on the page. `gbench record on` only on their word, which a goal that needs conversations asks for once, at the start.
 - `gbench record off` closes the recording (a run still running is cut there). The person can stop it at any time; stopping the bench, or your checkout's use of it, leaves it open and on hold: your checkout's next command goes on with it.
 - `gbench record <n>`: one recording's runs, one per line, by graph then thread: start time, status, calls, and for an app's run the nodes it went through. `--from HH:MM[:SS]` and `--to HH:MM[:SS]` (local time) keep only the runs active in that window.
 
@@ -64,12 +64,33 @@ Over SSH, in a container or in CI, or when the open fails: give the link only, s
 
 Every project on the machine is listed at one index, `http://localhost:4174` (`GBENCH_PORT` moves the index alone; each project's page keeps the port its folder gives it): each project's page, its app data path and size, and a "purge older than" control. Any verb starts it; `gbench projects` prints the same list, `gbench hub stop` stops it.
 
+## gbench.json, all optional
+
+Versions are served by the bench itself, from copies of its own. Without this file nothing is installed, each is served by `langgraph.json`'s dev command, and the env file it names is copied in. A project with other needs says them in the nearest `gbench.json` up from its folder:
+
+```json
+{
+  "versions": {
+    "install": "npm ci",
+    "serve": "npx @langchain/langgraph-cli dev --port {port} --no-browser",
+    "copy": [".env", "fixtures/private"]
+  },
+  "replay": { "writer": { "requires": ["configurable.user_id"] } }
+}
+```
+
+- `install` runs each time the bench's copy is switched to another commit; `{port}` in `serve` is the free port the bench picked.
+- `copy`: files git does not hold, taken from the checkout the line is typed in, else whole from another one, which the answer names. They are never shown, and never put in your folder.
+- `replay.<graph>.requires`: what a recorded run must hold to be replayed. A run without it is refused, before anything is spent.
+
+It sits in the person's repository: write it on their yes.
+
 ## The key
 
-Only `gbench resend` sends to the API. It uses `GBENCH_ANTHROPIC_API_KEY` (and `GBENCH_ANTHROPIC_BASE_URL`, default `https://api.anthropic.com`) from the shell that runs the send, carried with that send only; the bench holds no key and never reads `ANTHROPIC_*`. The person sets it in that shell; you never set, write, print or ask for it (rule 2). Runs and reads need no key: the graph's own model calls use the server's environment.
+Only `gbench resend` and `gbench why` send to the API themselves. They use `GBENCH_ANTHROPIC_API_KEY` (and `GBENCH_ANTHROPIC_BASE_URL`, default `https://api.anthropic.com`) from the shell that runs the send, carried with that send only; the bench holds no key and never reads `ANTHROPIC_*`. The person sets it in that shell; you never set, write, print or ask for it (rule 1). Runs, replays and reads need no key: the graph's own model calls use its server's environment, and judges run on the person's subscription.
 
 ## Stop
 
-`gbench --stop` from your checkout, when the work is done (rule 7): the instance ends once no other checkout uses it, else the answer names who does. It also ends an instance that no longer answers.
+`gbench --stop` from your checkout, when the work is done (rule 6): the instance ends once no other checkout uses it, else the answer names who does. It also ends an instance that no longer answers.
 
 Flags: `gbench --help`, `gbench attach --help`, `gbench doctor --help`, `gbench record --help`.

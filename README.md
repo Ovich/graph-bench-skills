@@ -1,6 +1,6 @@
 # graph-bench skills
 
-A Claude Code plugin marketplace with one plugin, `graph-bench`, holding one skill, `graph-bench`, and one agent, `graph-bench:judge`, which judges a node's outputs without knowing which version wrote them. The skill lets a coding agent install and drive [graph-bench](https://www.npmjs.com/package/graph-bench), the local bench for eval-driven development of LangGraph apps, served by an Agent Server or run inside an app: it traces every graph run down to each model call, its cost and cache, and measures each change to a node's code in experiments: the node's recorded inputs replayed on each version, judged blind under a rubric you approve.
+A Claude Code plugin marketplace with one plugin, `graph-bench`, holding one skill, `graph-bench`, and two agents. The skill lets a coding agent install and drive [graph-bench](https://www.npmjs.com/package/graph-bench), the local bench for LangGraph apps, served by an Agent Server or run inside an app: it reads every graph run down to each model call, its cost and its cache, and makes a step better on its own: given a goal and a budget, it replays the step's recorded conversations on each version of the code, has them judged blind, and confirms the best one on conversations it never worked on. `graph-bench:judging-agent` runs beside it and hands each file of outputs to a fresh `graph-bench:judge`, which doesn't know which version wrote them; the judges run on your Claude subscription, with Opus at high effort.
 
 ## Add it
 
