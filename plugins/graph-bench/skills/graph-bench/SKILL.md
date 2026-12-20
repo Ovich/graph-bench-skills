@@ -1,6 +1,6 @@
 ---
 name: graph-bench
-description: Use when working on a LangGraph project, served by an Agent Server or run inside an app, and you need to see what a graph did at the model-call level - run it, read what a call was sent and answered, find why it said something, what a run cost or why the prompt cache wrote instead of read - or to make one of its steps better and know that it is, by an experiment you run on your own within the project's budget. Also when the person asks for graph-bench or gbench, or for a page to watch the runs. Not for writing or deploying a graph, LangGraph Studio, LangSmith tracing, or projects without LangGraph.
+description: Use in a project that has LangGraph graphs, with a langgraph.json or an app that calls its compiled graphs, whenever the person asks what the graph, bot or agent did: why it gave that answer, where something in a reply came from, what a run cost, why the prompt cache isn't used, or to run it and watch. Also to make one of its steps or prompts better, or to know whether a change helped, by an experiment you run on your own within a budget. Also for graph-bench, gbench, or a page to watch the runs. Not for writing, wiring or deploying a graph, LangGraph Studio, LangSmith, or projects without LangGraph.
 ---
 
 # graph-bench
