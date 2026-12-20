@@ -130,6 +130,7 @@ Start with the final step: it is what the person looks at. There is no overall w
 - Go from a failure you read, not from a hunch: say which cases it should turn.
 - Build on the best version so far, even one that lost somewhere, if you can repair the loss.
 - Two versions without a gain on the same idea: change the idea. Beyond the wording, there is what the call is given, the model, a tool, splitting the step, taking it out.
+- **Another model is a version like any other**: change it in the code, commit, name it under `may pay for`, `gbench try`. The budget pays for its replays.
 - Stop when `good enough` is met, or when no failure is left that you know how to turn.
 
 ## Changing the questions
