@@ -19,7 +19,7 @@ If they didn't say which step to improve, finding it is your first job: read wha
 
 A **case** is one recorded input of the step. Cases of one conversation count as one, so record separate ones, varied, as close to real use as you can.
 
-- **Under 12, get more before you write a version.** Six can settle one version, the second already needs 7. From 12, a third is held back (6 at least) and never worked on, `finish` confirms on them, and you can try as many versions as you like. `start` opens on it when there are too few.
+- **Under 12, get more before you write a version.** Fewer than 6 settle nothing: read their outputs side by side, and what a check passes. Six can settle one version, the second already needs 7. From 12, a third is held back (6 at least) and never worked on, `finish` confirms on them, and you can try as many versions as you like. `start` opens on it when there are too few.
 - **What is recorded already is yours to use**: `gbench record` lists the recordings, `gbench record <n>` one's runs. For more: `gbench record on`, use the app or `gbench run` ([runs.md](runs.md)), `gbench record off`.
 - No server has to run for an experiment: the bench serves each version itself.
 - **Cases belong to a graph.** When the step to improve and the one the person sees are in two graphs, write a small graph that joins them, record the conversations on it once, and work there.
