@@ -6,9 +6,9 @@ You are given a goal, and work until it is answered or the budget is spent. **Yo
 
 Everything only they can give, in one message, at the start:
 
+- leave to record, first of all, when there are fewer than 12 conversations;
 - what they want to see, and where they see it;
 - a budget, when `gbench budget` shows none;
-- leave to record, when there are too few conversations;
 - the permissions `start --check` lists: one prompt at night ends the run.
 
 After that you don't ask, you say: "I do X meanwhile". How to go on is yours to settle. **What is right is not**: when an output could be right either way, don't guess. Put its case under `disputed`, say so, and go on; results then come with and without it. Their answer, whenever it comes, goes in the file.
@@ -19,7 +19,7 @@ If they didn't say which step to improve, finding it is your first job: read wha
 
 A **case** is one recorded input of the step. Cases of one conversation count as one, so record separate ones, varied, as close to real use as you can.
 
-- **6 at least.** From 12, a third is held back (6 at least) and never worked on: `finish` confirms on them. `start` says what they can settle.
+- **Under 12, get more before you write a version.** Six can settle one version, the second already needs 7. From 12, a third is held back (6 at least) and never worked on, `finish` confirms on them, and you can try as many versions as you like. `start` opens on it when there are too few.
 - **What is recorded already is yours to use**: `gbench record` lists the recordings, `gbench record <n>` one's runs. For more: `gbench record on`, use the app or `gbench run` ([runs.md](runs.md)), `gbench record off`.
 - No server has to run for an experiment: the bench serves each version itself.
 - **Cases belong to a graph.** When the step to improve and the one the person sees are in two graphs, write a small graph that joins them, record the conversations on it once, and work there.
@@ -39,9 +39,10 @@ agent:                           # yours; a line moves up when they decide it
   better:
     says when: Which reply tells the customer sooner when the order arrives?
   must not worsen:
-    kind: Which reply would you rather receive?
+    kind: "Which reply, if it were yours, would make you feel looked after?"
     facts: { yes or no: Does it promise only what the shop can keep? }
     length: { check: words 10-45 }
+    day first: { check: ./checks/day-first.mjs }
   at the final step:
     better: { answers: Which message leaves the customer with no question to ask? }
   good enough: the day in 9 replies of 10, nothing worse
@@ -49,12 +50,14 @@ agent:                           # yours; a line moves up when they decide it
   safe to replay: [write_reply, send_reply]
 ```
 
-`gbench start --help` has every line, and how to write a check, a reader and references. What it can't tell you:
+`gbench start --help` has every line, and how to write a check, a reader and references. A question that holds a comma or a colon goes in quotes, as `kind` does. What it can't tell you:
 
 - **Find the questions in the outputs.** Read ten recorded ones (`gbench show support/r1/0001:response`), not three; note what is wrong with each, and ask about that.
 - **One thing a question**, answered from the output alone. A judge knows nothing of your change. If it needs what the customer asked to answer, add a reader that shows it.
 - **The form**: which of two is better, for most things; `yes or no` for facts; `check`, a program, for anything a program can tell; `grade` when the degree matters. Five questions for judges at most, as many checks as you like.
+- **A check or a reader of yours is a file beside this one**, named by its path and committed with it. It is read from there, never from a version's commit. Edited, it asks another question: `start` again.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
+- **A question about warmth can end up measuring length**: the longer reply wins, whatever it says. Ask about the wish, not the words, as `kind` does, and read three losses before you reword it.
 - **`safe to replay`**: these steps run for real at every replay. Read their code first. One that sends or writes for real is made safe, or not listed.
 
 `gbench start experiment.yaml --check` is free: every fault at its line, and what the run will cost.
