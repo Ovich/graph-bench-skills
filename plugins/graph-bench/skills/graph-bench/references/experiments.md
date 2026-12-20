@@ -20,7 +20,8 @@ If they didn't say which step to improve, finding it is your first job: read wha
 A **case** is one recorded input of the step. Cases of one conversation count as one, so record separate ones, varied, as close to real use as you can.
 
 - **6 at least.** From 12, a third is held back (6 at least) and never worked on: `finish` confirms on them. `start` says what they can settle.
-- `gbench record on`, use the app or `gbench run` ([runs.md](runs.md)), `gbench record off`. `gbench record` lists the recordings.
+- **What is recorded already is yours to use**: `gbench record` lists the recordings, `gbench record <n>` one's runs. For more: `gbench record on`, use the app or `gbench run` ([runs.md](runs.md)), `gbench record off`.
+- No server has to run for an experiment: the bench serves each version itself.
 - **Cases belong to a graph.** When the step to improve and the one the person sees are in two graphs, write a small graph that joins them, record the conversations on it once, and work there.
 
 ## The file
@@ -50,7 +51,7 @@ agent:                           # yours; a line moves up when they decide it
 
 `gbench start --help` has every line, and how to write a check, a reader and references. What it can't tell you:
 
-- **Find the questions in the outputs.** Read ten recorded ones, note what is wrong with each, and ask about that.
+- **Find the questions in the outputs.** Read ten recorded ones (`gbench show support/r1/0001:response`), not three; note what is wrong with each, and ask about that.
 - **One thing a question**, answered from the output alone. A judge knows nothing of your change. If it needs what the customer asked to answer, add a reader that shows it.
 - **The form**: which of two is better, for most things; `yes or no` for facts; `check`, a program, for anything a program can tell; `grade` when the degree matters. Five questions for judges at most, as many checks as you like.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
@@ -60,11 +61,12 @@ agent:                           # yours; a line moves up when they decide it
 
 ## The loop
 
-`start`, `try` and `finish` are each **two things at once**: the line, in the background, and a judging agent beside it, `graph-bench:judging-agent`, also in the background, told only:
+`start`, `try` and `finish` are **always two things, launched in the same message, both in the background**:
 
-> Judge for `<the project's folder>`: `npx -y graph-bench@0.2.0 judge`
+1. the line itself, such as `gbench try ../app-work`;
+2. a judging agent, `graph-bench:judging-agent`, told only: ``Judge for <the project's folder>: `npx -y graph-bench@0.2.0 judge` ``
 
-It launches a fresh judge for each file and ends by itself; the line's answer wakes you. Say nothing of what you changed. Exit 3: both again.
+Without the second, the first waits for judges that never come. It launches a fresh judge for each file and ends by itself; say nothing to it of what you changed. The line's answer wakes you. Exit 3: both again.
 
 1. **`gbench start experiment.yaml`** replays the original and tries the judges on it. If it finds that no case uses what your step writes at the final step, stop and think before you write a version: can improving this step change what they see? If so, say how in the file, as it asks. If not, work on another step.
 2. **Make one working folder**, with the line `next:` gives. All your versions are commits there.
@@ -127,13 +129,14 @@ The code stays as it is: the version is a commit in your folder, and taking it i
 
 ## What you tell the person
 
-The result first, as what changed for whoever uses the product:
+At most five lines, the result first, as what changed for whoever uses the product:
 
 > Customers now read the arrival day in the first sentence: in 9 replies of 10, against 2 before. Nothing else got worse. It is the commit "the day first" on `desk-work`. See it: http://localhost:47541/#exp:1/compare:3
 
 - Then what got worse, if something did, and the disputed cases, each with the one question that settles it.
 - The address is the version's or the case's, from the `page` line.
-- Leave out what changes nothing for them: intervals, judges not checked, how many versions you tried. Answer if they ask.
+- The page sleeps once nobody uses it: if it doesn't answer, `http://localhost:4174` lists the project and wakes it.
+- Nothing else: not the cost, the judges, the versions that lost, how sure it is, nor what you didn't do. They ask if they want it, and the report beside the file has it.
 - Never "better" without saying at what.
 
 ## When they want to be closer

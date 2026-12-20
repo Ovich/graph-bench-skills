@@ -91,6 +91,6 @@ Only `gbench resend` and `gbench why` send to the API themselves. They use `GBEN
 
 ## Stop
 
-`gbench --stop` from your checkout, when the work is done (rule 6): the instance ends once no other checkout uses it, else the answer names who does. It also ends an instance that no longer answers.
+`gbench --stop` from your checkout, when it is asked of you or another version of the bench runs (rule 6): the instance ends once no other checkout uses it, else the answer names who does. It also ends an instance that no longer answers.
 
 Flags: `gbench --help`, `gbench attach --help`, `gbench doctor --help`, `gbench record --help`.
