@@ -20,7 +20,7 @@ Every checkout of a repository shares one project: its runs, labs and experiment
 
 ## The page
 
-**Open it for the person once**, at your first `gbench` in the project in this conversation, and give the address as a link. Take it from the `page` line.
+**Open it for the person once**, at your first `gbench` in the project in this conversation, unless they are away, and give the address as a link. Take it from the `page` line.
 
 - Windows: `powershell.exe -NoProfile -Command "Start-Process '<address>'"`
 - macOS: `open '<address>'`

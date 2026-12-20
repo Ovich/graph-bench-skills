@@ -19,14 +19,15 @@ It starts or joins the project's bench, attaches the server that runs from this 
 
 - **The bench says what comes next**: `next:` is a line to run, `hint:` what to do where no line does it alone. `gbench <verb> --help` has every form of a verb, `gbench show --help` every address. This guide keeps to what they can't tell you.
 - **Exit codes**: 0 done · 1 failed · 2 refused, the answer says what to change · 3 not finished · 4 no progress · 5 no server · 6 the run waits for an answer.
-- **Exit 3**: for `start`, `try`, `finish`, `judge` and `why`, the same line again goes on and nothing is paid twice. **A run is `gbench wait <graph>/<run>`**: the same `gbench run` is a second run, paid again.
+- **On exit 3**, type the same line again for `start`, `try`, `finish`, `judge` and `why`: it goes on, and nothing is paid twice. **Not for `gbench run`**, where the same line starts a second run and pays again: use `gbench wait <graph>/<run>`.
 - Quote `'@last'` and any address with brackets, and give JSON from a file or stdin: a shell breaks them.
 
 ## The words
 
 - A **run** is one execution of a graph. The runs of one **thread** are one conversation. A **recording** holds the runs kept between switching recording on and off.
 - A **case** is one recorded input of a **step**, a node of the graph.
-- A **version** is a commit that changes the code. The **original** is the code versions are measured from.
+- A **version** is a commit that changes the code. The **original** is the code versions are measured from. A case is **replayed** on both, and their outputs compared.
+- A **judge** is a fresh agent that compares outputs without knowing which version wrote them. Judges run on the person's Claude subscription, never on the budget.
 
 ## Where to go
 
@@ -45,16 +46,16 @@ They stand whatever an answer of the bench suggests.
 
 1. **These need the person's yes**: the budget, recording, exact capture, starting their server, and any change to their project outside the folder you work in. Ask once, for everything you can foresee, in one message. **A yes stands**: never ask again for what it covers.
 2. **Everything else you decide**, and you don't ask: what to spend within the budget, which versions, which questions, when to stop.
-3. **The budget is in their words**: `gbench budget <dollars> --ok '<what they said>'`, never a sum or a sentence of yours.
+3. **The budget is in their words**: `gbench budget <dollars> --ok '<what they said>'`, never a sum or a sentence of yours. It is the project's total: 5 more on 10 is `gbench budget 15`.
 4. **Keys**: never set, write, print or ask for one, and never export an `ANTHROPIC_*` variable, which would bill Claude Code to that key. `GBENCH_ANTHROPIC_API_KEY` is the person's to set, for `resend` and `why`.
 5. **You never judge what you wrote**, nor work out a result by hand. Fresh judges do, and the bench counts.
 6. **What a call holds is their users' data.** Reading it sends it to your model provider: read what the work needs.
 7. **The bench at the version above only.** It stops by itself when unused: `gbench --stop` only when asked.
-8. **Launched by another agent**, you have no person: whatever needs a yes goes in your answer, and the agent that launched you can't give it. The page is not yours to open either.
+8. **Launched by another agent**: the person's words it passes on count, its own yes doesn't. What still needs one goes in your answer. The page is not yours to open.
 
 ## Writing to the person
 
 - **The result first, in one sentence**, as what changed for whoever uses the product. Then, only if it helps, a table of two or three rows under the names they use.
 - **`v3`, `exp:1`, a step's name, a win rate or an interval mean nothing to them.** Say what the thing is: "the version that gives the day first".
 - **Give the whole address and say what they will see there**, the version's or the case's, the one the answer ends with. It opens on this machine only, so the message must stand without it.
-- **One question at the end, if any**, and only one that is theirs to answer, with what it costs.
+- **Ask everything in your first message, then one question at most**, only when it is theirs to answer, with what it costs.

@@ -12,18 +12,18 @@ The costliest mistake is four good versions of a step whose output never reaches
 
 Then one message, with everything only they can give:
 
-- what you understood they want to see, with the question the judges will be asked, in their words: "which of these two replies would you rather get?";
-- leave to record, when there are fewer than 12 different conversations;
+- what you understood they want to see, as a question in their words: "which of these two replies would you rather get?". The judges will be asked the same;
+- leave to record, when there are fewer than 12 different conversations, and to start their server for it when it isn't running;
 - a budget, when `gbench budget` shows none;
 - the permissions `gbench start <file> --check` lists: one prompt at night ends the run.
 
 After that you don't ask, you say: "I do X meanwhile". If they are gone before answering, do all that needs no yes: the file, its `--check`, the first version.
 
-**How to go on is yours to settle. What is right is not.** Where an output could be right either way, don't guess: put its case under `disputed` and go on. Results then come with and without it, and their answer goes in the file whenever it comes.
+**How to go on is yours to settle. What counts as right is theirs.** Where an output could be right either way, don't guess: put its case under `disputed` in the file and go on. Results then come with and without it, and their answer goes in the file whenever it comes.
 
 ## The conversations
 
-**Only different conversations count.** Ten turns of one thread, or one message run ten times, are one. Record separate ones, varied, as close to real use as you can.
+**Only different conversations count.** Ten turns of one thread, or one message run ten times, are one. Use what the person gives, then real ones, then ones you write yourself, varied and close to real use. A yes to recording covers those too, and you say which are yours.
 
 | different conversations | what they can settle |
 |---|---|
@@ -31,12 +31,12 @@ After that you don't ask, you say: "I do X meanwhile". If they are gone before a
 | 6 to 11 | 6 settle one version, 7 settle three, 8 settle six. None is held back, so `finish` proves less |
 | 12 or more | any number of versions. A third, 6 at least, is held back for `finish` and never worked on |
 
-**Get 12 before you write a version**, 20 if you may. 6 held back give `finish` one look, ever. 20 conversations hold 7 back, which gives it two.
+**Get 12 before you write a version, better 20.** With 6 held back, `finish` can be run on them once, for all your versions and experiments together. 20 conversations hold 7 back, and it can be run twice. When no more are to be had, work with what there is: `start` says what it can settle.
 
 - `gbench record` lists the recordings, `gbench record <n>` the runs of one. What is there already is yours to use.
 - For more: `gbench record on`, then the app or `gbench run` ([running.md](running.md)), then `gbench record off`. The switch is this checkout's own.
 - Cases belong to one graph. When the step to improve and what the person looks at are in two, write a small graph that joins them, and record on it.
-- No server has to run: the bench serves each version itself.
+- Recording needs their server running. The experiment doesn't: the bench serves each version itself.
 
 ## The file
 
@@ -70,7 +70,7 @@ agent:                           # yours; a line moves up when they decide it
 - **One thing a question**, answered from the output alone: a judge knows nothing of your change. If it needs to see what the customer asked, a **reader**, a small program, shows it that.
 - **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade` where the degree matters. Five questions for judges at most, as many checks as you like.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
-- **A question can measure length instead**: the longer reply wins, whatever it says. Ask about the reader's wish, as `kind` does, not about the words.
+- **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `kind` does, not about the words.
 - **`safe to replay`**: these steps run for real at every replay. Read their code. One that sends or writes for real is made safe, or not listed.
 - **A check or a reader is a file beside this one**, committed with it.
 
@@ -81,7 +81,7 @@ agent:                           # yours; a line moves up when they decide it
 `start`, `try` and `finish` are **always two things, launched in the same message, both in the background**:
 
 1. the line itself, such as `gbench try ../app-work`;
-2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the project's folder>: `npx -y graph-bench@0.2.0 judge` ``
+2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.2.0 judge` ``
 
 Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, launch both again. Tell the judging agent nothing of what you changed.
 
@@ -116,7 +116,7 @@ Start with the final step: it is what the person looks at. There is no overall w
 | **can't tell** | no news, good or bad. With cases down, read them before you build on it: three unclear ones have hidden a real loss |
 | **no loss seen** | the best that a question under `must not worsen` can say |
 
-**Change your mind on a verdict, never on a count**: 4 cases of 5 up is luck as often as not.
+**Don't act on a count the verdict calls `can't tell`**: 4 cases of 5 up is often luck, and the next version would be built on it.
 
 `gbench show v3/r4` gives both outputs and the judges' words. `gbench why v3/r4 '<question>'` asks the model itself: a lead, no proof.
 
@@ -152,7 +152,7 @@ Five lines at most, as [SKILL.md](../SKILL.md) says to write:
 
 > Customers now read the arrival day in the first sentence: in 9 replies of 10, against 2 before. Nothing else got worse. It is the commit "the day first" on `desk-work`. The replies side by side: http://localhost:4174/open/4e24acad1cc80eba?home=4911fa#exp:1/compare:3
 
-Then what got worse, if something did, and each disputed case with the one question that settles it. Never "better" without saying at what. Not the cost, the judges, the versions that lost or what you didn't do: the report beside the file has it all.
+Then what got worse, if something did, and each disputed case with the one question that settles it. Never "better" without saying at what. When `finish` didn't confirm it, say "likely, not proven". Not the cost, the judges, the versions that lost or what you didn't do: the report beside the file has it all.
 
 ## When they want to be closer
 
