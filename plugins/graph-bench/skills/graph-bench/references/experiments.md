@@ -56,14 +56,14 @@ person:                          # theirs: changed only when they say so
 agent:                           # yours; a line moves up when they decide it
   cases: { recording: 3 }
   better:
-    says when: Which reply tells the customer sooner when the order arrives?
+    says-when-it-arrives: Which reply tells the customer sooner when the order arrives?
   must not worsen:
-    kind: "Which reply, if it were yours, would make you feel looked after?"
-    facts: { yes or no: Does it promise only what the shop can keep? }
-    length: { check: words 10-45 }
-    day first: { check: ./checks/day-first.mjs }
+    feels-looked-after: "Which reply, if it were yours, would make you feel looked after?"
+    promises-only-true: { yes or no: Does it promise only what the shop can keep? }
+    stays-10-to-45-words: { check: words 10-45 }
+    day-comes-first: { check: ./checks/day-first.mjs }
   at the final step:
-    better: { answers: Which message leaves the customer with no question to ask? }
+    better: { leaves-no-question: Which message leaves the customer with no question to ask? }
   good enough: the day in 9 replies of 10, nothing worse
   may pay for: [claude-haiku-5-5]
   safe to replay: [write_reply, send_reply]
@@ -72,10 +72,11 @@ agent:                           # yours; a line moves up when they decide it
 `gbench start --help` has every line, and how to write a check, a reader and references. What it can't tell you:
 
 - **Find the questions in the outputs.** Read ten recorded ones, not three (`gbench show support/r1/0001:response`), note what is wrong with each, and ask about that.
+- **Names the person understands alone**, as they read them on the page without the question beside: three words at least, saying what does what, `outsider-understands-section` and not `clear`. The same for the conversations: `gbench run … --label nurse-to-clinic-lead`, never a date, a number or a piece of an id.
 - **One thing a question**, answered from the output alone: a judge knows nothing of your change. If it needs to see what the customer asked, a **reader**, a small program, shows it that.
 - **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade` where the degree matters. Five questions for judges at most, as many checks as you like.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
-- **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `kind` does, not about the words.
+- **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `feels-looked-after` does, not about the words.
 - **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
 - **A check or a reader is a file beside this one**, committed with it, by name, on your own branch.
 
@@ -86,7 +87,7 @@ agent:                           # yours; a line moves up when they decide it
 `start`, `try` and `finish` are **always two things, launched in the same message, both in the background**:
 
 1. the line itself, such as `gbench try ../app-work`;
-2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.2.0 judge` ``
+2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.2.1 judge` ``
 
 Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
 
@@ -104,11 +105,11 @@ A cheap look first: `gbench try … --only <case>`, one replay, no judge. Lost t
 
 ```
 v3 · the day first, then what to do if late · built on v2
-  final step    answers: better · 8 of 10 cases up, 1 down
-  better        says when: 9 of 10 cases up, 0 down · against v2: can't tell
-  can't tell    kind: 2 of 10 down, up to 4 could hide · 4 more conversations would settle it
-  no loss seen  length: 0 of 10 down, up to 2 could hide
-  look at       r4 loses 3 of 3 on kind: "never says which day"
+  final step    leaves-no-question: better · 8 of 10 cases up, 1 down
+  better        says-when-it-arrives: 9 of 10 cases up, 0 down · against v2: can't tell
+  can't tell    feels-looked-after: 2 of 10 down, up to 4 could hide · 4 more conversations would settle it
+  no loss seen  stays-10-to-45-words: 0 of 10 down, up to 2 could hide
+  look at       r4 loses 3 of 3 on feels-looked-after: "never says which day"
 next: gbench show v3/r4
 ```
 
