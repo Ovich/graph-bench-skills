@@ -46,7 +46,7 @@ To see what happens, open a reference when the work reaches it:
 3. **Nothing is kept until the bench records**, and recording is the person's to allow: `gbench record on` on their word.
 4. **You never judge what you wrote**, nor work out a result by hand: fresh judges do, and the bench counts.
 5. **The page is the person's.** At your first `gbench` in a project, open its address in their browser, once, and give it as a link ([setup.md](references/setup.md)). Never from a subagent.
-6. **Run the bench only at the version above**, never installed globally unless asked. It ends by itself when nobody uses it: stop it (`gbench --stop`) only when asked, never after giving an address.
+6. **Run the bench only at the version above**, never installed globally unless asked. It ends by itself when nobody uses it: `gbench --stop` only when asked.
 
 ## Writing to the person
 

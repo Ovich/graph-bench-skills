@@ -131,11 +131,10 @@ The code stays as it is: the version is a commit in your folder, and taking it i
 
 At most five lines, the result first, as what changed for whoever uses the product:
 
-> Customers now read the arrival day in the first sentence: in 9 replies of 10, against 2 before. Nothing else got worse. It is the commit "the day first" on `desk-work`. See it: http://localhost:47541/#exp:1/compare:3
+> Customers now read the arrival day in the first sentence: in 9 replies of 10, against 2 before. Nothing else got worse. It is the commit "the day first" on `desk-work`. See it: http://localhost:4174/open/4e24acad1cc80eba?home=4911fa#exp:1/compare:3
 
 - Then what got worse, if something did, and the disputed cases, each with the one question that settles it.
-- The address is the version's or the case's, from the `page` line.
-- The page sleeps once nobody uses it: if it doesn't answer, `http://localhost:4174` lists the project and wakes it.
+- The address is the version's or the case's, whole, from its answer's `page` line: it opens tomorrow too.
 - Nothing else: not the cost, the judges, the versions that lost, how sure it is, nor what you didn't do. They ask if they want it, and the report beside the file has it.
 - Never "better" without saying at what.
 
