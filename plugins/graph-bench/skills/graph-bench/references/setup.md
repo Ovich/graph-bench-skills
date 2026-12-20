@@ -39,7 +39,7 @@ Nothing is kept until recording is on, and it is the person's to allow (rule 1):
 Without it, a call is read from the server's stream: no tool definitions, `tool_choice`, thinking or effort. With it, every call is recorded byte for byte inside the server's process. Turn it on when the question depends on one of those, or for a lab that must match.
 
 1. `gbench capture on --dry-run` says what it would write and keep. Show that to the person, and go on only on their yes.
-2. `gbench capture on`, then they restart their server.
+2. `gbench capture on --yes`, `--yes` standing for theirs. Then they restart their server.
 3. `gbench doctor` says `active` once a call came through.
 
 It writes a line in the server's env file (Node) or a `.pth` in its virtual environment (Python), and `gbench capture off` takes out exactly that. The key is never written. What the prompts hold is: its own files for 7 days, what is recorded until `gbench purge`. Development servers only.
