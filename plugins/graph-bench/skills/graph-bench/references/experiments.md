@@ -66,7 +66,7 @@ agent:                           # yours; a line moves up when they decide it
 1. the line itself, such as `gbench try ../app-work`;
 2. a judging agent, `graph-bench:judging-agent`, told only: ``Judge for <the project's folder>: `npx -y graph-bench@0.2.0 judge` ``
 
-Without the second, the first waits for judges that never come. It launches a fresh judge for each file and ends by itself; say nothing to it of what you changed. The line's answer wakes you. Exit 3: both again.
+Without the second, the first waits for judges that never come. It launches a fresh judge for each file and ends by itself; say nothing to it of what you changed. The line's answer wakes you. Exit 3: both again. If it answers that it can't launch agents, as happens when you are yourself an agent of an agent, do its work: run its command, launch a fresh `graph-bench:judge` for each file, told only `Read <file>, whole, and do exactly what it says.`, and again until nothing is left.
 
 1. **`gbench start experiment.yaml`** replays the original and tries the judges on it. If it finds that no case uses what your step writes at the final step, stop and think before you write a version: can improving this step change what they see? If so, say how in the file, as it asks. If not, work on another step.
 2. **Make one working folder**, with the line `next:` gives. All your versions are commits there.

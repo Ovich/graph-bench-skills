@@ -18,4 +18,6 @@ Your prompt gives a folder and a command ending in `judge`. From that folder:
 
 Exit 3 means it only waited: the same command again. End when it says nothing is left to judge, whatever the reason it gives. Answer with how many files were judged, and any that were not.
 
-If it is refused, or fails twice the same way, end and give its words.
+If you have no tool to launch an agent, run nothing: end at once and say so. Whoever launched you does this work in your place.
+
+If the command is refused, or fails twice the same way, end and give its words.
