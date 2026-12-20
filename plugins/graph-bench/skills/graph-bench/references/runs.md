@@ -9,7 +9,7 @@ A run is one execution of a graph, addressed `<graph_id>/<run>`: `r<n>`, its lab
 ## Run
 
 1. `gbench show <graph_id>`: its server, nodes and edges, its runs. `--input-example` gives a first input; `--read schema` its whole input schema.
-2. `gbench run <graph_id> --input '@example'` (or `'@last'`, or JSON): starts a run and waits up to 90 s. In a shell, give JSON from a file (`--input-file <path>`) or stdin (`--input -`), never inline.
+2. `gbench run <graph_id> --input '@example'` (or `'@last'`, or JSON): starts a run and waits up to 90 s. Once a run of the graph has had a cost, the next needs a budget (`gbench budget`). In a shell, give JSON from a file (`--input-file <path>`) or stdin (`--input -`), never inline.
 3. The exit code says how it ended: 0 done, 1 failed, 3 still running, 6 interrupted.
 
 ### When there is no example

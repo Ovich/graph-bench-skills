@@ -11,13 +11,11 @@ In Claude Code:
 /plugin install graph-bench@graph-bench
 ```
 
-The repository is private for now: only those with read access to `Ovich/graph-bench-skills` can add it. Claude Code clones it with your own git credentials and never prompts; for background updates, set up a credential helper (`gh auth login`, then `gh auth setup-git`).
-
 The skill needs Node (for `npx`) and nothing else installed: it runs the bench through `npx` at the exact version it pairs with.
 
 ## The pairing rule
 
-The skill names the exact bench version it pairs with, once, in `SKILL.md`; the references write `gbench` and name no version. The plugin's version, in `plugins/graph-bench/.claude-plugin/plugin.json`, is kept loosely by hand: equal to the bench's when both release, bumped alone for a skill-only change. Every change users should get bumps it: a change pushed without a new version never reaches them.
+The skill names the exact bench version it pairs with in two places: `SKILL.md`, and the line of `references/experiments.md` handed to the judging agent, which never reads `SKILL.md`. Everywhere else the references write `gbench` and name no version. The plugin's version, in `plugins/graph-bench/.claude-plugin/plugin.json`, is kept loosely by hand: equal to the bench's when both release, bumped alone for a skill-only change. Every change users should get bumps it: a change pushed without a new version never reaches them.
 
 ## License
 

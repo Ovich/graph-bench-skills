@@ -15,11 +15,11 @@ Once the server answers, run bare `gbench`: it sees the server come back.
 
 ## Refused (exit 2)
 
-The answer says why and the form that works. Common ones: JSON given inline that does not parse (give it with `--input-file`, `--value-file` or `-`), a bare `@` read by PowerShell (quote it, `contract.md`), a call number the run does not have, a paid send with no budget or over it (the answer gives the line that raises it, for the person), files not committed in the folder `try` was given. Run `gbench <verb> --help`; never guess a flag.
+The answer says why and the form that works. Common ones: JSON given inline that does not parse (give it with `--input-file`, `--value-file` or `-`), a bare `@` read by PowerShell (quote it, `contract.md`), a call number the run does not have, a paid send with no budget or over it (the answer gives the line that raises it, for the person). Run `gbench <verb> --help`; never guess a flag.
 
 ## An instance from another version
 
-An instance started by an older or newer bench keeps running and answers the new CLI. When answers look wrong for this version, or a verb it should know is refused: `gbench --stop` from the project's folder, then `gbench <server url>` to start again (rule 6). `--stop` also ends an instance that no longer answers.
+An older instance is started again by itself, at your version. A newer one refuses this CLI: `gbench --stop` from the project's folder, then the same line (rule 6). `--stop` also ends an instance that no longer answers.
 
 ## Nothing was kept
 
@@ -33,11 +33,11 @@ A sample refused by the API shows the API's own error (`<status> <type>: <messag
 
 ## A version is not ready
 
-`v3 not ready: …; its log: <path>`: read the log. A missing package or file is usually its install or a copied file (`setup.md`, *gbench.json*).
+`v3 not ready: …; its log: <path>`: the line says what is missing, else its log does. A missing package or file is usually its install or a copied file (`setup.md`, *gbench.json*).
 
 ## The project is not served, or a graph failed to import
 
-`gbench doctor` lists the `langgraph.json` problems (a missing file or export, a graph id, Python's `dependencies`). A server that does not answer is often a graph that failed to import: the person reads the server's own console. The README's *Connect your project* lists the usual causes (a loader for non-JS imports, one LangGraph copy, monorepos).
+`gbench doctor` lists the `langgraph.json` problems (a missing file or export, a graph id, Python's `dependencies`). A server that does not answer is often a graph that failed to import: the person reads the server's own console. The usual causes: a file imported through a loader the server does not load (`.md` as text), two copies of LangGraph, a `langgraph.json` outside the package that owns the graphs.
 
 ## Two servers on port 2024
 

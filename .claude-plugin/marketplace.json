@@ -1,7 +1,7 @@
 {
   "name": "graph-bench",
   "owner": { "name": "Ovich" },
-  "description": "The skill that drives graph-bench, a local bench for eval-driven development of LangGraph apps: read every graph run down to each model call, its cost and cache, and know whether a change made it better.",
+  "description": "The skill that drives graph-bench, a local bench for LangGraph apps: read every graph run down to each model call, its cost and cache, and know whether a change made it better.",
   "plugins": [
     {
       "name": "graph-bench",

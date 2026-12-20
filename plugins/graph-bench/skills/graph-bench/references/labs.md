@@ -7,7 +7,7 @@ A lab is a call taken out to its own folder, its request as plain files, one per
 ## Why did it say that?
 
 1. `gbench lab <graph_id>/<run>/<call> --as <name>`: writes the lab, prints its folder and files, and which files are missing (tools, format, parameters the stream does not carry), to fill from the project's code.
-2. `gbench resend <name>`: the original, the files unchanged, `--n` samples (1–20, default 3). Free.
+2. `gbench resend <name>`: the original, the files unchanged, `--n` samples (1–20, default 3). Free up to 3 in all; a send past that is paid, whole.
 3. `gbench resend v:<variant>/t:<n> --ask '<question>'`: ask a sample why it answered so. Free.
 4. `gbench show v:<variant>`: its samples; `--answers` each whole, identical ones grouped; `--read <path,…>` a mask over the replies, `--varies` only what varies, `--count <regex>`.
 

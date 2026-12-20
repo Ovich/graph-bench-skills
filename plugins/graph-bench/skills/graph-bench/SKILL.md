@@ -19,9 +19,9 @@ It starts or joins the project's bench, attaches the server, and prints the page
 
 Three rules replace a manual:
 
-1. **The same line again continues.** Nothing is sent twice, whatever interrupted it.
-2. **The exit code says how it ended**: 0 done · 1 failed · 2 refused: fix what it says, then the same line · 3 not finished: the same line again.
-3. **Every answer ends with `next:`**, a line to run. For anything else, `gbench <verb> --help`; never guess a flag. Where this guide and the bench differ, the bench is right.
+1. **`start`, `try`, `finish` and `judge`: the same line again continues**, nothing sent twice, whatever interrupted it. Any other line typed again does it again: a second `gbench run` is a second run, paid twice. One still going is `gbench wait <run>`.
+2. **The exit code says how it ended**: 0 done · 1 failed · 2 refused: fix what it says, then the same line · 3 not finished: those four again, a run with `wait`.
+3. **Nearly every answer ends with `next:`**, a line that runs as printed; `hint:` says what to do where no line can. For anything else, `gbench <verb> --help`; never guess a flag. Where this guide and the bench differ on how a command works, the bench is right; the rules below hold whatever it says.
 
 ## Where to go
 

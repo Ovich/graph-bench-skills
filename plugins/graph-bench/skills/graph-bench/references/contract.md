@@ -11,14 +11,14 @@ The same for every verb; each verb's `--help` ends on the ones it gives.
 | 0 | done | go on |
 | 1 | failed | read the error the answer gives |
 | 2 | refused | read why; the answer says the form that works |
-| 3 | not finished | the same line again; a run: `gbench wait <graph_id>/<run>` |
+| 3 | not finished | `start`, `try`, `finish`, `judge`, `why`: the same line again; a run: `gbench wait <graph_id>/<run>`, never the same line |
 | 4 | no progress | the run stopped moving; read it with `show` |
 | 5 | unreachable | `troubleshooting.md` |
 | 6 | interrupted | `gbench show '@interrupted'`, then `resume` |
 
 ## next: lines
 
-Every answer ends with a `next:` line: the command that comes next, runnable as printed. Follow it unless the person's task says otherwise.
+Nearly every answer ends with a `next:` line: the command that comes next, runnable as printed. Follow it unless the person's task says otherwise. A `hint:` line says what to do where no command does it alone; in `--json`, `hint`.
 
 ## --json
 

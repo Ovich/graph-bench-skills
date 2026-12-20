@@ -11,7 +11,7 @@ From the LangGraph project's folder:
    - **`its folder not known`**: a Python server on Windows does not tell where it was started; attach it by its address if it is this project's.
    - **Nothing served yet, a `langgraph.json` found** (this folder, up to the git root, or the only one below the project's folder): the brief names its graphs and prints the exact start command as `next:`. Serving is the person's: tell them the command. Start it yourself, in the background, only when the person says yes; the server takes its key from the project's own `.env`, never from your shell. The bench attaches by itself once the server answers.
    - **Several servers named**: the project holds more than one `langgraph.json`; attach the one you work on, or run from its folder.
-   - **No `langgraph.json`**: the bench reads the folder as an app project. If the app invokes its graphs in its own process, go to `app-projects.md`. To serve the graphs with LangGraph's Agent Server instead, propose the minimal files (a module exporting the compiled `graph`, a `langgraph.json` naming it, the LangGraph CLI as a dev dependency) as the README's *Connect your project* shows them, and write them only on the person's yes.
+   - **No `langgraph.json`**: the bench reads the folder as an app project. If the app invokes its graphs in its own process, go to `app-projects.md`. To serve the graphs with LangGraph's Agent Server instead, propose the fewest files that do it, and write them only on the person's yes: a module exporting the compiled `graph`, and beside it a `langgraph.json`, `{ "node_version": "20", "graphs": { "agent": "./src/graph.ts:graph" }, "env": ".env" }` for JS, `{ "dependencies": ["."], "graphs": { "agent": "./src/graph.py:graph" }, "env": ".env" }` for Python.
 2. `gbench <server url>`: attach a server by its address, one on another machine or in a container too.
 
 One project and one instance for every checkout of a git repository; run every verb from the checkout you work in. Runs, labs and experiments are shared; the attached server, the recording switch, `@last` and `--stop` are your checkout's own. Each checkout's own server is attached by itself. A copy outside git is a project of its own. The instance stops by itself once unused.
@@ -37,13 +37,13 @@ Without it, a call is read from the server's stream: no tool definitions, `tool_
 - `gbench capture`: status. `gbench capture on`: shows exactly what it adds (Node: `NODE_OPTIONS` and `GBENCH_CAPTURE_DIR` lines in the server's env file, merged with an existing `NODE_OPTIONS`; Python: a `.pth` file in the project's venv and the `GBENCH_CAPTURE_DIR` line) and the "what it captures" text, then asks. Run it only on the person's yes, and show them that text; pass `--yes` only on their word. Restart the server afterwards.
 - `gbench capture off` removes exactly what `on` added. `gbench capture --dry-run` shows one record as it would be stored, the key redacted.
 - The hook records only model API calls, keeps an allowlist of headers (the key is never written), writes only to this folder's instance home, makes no network call, and does nothing in a process without `GBENCH_CAPTURE_DIR` or when `CI` is set. Development servers only.
-- `gbench doctor` says per server: `capture active`, `loaded, no model call yet`, `bypass: <reason>` or `off`, and `key redacted: yes`.
+- `gbench doctor` says per server: `capture active`, `capture on · no graph call yet`, `capture bypass: <reason>` or `capture off`, and `key redacted: yes`.
 - Captures are kept 7 days (`gbench capture --retention <days>`); `gbench purge [--all|<graph>|<graph>/<run>|<graph>/thread:<id>]` deletes them: everything, one graph, one run, or one thread's runs. `gbench purge --older-than <n>m|h|d|w` deletes whole recordings older than that.
 - **Captured requests hold the project's prompts and its users' data.** Reading a call brings that text into your context, and so to your model provider: read only what the work needs, and say so to the person when the data may be sensitive.
 
 ## Doctor
 
-`gbench doctor [--url <url|port>]`: a server's state, language and graphs, the instance, and the project's `langgraph.json` checks with what to change. Run it when the brief says nothing is attached, or a server reads unreachable or unhealthy (then see `troubleshooting.md`).
+`gbench doctor [--url <url|port>]`: a server's state, language and graphs, the instance, and the project's `langgraph.json` checks with what to change. Run it when the brief says nothing is attached, or a server reads unreachable or unhealthy (then see `troubleshooting.md`). Once a day it asks npm for a newer version, and says so: keep to the version this skill names.
 
 ## The page
 
@@ -66,7 +66,7 @@ Every project on the machine is listed at one index, `http://localhost:4174` (`G
 
 ## gbench.json, all optional
 
-Versions are served by the bench itself, from copies of its own. Without this file nothing is installed, each is served by `langgraph.json`'s dev command, and the env file it names is copied in. A project with other needs says them in the nearest `gbench.json` up from its folder:
+Versions are served by the bench itself, from copies of its own. Without this file each copy gets the packages of the project's lockfile (npm, pnpm, yarn, bun, uv, poetry or `requirements.txt`), is served by `langgraph.json`'s dev command, and the env file it names is copied in. Only when that isn't enough, the nearest `gbench.json` up from the project's folder says the rest:
 
 ```json
 {
@@ -79,7 +79,7 @@ Versions are served by the bench itself, from copies of its own. Without this fi
 }
 ```
 
-- `install` runs each time the bench's copy is switched to another commit; `{port}` in `serve` is the free port the bench picked.
+- `install` replaces the lockfile's own; it runs each time the bench's copy is switched to another commit. `{port}` in `serve` is the free port the bench picked.
 - `copy`: files git does not hold, taken from the checkout the line is typed in, else whole from another one, which the answer names. They are never shown, and never put in your folder.
 - `replay.<graph>.requires`: what a recorded run must hold to be replayed. A run without it is refused, before anything is spent.
 

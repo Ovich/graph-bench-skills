@@ -19,7 +19,7 @@ If they didn't say which step to improve, finding it is your first job: read wha
 
 A **case** is one recorded input of the step. Cases of one conversation count as one, so record separate ones, varied, as close to real use as you can.
 
-- **Under 12, get more before you write a version.** Fewer than 6 settle nothing: read their outputs side by side, and what a check passes. Six can settle one version, the second already needs 7. From 12, a third is held back (6 at least) and never worked on, `finish` confirms on them, and you can try as many versions as you like. `start` opens on it when there are too few.
+- **Under 12, get more before you write a version.** Fewer than 6 settle nothing: read their outputs side by side, and what a check passes. Six are enough for one version; a second needs 7. From 12, a third is held back (6 at least) and never worked on, `finish` confirms on them, and you can try as many versions as you like. `start` opens on it when there are too few.
 - **What is recorded already is yours to use**: `gbench record` lists the recordings, `gbench record <n>` one's runs. For more: `gbench record on`, use the app or `gbench run` ([runs.md](runs.md)), `gbench record off`.
 - No server has to run for an experiment: the bench serves each version itself.
 - **Cases belong to a graph.** When the step to improve and the one the person sees are in two graphs, write a small graph that joins them, record the conversations on it once, and work there.
@@ -60,7 +60,7 @@ agent:                           # yours; a line moves up when they decide it
 - **A question about warmth can end up measuring length**: the longer reply wins, whatever it says. Ask about the wish, not the words, as `kind` does, and read three losses before you reword it.
 - **`safe to replay`**: these steps run for real at every replay. Read their code first. One that sends or writes for real is made safe, or not listed.
 
-`gbench start experiment.yaml --check` is free: every fault at its line, and what the run will cost. Its first lines say what would leave a question without an answer. They stop nothing: go on only if you meant it.
+`gbench start experiment.yaml --check` is free: every fault at its line, how the project's packages are installed, what the run will cost. What it says first, above the cases, stops nothing, such as no question under `better`: go on only if you meant it.
 
 ## The loop
 
@@ -85,8 +85,8 @@ For a cheap look first: `try … --only <case>`, one replay, no judge.
 v3 · the day first, then what to do if late · built on v2
   final step    answers: better · 8 of 10 cases up, 1 down
   better        says when: 9 of 10 cases up, 0 down · against v2: can't tell
-  can't tell    kind: 2 of 10 down, up to 4 could hide · 4 more conversations would settle it
-  no loss seen  length: 0 of 10 down, up to 3 could hide
+  can't tell    kind: 2 of 10 down, up to 5 could hide · 12 more conversations would settle it
+  no loss seen  length: 0 of 10 down, up to 2 could hide
   look at       r4 loses 3 of 3 on kind: "never says which day"
 next: gbench show v3/r4
 ```
@@ -118,15 +118,15 @@ Nothing catches questions bent to fit a version: fresh judges apply them faithfu
 - to add or tighten what must not worsen, never to loosen it;
 - before `finish` has read the held-back conversations.
 
-Edit the file, then `start` again: every version is judged again on the outputs kept, at no replay cost. Each change raises the evidence asked for, and the report also gives the result under the first questions. Other cases, another step or another original make another experiment.
+Edit the file, then `start` again: every version is judged again on the outputs kept, at no replay cost. With no conversation held back, each change raises the evidence asked for; the report names the first questions when they give another result. Other cases, another step or another original make another experiment.
 
 ## Finishing
 
-**`gbench finish v3`** replays it and the original on the conversations held back, and writes a report beside the file. Finish with the one version you would ship: each further look at those conversations raises the bar.
+**`gbench finish v3`** replays it and the original on the conversations held back, and writes a report beside the file. Finish with the one version you would ship: with 6 held back there is one look, ever, in this experiment or another; each further one takes a conversation more.
 
 - **Not confirmed** is an answer too. Read why; go on if the budget allows.
 - **Nothing worth keeping?** `gbench finish`, with no version, ends with what was learnt.
-- **Out of budget?** Finish with what you have, and give them the line that raises it.
+- **Keep back what it costs**: `finish` replays too, the version and the original. With nothing left, only `gbench finish` with no version is free: end with it, and give them the line that raises the budget.
 
 The code stays as it is: the version is a commit in your folder, and taking it into their branch is theirs to say.
 
