@@ -1,37 +1,15 @@
-# App projects: graphs an app runs in its own process
+# An app that calls its graphs itself
 
-Open this when the folder has no `langgraph.json`, above or below, and the app (an API, a worker, a script) invokes its compiled graphs itself.
+No `langgraph.json`, and an API, a worker or a script invokes the compiled graphs in its own process. There is no server to attach. A hook loaded in the app gives the bench its model calls: the app runs, the bench reads.
 
-Only request files, no app to run? Nothing here is needed: `gbench lab --from-request <folder> --tag <t>` brings them in (`labs.md`).
+1. `gbench capture`, from the app's folder, says what the hook needs. Show it to the person with what capture holds ([setup.md](setup.md)), and ask for recording in the same message.
+2. On their yes, `gbench capture on`. **Node**: it prints the line that starts the app with the hook, and writes nothing. **Python**: it writes a `.pth` in the app's virtual environment, and prints the variable to start with. Bun can't be captured yet.
+3. `gbench record on`, the app restarted with that line, then used as usual. What was called before is gone.
 
-There is no server to attach: the capture hook, loaded in the app's process, gives the bench its model calls. The bench starts no run here; the app does.
+Unnamed graphs show under `app`. `{ metadata: { graph_id: "<name>" } }` in the invoke's config names one: that is their code, so propose it.
 
-## Set it up
+**From what a user saw to the call behind it**: `gbench find "<their words>"`, or by the time, `gbench record <n> --from 14:10 --to 14:30`. Then as for any run ([reading.md](reading.md)).
 
-From the app's folder (the one with its `package.json` or Python project file):
+These runs have calls only: no state, no drawing. And nothing can be replayed, so **no experiment**, unless the graphs are also served by an Agent Server ([setup.md](setup.md)).
 
-1. `gbench capture`: what the hook needs here, without turning it on. Show it to the person, with what capture holds (`setup.md`, *Exact capture*), and go on only on their yes.
-2. `gbench capture on`:
-   - **Node**: prints the start line per shell (PowerShell, cmd, bash), with `NODE_OPTIONS` and `GBENCH_CAPTURE_DIR` before the app's own start command. Nothing is written in the app.
-   - **Python**: shows the `.pth` file it writes in the app's virtual environment and asks first: `--yes` on the person's word; the app is then started with the `GBENCH_CAPTURE_DIR` it prints.
-   - **Bun**: not supported yet.
-3. Recording on, on the person's word (rule 3): calls made before it are not kept.
-4. The app is restarted with that line, then used as usual.
-
-Name each graph where the app invokes it: `{ metadata: { graph_id: "<name>" } }` in the invoke's config. Runs with no name show under `app`. This edits the person's code: propose it first.
-
-## Read
-
-One invoke is one run; a graph invoked inside another stays in the outer run, its nodes shown as `<graph> › <node>`.
-
-- `gbench`: the latest run. `gbench record <n>`: a recording's runs with their times and nodes; `--from`/`--to` narrows to the minutes the person was testing.
-- `gbench find "<text>"`: from a sentence seen in the app to the call that wrote it.
-- `gbench show <graph_id>/<run>`, then its calls (`calls.md`), cost and cache (`cost-cache.md`) and labs (`labs.md`), as for any run.
-
-An app's run has calls only: no graph drawing, state, checkpoints or client events, and `run`, `resume` and `--node` need an Agent Server. So do experiments: conversations are replayed on an Agent Server, which an app with no `langgraph.json` and no `versions.serve` in `gbench.json` (`setup.md`) does not have.
-
-## Turn it off
-
-`gbench capture off` removes the `.pth` file (Python). For Node, drop the two variables from the app's start.
-
-Flags: `gbench capture --help`, `gbench record --help`, `gbench find --help`.
+Request files alone, with no app to run, need none of this: `gbench lab --from-request <folder> --tag <t>` ([labs.md](labs.md)).

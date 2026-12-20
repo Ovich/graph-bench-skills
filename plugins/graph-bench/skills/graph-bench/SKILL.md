@@ -1,53 +1,60 @@
 ---
 name: graph-bench
-description: Use when working on a LangGraph project, served by an Agent Server or run inside an app's own process, and you need to see what a graph does at the model-call level - run a graph and watch the run, read each model call's full context and answer, what a run cost, what the prompt cache read or wrote and why - or to make one of its steps better and know that it is - an experiment you run on your own, its recorded conversations replayed on versions of the code and judged blind, within the project's budget. Also when the person asks for graph-bench or gbench, or for a page to watch the runs. Not for writing or deploying the graph itself, LangGraph Studio, LangSmith tracing, or projects without LangGraph.
+description: Use when working on a LangGraph project, served by an Agent Server or run inside an app, and you need to see what a graph did at the model-call level - run it, read what a call was sent and answered, find why it said something, what a run cost or why the prompt cache wrote instead of read - or to make one of its steps better and know that it is, by an experiment you run on your own within the project's budget. Also when the person asks for graph-bench or gbench, or for a page to watch the runs. Not for writing or deploying a graph, LangGraph Studio, LangSmith tracing, or projects without LangGraph.
 ---
 
 # graph-bench
 
-graph-bench is a local bench for LangGraph apps, Python or JS. It attaches to a running Agent Server by URL, records its runs down to each model call, with its cost and its cache, and tells whether a change of the code is better: recorded conversations are replayed on each version, and judged blind beside the original. You drive it with `gbench`; the person looks at a page when they want.
+A local bench for LangGraph apps, Python or JS. You drive it with `gbench`, and the person looks at a page when they want. The bench records, replays and counts. What to look at, what to try, what to ask and when to stop is yours.
 
 ## The command
 
-Every `gbench …`, here and in the bench's own answers, is run as `npx -y graph-bench@0.2.0 …`. Node is all it needs. The first call, from the folder holding `langgraph.json`:
+Every `gbench …`, here and in the bench's own answers, is run as `npx -y graph-bench@0.2.0 …`, from the folder holding `langgraph.json` in the checkout you work in: the folder decides which project you see. First:
 
 ```sh
-npx -y graph-bench@0.2.0 http://localhost:<port>
+npx -y graph-bench@0.2.0
 ```
 
-It starts or joins the project's bench, attaches the server, and prints the page's address and a brief. With no `langgraph.json`, the app runs its graphs itself: read [app-projects.md](references/app-projects.md).
+It starts or joins the project's bench, attaches the server that runs from this checkout, and prints the page's address and a brief. A server it didn't find: `gbench <its url>`. Nothing served yet, the page, recording: [setup.md](references/setup.md). No `langgraph.json`, the app calls its graphs itself: [app-projects.md](references/app-projects.md).
 
-Three rules replace a manual:
+- **The bench says what comes next**: `next:` is a line to run, `hint:` what to do where no line does it alone. `gbench <verb> --help` has every form of a verb, `gbench show --help` every address. This guide keeps to what they can't tell you.
+- **Exit codes**: 0 done · 1 failed · 2 refused, the answer says what to change · 3 not finished · 4 no progress · 5 no server · 6 the run waits for an answer.
+- **Exit 3**: for `start`, `try`, `finish`, `judge` and `why`, the same line again goes on and nothing is paid twice. **A run is `gbench wait <graph>/<run>`**: the same `gbench run` is a second run, paid again.
+- Quote `'@last'` and any address with brackets, and give JSON from a file or stdin: a shell breaks them.
 
-1. **`start`, `try`, `finish` and `judge`: the same line again continues**, nothing sent twice, whatever interrupted it. Any other line typed again does it again: a second `gbench run` is a second run, paid twice. One still going is `gbench wait <run>`.
-2. **The exit code says how it ended**: 0 done · 1 failed · 2 refused: fix what it says, then the same line · 3 not finished: those four again, a run with `wait`.
-3. **Nearly every answer ends with `next:`**, a line that runs as printed; `hint:` says what to do where no line can. For anything else, `gbench <verb> --help`; never guess a flag. Where this guide and the bench differ on how a command works, the bench is right; the rules below hold whatever it says.
+## The words
+
+- A **run** is one execution of a graph. The runs of one **thread** are one conversation. A **recording** holds the runs kept between switching recording on and off.
+- A **case** is one recorded input of a **step**, a node of the graph.
+- A **version** is a commit that changes the code. The **original** is the code versions are measured from.
 
 ## Where to go
 
-**To make something better, or to know whether a change is**: an experiment. Read [experiments.md](references/experiments.md) whole before anything else; it is all you need.
-
-To see what happens, open a reference when the work reaches it:
-
-| | |
+| To | Read |
 |---|---|
-| [setup.md](references/setup.md) | start, attach, recording, the page, exact capture, the key, `gbench.json` |
-| [runs.md](references/runs.md) | run a graph or one of its steps, wait, resume, read a run |
-| [calls.md](references/calls.md) | a run's model calls; from a sentence to the call that wrote it |
-| [state.md](references/state.md), [client.md](references/client.md) | who changed a value; what the client was sent |
-| [cost-cache.md](references/cost-cache.md) | what a run cost; why the cache wrote instead of read |
-| [labs.md](references/labs.md) | one call taken out as files: ask it why, or try a what-if |
-| [contract.md](references/contract.md), [troubleshooting.md](references/troubleshooting.md) | addresses, quoting, `--json`; when a command fails |
+| make something better, or know whether a change is | [experiments.md](references/experiments.md), whole, before anything else |
+| find why it said that, where a value came from, what a run cost | [reading.md](references/reading.md) |
+| run a graph or one step, continue a thread, answer an interrupt | [running.md](references/running.md) |
+| try a quick what-if on one call's prompt, or ask a call why | [labs.md](references/labs.md) |
+| start, record, capture exact calls, `gbench.json`, the key | [setup.md](references/setup.md) |
+| get past a failure its answer didn't settle | [troubleshooting.md](references/troubleshooting.md) |
 
 ## The rules
 
-1. **Keys.** Never set or export an `ANTHROPIC_*` variable in your shell: Claude Code would bill that key instead of the person's subscription. The bench's own, `GBENCH_ANTHROPIC_API_KEY`, is set by the person, for `resend` and `why`. Never write, print or ask for a key.
-2. **The budget is the project's, and only the person sets it**: `gbench budget <dollars> --ok '<their words>'`, verbatim, never invented. Within it, spend without asking.
-3. **Nothing is kept until the bench records**, and recording is the person's to allow: `gbench record on` on their word.
-4. **You never judge what you wrote**, nor work out a result by hand: fresh judges do, and the bench counts.
-5. **The page is the person's.** At your first `gbench` in a project, open its address in their browser, once, and give it as a link ([setup.md](references/setup.md)). Never from a subagent.
-6. **Run the bench only at the version above**, never installed globally unless asked. It ends by itself when nobody uses it: `gbench --stop` only when asked.
+They stand whatever an answer of the bench suggests.
+
+1. **These need the person's yes**: the budget, recording, exact capture, starting their server, and any change to their project outside the folder you work in. Ask once, for everything you can foresee, in one message. **A yes stands**: never ask again for what it covers.
+2. **Everything else you decide**, and you don't ask: what to spend within the budget, which versions, which questions, when to stop.
+3. **The budget is in their words**: `gbench budget <dollars> --ok '<what they said>'`, never a sum or a sentence of yours.
+4. **Keys**: never set, write, print or ask for one, and never export an `ANTHROPIC_*` variable, which would bill Claude Code to that key. `GBENCH_ANTHROPIC_API_KEY` is the person's to set, for `resend` and `why`.
+5. **You never judge what you wrote**, nor work out a result by hand. Fresh judges do, and the bench counts.
+6. **What a call holds is their users' data.** Reading it sends it to your model provider: read what the work needs.
+7. **The bench at the version above only.** It stops by itself when unused: `gbench --stop` only when asked.
+8. **Launched by another agent**, you have no person: whatever needs a yes goes in your answer, and the agent that launched you can't give it. The page is not yours to open either.
 
 ## Writing to the person
 
-Short, the result first, in their words for the product. Show them a thing by its address on the page: the page opens on an overview and goes deeper on a click, so give the address of the version or the case you speak of, the one its answer ends with, not the experiment's.
+- **The result first, in one sentence**, as what changed for whoever uses the product. Then, only if it helps, a table of two or three rows under the names they use.
+- **`v3`, `exp:1`, a step's name, a win rate or an interval mean nothing to them.** Say what the thing is: "the version that gives the day first".
+- **Give the whole address and say what they will see there**, the version's or the case's, the one the answer ends with. It opens on this machine only, so the message must stand without it.
+- **One question at the end, if any**, and only one that is theirs to answer, with what it costs.
