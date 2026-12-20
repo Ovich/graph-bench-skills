@@ -1,6 +1,6 @@
 # Running a graph
 
-**A run is for real.** Every step runs, and one that sends an email, charges a card or writes to a database does so. Read the steps before you run a graph you don't know. Where one does, the person's yes names it.
+**A run is for real.** Every step runs, and one that sends an email, charges a card or writes to a database does so. Read the steps before you run a graph you don't know. Where one does, the person's yes names it, or the run stops before it: `--interrupt-before <step>`.
 
 And it is kept only while recording is on ([setup.md](setup.md)): with it off the run is paid, and lost.
 

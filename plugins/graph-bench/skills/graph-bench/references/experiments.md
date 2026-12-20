@@ -40,7 +40,7 @@ After that you don't ask, you say: "I do X meanwhile". If they are gone before a
 - `gbench record` lists the recordings, `gbench record <n>` the runs of one. What is there already is yours to use.
 - For more: `gbench record on`, then the app or `gbench run` ([running.md](running.md)), then `gbench record off`, if it was you who turned it on. The switch is this checkout's own.
 - Cases belong to one graph. When the step to improve and what the person looks at are in two, write a small graph that joins them, and record on it.
-- **Recording runs the whole graph for real**: an email step sends an email. Read every step's code first. Where one sends or writes something, the yes to recording doesn't cover it: ask, naming it.
+- **Recording runs the whole graph for real**: an email step sends an email. Read every step's code first. Where one sends or writes something, the yes to recording doesn't cover it. Stop each run before that step, with `gbench run … --interrupt-before <step>`, or ask, naming it.
 - Recording needs their server running. The experiment doesn't: the bench serves each version itself.
 
 ## The file
