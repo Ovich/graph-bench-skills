@@ -1,6 +1,8 @@
 # Running a graph
 
-A run is kept only while recording is on ([setup.md](setup.md)). With recording off it still happens on the server, and may cost.
+**A run is for real.** Every step runs, and one that sends an email, charges a card or writes to a database does so. Read the steps before you run a graph you don't know. Where one does, the person's yes names it.
+
+And it is kept only while recording is on ([setup.md](setup.md)): with it off the run is paid, and lost.
 
 1. `gbench show <graph> --input-example` gives a first input, or the path of a skeleton to fill.
 2. `gbench run <graph> --input-file <path>`, or `--input -` for stdin. It waits up to 90 s.

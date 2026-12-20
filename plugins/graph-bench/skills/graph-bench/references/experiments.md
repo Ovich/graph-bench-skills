@@ -10,20 +10,24 @@ The costliest mistake is four good versions of a step whose output never reaches
 2. **The step that makes it wrong.** If they didn't name it, read what recent runs did ([reading.md](reading.md)).
 3. **That your conversations get that far**: each one runs through that step to what they look at.
 
-Then one message, with everything only they can give:
+Look at what is there: `gbench show` (one experiment runs at a time in a repository: if one runs that isn't yours, leave it and say so), `gbench budget`, `gbench record`, `git status` (the original is the last commit).
 
-- what you understood they want to see, as a question in their words: "which of these two replies would you rather get?". The judges will be asked the same;
+Then one short message, with only what applies of:
+
+- what you understood they want to see, as a question in their words: "which of these two replies would you rather get?". The judges will be asked the same, on their Claude account;
 - leave to record, when there are fewer than 12 different conversations, and to start their server for it when it isn't running;
-- a budget, when `gbench budget` shows none;
+- a budget, when there is none;
+- the graph has changes not committed: is it those they want improved, or the last commit?
+- leave to add a `gbench.json`, when the graph reads a file git doesn't hold ([setup.md](setup.md));
 - the permissions `gbench start <file> --check` lists: one prompt at night ends the run.
 
-After that you don't ask, you say: "I do X meanwhile". If they are gone before answering, do all that needs no yes: the file, its `--check`, the first version.
+After that you don't ask, you say: "I do X meanwhile". If they are gone before answering, do all that needs no yes: the file, its `--check`, the first version. Your own guess of what they want stands under `agent:` until they have said it, and your last message says so.
 
 **How to go on is yours to settle. What counts as right is theirs.** Where an output could be right either way, don't guess: put its case under `disputed` in the file and go on. Results then come with and without it, and their answer goes in the file whenever it comes.
 
 ## The conversations
 
-**Only different conversations count.** Ten turns of one thread, or one message run ten times, are one. Use what the person gives, then real ones, then ones you write yourself, varied and close to real use. A yes to recording covers those too, and you say which are yours.
+**Only different conversations count.** Ten turns of one thread, or one message run ten times, are one. Use what the person gives, then real ones, then ones you write yourself, varied and close to real use, and say which are yours.
 
 | different conversations | what they can settle |
 |---|---|
@@ -34,8 +38,9 @@ After that you don't ask, you say: "I do X meanwhile". If they are gone before a
 **Get 12 before you write a version, better 20.** With 6 held back, `finish` can be run on them once, for all your versions and experiments together. 20 conversations hold 7 back, and it can be run twice. When no more are to be had, work with what there is: `start` says what it can settle.
 
 - `gbench record` lists the recordings, `gbench record <n>` the runs of one. What is there already is yours to use.
-- For more: `gbench record on`, then the app or `gbench run` ([running.md](running.md)), then `gbench record off`. The switch is this checkout's own.
+- For more: `gbench record on`, then the app or `gbench run` ([running.md](running.md)), then `gbench record off`, if it was you who turned it on. The switch is this checkout's own.
 - Cases belong to one graph. When the step to improve and what the person looks at are in two, write a small graph that joins them, and record on it.
+- **Recording runs the whole graph for real**: an email step sends an email. Read every step's code first. Where one sends or writes something, the yes to recording doesn't cover it: ask, naming it.
 - Recording needs their server running. The experiment doesn't: the bench serves each version itself.
 
 ## The file
@@ -45,7 +50,7 @@ An experiment is one file in the project, `experiment.yaml`. To change the exper
 ```yaml
 person:                          # theirs: changed only when they say so
   see: Customers learn when their order arrives, in a reply they'd want to receive
-  final: support/send_reply      # the step whose output they look at
+  final: support/send_reply      # the step whose output they look at; here it only writes the state
   work_on: support/write_reply   # the step to improve
 
 agent:                           # yours; a line moves up when they decide it
@@ -71,8 +76,8 @@ agent:                           # yours; a line moves up when they decide it
 - **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade` where the degree matters. Five questions for judges at most, as many checks as you like.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
 - **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `kind` does, not about the words.
-- **`safe to replay`**: these steps run for real at every replay. Read their code. One that sends or writes for real is made safe, or not listed.
-- **A check or a reader is a file beside this one**, committed with it.
+- **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
+- **A check or a reader is a file beside this one**, committed with it, by name, on your own branch.
 
 `gbench start experiment.yaml --check` is free: every fault at its line, what your conversations can settle, the cost.
 
@@ -83,12 +88,12 @@ agent:                           # yours; a line moves up when they decide it
 1. the line itself, such as `gbench try ../app-work`;
 2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.2.0 judge` ``
 
-Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, launch both again. Tell the judging agent nothing of what you changed.
+Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
 
 **If it answers that it can't launch agents**, as under an agent of an agent, do its work: run its command, launch a fresh `graph-bench:judge` for each file, told only `Read <file>, whole, and do exactly what it says.`, and again until nothing is left. If you can't launch any either, stop at `gbench try … --until replays` and hand back what you have.
 
 1. **`gbench start experiment.yaml`** replays the original and tries the judges on it. If it says that no conversation uses what your step writes by the final step, believe it: say in the file how a change would be seen, or work on another step.
-2. **Make one working folder**, with the line `next:` gives. All your versions are commits there.
+2. **Make one working folder of your own**, a worktree, with the line `next:` gives. All your versions are commits there. Never commit, switch branch or `try .` in the checkout the person works in.
 3. **Change one thing and commit it**, the subject saying the change in plain words: it names the version on the person's page.
 4. **`gbench try <the folder>`.** Meanwhile read outputs, or write the next version in the same folder: the bench replays the commit.
 5. Read the verdict, choose, go back to 3.
@@ -142,7 +147,7 @@ Other conversations, another step or another original make another experiment.
 **`gbench finish v3`** replays that version and the original on the conversations held back, and writes a report beside the file. Finish with the one version you would ship.
 
 - **It costs up to two tries: keep that back** from the budget. With less left, `gbench finish` with no version is free, and ends with what was learnt.
-- **Not confirmed** is an answer too. Read why, and go on if the budget and the looks left allow it.
+- **Not confirmed** is an answer too. Read which question failed and why, and not the conversations held back: a version made from one of those can't be confirmed on them. Go on if the budget and the looks left allow it.
 
 The code stays as it is: the version is a commit in your folder, and taking it into their branch is theirs to say.
 
@@ -150,9 +155,17 @@ The code stays as it is: the version is a commit in your folder, and taking it i
 
 Five lines at most, as [SKILL.md](../SKILL.md) says to write:
 
-> Customers now read the arrival day in the first sentence: in 9 replies of 10, against 2 before. Nothing else got worse. It is the commit "the day first" on `desk-work`. The replies side by side: http://localhost:4174/open/4e24acad1cc80eba?home=4911fa#exp:1/compare:3
+> With this version customers would read the arrival day in the first sentence. It did better in 9 conversations of 10, and no loss was seen in kindness or facts. It is the commit "the day first" on `desk-work`, not merged. The replies side by side: http://localhost:4174/open/4e24acad1cc80eba?home=4911fa#exp:1/compare:3
 
-Then what got worse, if something did, and each disputed case with the one question that settles it. Never "better" without saying at what. When `finish` didn't confirm it, say "likely, not proven". Not the cost, the judges, the versions that lost or what you didn't do: the report beside the file has it all.
+"9 of 10 cases up" is how many did better, never how many are right. Then, in a few words, only what applies:
+
+- what got worse, and what `can't tell` leaves open;
+- `finish` didn't confirm it: worse there, no difference there, or too few to tell. Only the last is "likely, not proven";
+- most conversations were written by you;
+- the version uses another model or more calls, with what a run costs before and after (`--cost`);
+- each disputed case, with the one question that settles it.
+
+Not what the experiment cost, the judges or the versions that lost: the report beside the file has them.
 
 ## When they want to be closer
 

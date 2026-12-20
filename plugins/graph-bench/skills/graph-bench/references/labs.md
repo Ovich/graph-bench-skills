@@ -2,7 +2,7 @@
 
 A scratch pad: one model call written out as files, to ask it why or to try a what-if. Never a result. What looks better there becomes code, and is measured in an experiment ([experiments.md](experiments.md)). For a call behind a version's output, `gbench why` needs no lab.
 
-Both need `GBENCH_ANTHROPIC_API_KEY`, set by the person ([setup.md](setup.md)).
+Both need `GBENCH_ANTHROPIC_API_KEY`, set by the person ([setup.md](setup.md)). With no key, a quick look at a change of the code is `gbench try … --only <case>`, inside an experiment.
 
 ## Ask it why
 
@@ -10,7 +10,7 @@ Both need `GBENCH_ANTHROPIC_API_KEY`, set by the person ([setup.md](setup.md)).
 2. `gbench resend <name>` sends it unchanged, 3 samples.
 3. `gbench resend v:<variant>/t:<n> --ask '<question>'` asks one of them.
 
-Those 3 samples and the questions need no budget, though the key still pays for them. Any other send counts on the budget.
+With no budget set, only those 3 samples and their questions go, and the key still pays for them. Everything else counts on the budget.
 
 What it answers is a lead: a model explains itself plausibly, not truly.
 
