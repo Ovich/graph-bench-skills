@@ -75,6 +75,7 @@ agent:                           # yours; a line moves up when they decide it
 - **Names the person understands alone**, as they read them on the page without the question beside: three words at least, saying what does what, `outsider-understands-section` and not `clear`. The same for the conversations: `gbench run … --label nurse-to-clinic-lead`, never a date, a number or a piece of an id.
 - **One thing a question**, answered from the output alone: a judge knows nothing of your change. If it needs to see what the customer asked, a **reader**, a small program, shows it that.
 - **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade` where the degree matters. Five questions for judges at most, as many checks as you like.
+- **What an output should hold**, when the person has it (their own examples, never text an agent wrote): `references: <file>`, an entry a case. Checks receive their case's entry; judges never see it.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
 - **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `feels-looked-after` does, not about the words.
 - **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
@@ -87,7 +88,7 @@ agent:                           # yours; a line moves up when they decide it
 `start`, `try` and `finish` are **always two things, launched in the same message, both in the background**:
 
 1. the line itself, such as `gbench try ../app-work`;
-2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.2.1 judge` ``
+2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.2.2 judge` ``
 
 Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
 
@@ -136,7 +137,7 @@ Start with the final step: it is what the person looks at. There is no overall w
 
 ## Changing the questions
 
-Edit the file, then `start` again: every version is judged again on the outputs kept, with nothing replayed. Nothing catches a question bent to fit a version, as fresh judges apply it faithfully. So:
+Edit the file, then `start` again: every version is judged again on the outputs kept, with nothing replayed. Versions that lead nowhere first: `gbench set-aside v3 v4` keeps them readable but judges them no more (`--undo` brings one back). Nothing catches a question bent to fit a version, as fresh judges apply it faithfully. So:
 
 - **Never because a version lost on it.** Only for a fault you can show in the outputs: it rewards length, two judges read it two ways, it asks two things.
 - `must not worsen` is tightened or added to, never loosened.
