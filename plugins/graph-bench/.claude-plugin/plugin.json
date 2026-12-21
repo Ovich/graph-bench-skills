@@ -1,6 +1,6 @@
 {
   "name": "graph-bench",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Drive graph-bench from a coding agent: attach a LangGraph Agent Server and run its graphs, or capture an app that runs its own, read each model call, its cost and cache, and make a step better on its own: its recorded conversations replayed on versions of the code, judged blind, confirmed on conversations held back, within the project's budget.",
   "author": { "name": "Ovich" },
   "license": "MIT",

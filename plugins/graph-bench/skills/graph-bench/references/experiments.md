@@ -88,7 +88,7 @@ agent:                           # yours; a line moves up when they decide it
 `start`, `try` and `finish` are **always two things, launched in the same message, both in the background**:
 
 1. the line itself, such as `gbench try ../app-work`;
-2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.2.2 judge` ``
+2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.2.3 judge` ``
 
 Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
 
