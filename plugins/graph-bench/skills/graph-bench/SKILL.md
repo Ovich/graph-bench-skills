@@ -1,6 +1,6 @@
 ---
 name: graph-bench
-description: Use in a project that has LangGraph graphs, with a langgraph.json or an app that calls its compiled graphs, whenever the person asks what the graph, bot or agent did: why it gave that answer, where something in a reply came from, what a run cost, why the prompt cache isn't used, or to run it and watch. Also to make one of its steps or prompts better, or to know whether a change helped, by an experiment you run on your own within a budget. Also for graph-bench, gbench, or a page to watch the runs. Not for writing, wiring or deploying a graph, LangGraph Studio, LangSmith, or projects without LangGraph.
+description: "Use in a project that has LangGraph graphs, with a langgraph.json or an app that calls its compiled graphs, whenever the person asks what the graph, bot or agent did: why it gave that answer, where something in a reply came from, what a run cost, why the prompt cache isn't used, or to run it and watch. Also to make one of its steps or prompts better, or to know whether a change helped, by an experiment you run on your own within a budget. Also for graph-bench, gbench, or a page to watch the runs. Not for writing, wiring or deploying a graph, LangGraph Studio, LangSmith, or projects without LangGraph."
 ---
 
 # graph-bench
@@ -38,6 +38,7 @@ It starts or joins the project's bench, attaches the server that runs from this 
 | run a graph or one step, continue a thread, answer an interrupt | [running.md](references/running.md) |
 | try a quick what-if on one call's prompt, or ask a call why | [labs.md](references/labs.md) |
 | start, record, capture exact calls, `gbench.json`, the key | [setup.md](references/setup.md) |
+| check whether a project's code is ready for the bench, or why it refused a graph's shape | [project-ready.md](references/project-ready.md) |
 | get past a failure its answer didn't settle | [troubleshooting.md](references/troubleshooting.md) |
 
 ## The rules
