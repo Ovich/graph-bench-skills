@@ -19,14 +19,14 @@ It starts or joins the project's bench, attaches the server that runs from this 
 
 - **The bench says what comes next**: `next:` is a line to run, `hint:` what to do where no line does it alone. `gbench <verb> --help` has every form of a verb, `gbench show --help` every address. This guide keeps to what they can't tell you.
 - **Exit codes**: 0 done · 1 failed · 2 refused, the answer says what to change · 3 not finished · 4 no progress · 5 no server · 6 the run waits for an answer.
-- **On exit 3**, type the same line again for `start`, `try`, `finish`, `judge` and `why`: it goes on from where it was. **The same reason twice: stop, and say it.** **Not for `gbench run`**, where the same line starts a second run and pays again: use `gbench wait <graph>/<run>`.
+- **On exit 3**, run its `next:` line: for `start`, `try`, `finish`, `judge` and `why` the same line, which goes on from where it was. **Not for `gbench run`**, where the same line starts a second run and pays again: use `gbench wait <graph>/<run>`. An answer that counts on, `still under way: replaying v2 · 7 of 18 replays, about 4 min left`, is progress. **The same reason twice, nothing moved: stop, and say it.**
 - Quote `'@last'` and any address with brackets, and give JSON from a file or stdin: a shell breaks them.
 
 ## The words
 
 - A **run** is one execution of a graph. The runs of one **thread** are one conversation. A **recording** holds the runs kept between switching recording on and off.
 - A **case** is one recorded input of a **step**, a node of the graph.
-- A **version** is a commit that changes the code. The **original** is the code versions are measured from. A case is **replayed** on both, and their outputs compared.
+- A **version** is a commit that changes the code, `v1` the first. The **original** is the code versions are measured from. A case is **replayed** on both, and their outputs compared.
 - A **judge** is a fresh agent that compares outputs without knowing which version wrote them. Judges run on the account Claude Code runs on, and the budget doesn't count them.
 
 ## Where to go
