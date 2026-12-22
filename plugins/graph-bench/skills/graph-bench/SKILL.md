@@ -19,7 +19,7 @@ It starts or joins the project's bench, attaches the server that runs from this 
 
 - **The bench says what comes next**: `next:` is a line to run, `hint:` what to do where no line does it. `gbench <verb> --help` has every form, `gbench show --help` every address.
 - **Exit codes**: 0 done · 1 failed · 2 refused · 3 not finished · 4 no progress · 5 no server · 6 the run waits for an answer.
-- **On exit 3**, run its `next:` line: for `start`, `try`, `finish` and `judge` the same line, which goes on. **Not for `gbench run`**, where it starts and pays for a second run: `gbench wait <graph>/<run>`. A moving count (`7 of 18 replays, about 4 min left`) is progress. **The same reason twice, nothing moved: stop, and say it.**
+- **On exit 3**, run its `next:` line: for `start`, `try`, `finish` and `judge` the same line, which goes on. **Not for `gbench run`**, where it starts and pays for a second run: `gbench wait <graph>/<run>`. A moving count (`7 of 18 replays in, about 4 min left`) is progress. **The same reason twice, nothing moved: stop, and say it.**
 - Quote `'@last'` and any address with brackets, and give JSON from a file or stdin: a shell breaks them.
 
 ## The words

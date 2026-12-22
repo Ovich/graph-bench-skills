@@ -1,6 +1,6 @@
 # When its answer didn't settle it
 
-- **`@graph-bench/… is not installed`, again and again.** npx keeps a copy that was installed before its other half was there. Delete the one folder under `_npx`, in the folder `npm config get cache` names, that holds `node_modules/graph-bench`, then the same line.
+- **`@graph-bench/… is not installed`, again and again.** npx keeps a copy that was installed before its other half was there. Delete the one folder under `_npx`, in the folder `npm config get cache` names, that holds `node_modules/graph-bench`, then the same line. Outside npx, the bench's own reason: `npm skipped optional dependencies? Reinstall without --no-optional / --omit=optional.`
 - **Exit 5, no server.** `gbench doctor --url <url>` says why: nothing there, not an Agent Server, the other of http and https, or a graph that failed to import. For that last one, read the server's own console: usually a file its loader can't load, two copies of LangGraph, or a `langgraph.json` outside the package that owns the graphs.
 - **`v3 not ready: … its log: <path>`.** The line says what is missing, else the log does. A file git doesn't hold goes under `copy`, a package under `install` ([setup.md](setup.md), gbench.json).
 - **A run was not kept.** Recording was off. In an app, the hook's variables were missing when it started.

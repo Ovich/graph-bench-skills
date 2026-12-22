@@ -1,6 +1,6 @@
 ---
 name: judging-agent
-description: Has every output of one `gbench start`, `gbench try` or `gbench finish` judged - waits for the judge files the bench writes, launches a fresh judge for each, and ends by itself. Launch one beside each of those three lines, at the same time, in the background, its prompt only "Judge for <the project's folder>: <the gbench command> judge". Not for judging anything itself, nor for any other work.
+description: Has every output of one `gbench start`, `gbench try` or `gbench finish` judged - waits for the judge files the bench writes, launches a fresh judge for each, and ends by itself. Launch one beside each of those three lines, at the same time, in the background, its prompt only "Judge for <the folder you run the line from>: `<the gbench command> judge`". Not for judging anything itself, nor for any other work.
 tools: Bash, Agent, Write
 model: sonnet
 effort: low
