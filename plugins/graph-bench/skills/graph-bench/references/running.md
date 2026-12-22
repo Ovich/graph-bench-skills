@@ -24,7 +24,7 @@ printf '%s' '{"messages": [{"role": "user", "content": "<text>"}]}' | gbench run
   A node that calls `interrupt()` waits there, on Python as on JS: exit 6, then `gbench resume`. Read the wait through gbench, not the server's `/threads/<id>/state`: on Python a goto's interrupt shows only in the thread's `interrupts`.
 - **Settings the graph needs** (`configurable`): `--config-file <path>`. `'@last'` takes the last run's.
 - `--label <name>` names a run, which makes it easier to find than `r12`.
-- **On a store state of your own**, never the person's store: `--seed <file|run>` ([whole-graph.md](whole-graph.md)).
+- **On a store state of your own**, never the person's store: `--seed <file|run>`, with `--thread <id>` for the thread id it gets ([whole-graph.md](whole-graph.md)).
 
 **Exit 6, the run waits for an answer**: `gbench show '@interrupted'` shows what it asks, `gbench resume <graph>/thread:<id> --value <answer>` gives it. The answer is the person's when it approves something.
 

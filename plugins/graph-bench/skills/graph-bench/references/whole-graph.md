@@ -17,6 +17,8 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
  { "namespace": ["notes", "u1"], "key": null }]
 ```
 
+- **A namespace keyed by the run's own thread or run id** names it by placeholder, `"{configurable.thread_id}"` or `"{configurable.run_id}"`: each replay reads its own. A kept run's seed does so already, and `--dry-run` says `store namespace <namespace> is keyed by the run's own id: seeded through its placeholder, each replay reading its own`. `--thread <id>` with `--seed` gives the seeded run that thread id.
+
 ## The file
 
 `gbench start <graph> '<the person's goal>'` drafts `experiments/<graph>.yaml` from the cases kept, untracked, each value to write a `<fill: …>`. Then `gbench start experiments/<graph>.yaml --dry-run`.
@@ -47,4 +49,4 @@ store = {
 
 ## Reading a replay
 
-`gbench show <version>/<case> --store`: the seed it started on, its store calls, changes and misses, the original's beside it. A **miss** is a read the seed doesn't cover: a get outside its namespaces, a search outside a subtree taken whole, or a semantic query. What the replay read there is not what the real store held. A namespace the answer says `looks shared` is scoped in `gbench.json` with `store.seed`.
+`gbench show <version>/<case> --store`: the seed it started on, its store calls, changes and misses, the original's beside it. A **miss** is a read the seed doesn't cover: a get outside its namespaces, a search outside a subtree taken whole, or a semantic query. What the replay read there is not what the real store held. A namespace the answer says `looks shared` is scoped in `gbench.json` with `store.seed`. A miss in a namespace keyed by the run's own id says `keyed by this run's own configurable.thread_id`: the seed names it by placeholder, no widening helps.

@@ -24,7 +24,7 @@ Search the modules `langgraph.json` names and what they import. Links are Python
 **1. Outside data beside the store, or the store in a global** · reads degrade, writes block
 - Find: `rg -n "fetch\(|axios|httpx|requests\.|prisma|drizzle|sqlalchemy|psycopg|redis|mongo|readFile|open\("` in nodes, module-level maps they fill, a store built at module level.
 - Hurts: a replay reads today's world, so versions are judged on data that moved, and writes run again. A store in a global escapes the private one a replay gets.
-- Fix: the store as the one door, a custom store over their database, `compile({ store })` in the app, `runtime.store` in nodes. [Stores](https://docs.langchain.com/oss/python/langgraph/stores)
+- Fix: the store as the one door, a custom store over their database, `compile({ store })` in the app, `runtime.store` in nodes. A namespace keyed by the run's thread or run id is seedable through its placeholder ([whole-graph.md](whole-graph.md)). [Stores](https://docs.langchain.com/oss/python/langgraph/stores)
 
 **2. Workflow not servable alone** · blocks
 - Find: its entry under `graphs` in `langgraph.json`.
