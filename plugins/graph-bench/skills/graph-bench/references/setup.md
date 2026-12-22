@@ -4,8 +4,8 @@
 
 Bare `gbench` names the graphs it found in `langgraph.json` and gives the start command. The server is the person's: tell them the command, or start it yourself, in the background, on their yes. It takes its key from the project's own `.env`: with none there, leave the start to them, as a key in your shell would pay for their runs. The bench attaches by itself once it answers. Serve it with `--no-reload` (the brief's command carries it): the reload watcher costs memory and restarts the server when files change under a running line.
 
-- **A server runs but wasn't attached**: `gbench <its url>`, on another machine or in a container too. A Python server on Windows doesn't say where it was started: attach it only when its graphs are those of your `langgraph.json`.
-- **Several `langgraph.json`**: run from the folder of the one you work on.
+- **A server runs but wasn't attached**: `gbench attach <its url>`, on another machine or in a container too. A Python server on Windows doesn't say where it was started: attach it only when its graphs are those of your `langgraph.json`.
+- **Several `langgraph.json`**: run from the folder of the one you work on. The project is the repository and that folder. At the repository's root gbench refuses, `this repository serves graphs from <a> and <b>: run gbench from one of them`, its `next:` lines `cd <server>; <the line>`.
 - **No `langgraph.json`, and they want the graphs served**: propose a module that exports the compiled graph, with this beside it.
 
 ```json
@@ -56,7 +56,7 @@ To free more, on the person's yes (rule 1): `gbench purge --older-than <n>m|h|d|
 
 ## gbench.json
 
-Versions are served from the bench's own copies. Each gets the packages of the project's lockfile, the server command of `langgraph.json`, and its env file. Only when that isn't enough, a `gbench.json` beside `langgraph.json` or above says the rest, on the person's yes:
+Versions are served from the bench's own copies. Each gets the packages of the project's lockfile, the server command of `langgraph.json`, and its env file. Only when that isn't enough, a `gbench.json` beside `langgraph.json` or above says the rest, on the person's yes. It is found walking up from the served folder and never moves the project: the budget, recording and records stay.
 
 ```json
 {
