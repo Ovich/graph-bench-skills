@@ -19,7 +19,7 @@ Then one short message, with only what applies of:
 - a budget, when there is none.
 - the graph has changes not committed: is it those they want improved, or the last commit?
 - leave to add a `gbench.json`, when the graph reads a file git doesn't hold ([setup.md](setup.md)).
-- the permissions `gbench start <file> --dry-run` lists: one prompt at night ends the run.
+- the permissions `gbench start <file> --dry-run` lists, exactly those: one prompt at night ends the run.
 
 After that you don't ask, you say: "I do X meanwhile". If they are gone before answering, do all that needs no yes: the file, its `--dry-run`, the first version. Your own guess of what they want stands under `agent:` until they have said it, and your last message says so.
 
@@ -41,7 +41,7 @@ After that you don't ask, you say: "I do X meanwhile". If they are gone before a
 - For more: `gbench record on --ok '<their words>'`, then the app or `gbench run` ([running.md](running.md)), then `gbench record off`, if it was you who turned it on.
 - Cases belong to one graph. When the step to improve and what the person looks at are in two, write a small graph that joins them, and record on it.
 - **Recording runs the whole graph for real**: an email step sends an email. Read every step's code first. Where one sends or writes something, the yes to recording doesn't cover it. Stop each run before that step, with `gbench run … --interrupt-before <step>`, or ask, naming it.
-- Recording needs their server running. The experiment doesn't: the bench serves each version itself.
+- Recording needs their server running. The experiment doesn't, nor `run --seed` ([whole-graph.md](whole-graph.md)): the bench serves each version itself.
 
 ## The file
 
@@ -50,10 +50,11 @@ An experiment is one file in the project: `experiment.yaml` here, `experiments/<
 ```yaml
 person:                          # theirs: changed only when they say so
   see: Customers learn when their order arrives, in a reply they'd want to receive
-  final: support/send_reply      # the step whose output they look at; here it only writes the state
-  work_on: support/write_reply   # the step to improve
+  may pay for: [claude-haiku-5-5]
 
 agent:                           # yours; a line moves up when they decide it
+  final: support/send_reply      # the step whose output they look at; here it only writes the state
+  work_on: support/write_reply   # the step to improve
   cases: { from: recording:3 }
   better:
     says-when-it-arrives: Which reply tells the customer sooner when the order arrives?
@@ -65,11 +66,10 @@ agent:                           # yours; a line moves up when they decide it
   at the final step:
     better: { leaves-no-question: Which message leaves the customer with no question to ask? }
   good enough: the day in 9 replies of 10, nothing worse
-  may pay for: [claude-haiku-5-5]
   safe to replay: [write_reply, send_reply]
 ```
 
-`gbench start --help` has every line, and how to write a check, a reader and references. What it can't tell you:
+Any line may stand under either: where it stands says who decided it, as `gbench start <graph>` drafts it. `gbench start --help` has every line, and how to write a check, a reader and references. What it can't tell you:
 
 - **Find the questions in the outputs.** Read ten recorded ones, not three (`gbench show support/r1/0001:response`), note what is wrong with each, and ask about that.
 - **Names the person understands alone**, as they read them on the page without the question beside: three words at least, saying what does what, `outsider-understands-section` and not `clear`. The same for the conversations: `gbench run … --label nurse-to-clinic-lead`, never a date, a number or a piece of an id.
@@ -90,12 +90,12 @@ agent:                           # yours; a line moves up when they decide it
 1. the line itself, such as `gbench try ../app-work`.
 2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@<NEXT_VERSION> judge` ``
 
-Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
+When the bench runs on another home than the person's, `start` gives the line with `GBENCH_HOME=<home> in its environment`: put that in the prompt. Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
 
 **If it answers that it can't launch agents**, as under an agent of an agent, do its work: run its command, launch a fresh `graph-bench:judge` for each file, told only `Read <file>, whole, and do exactly what it says.`, and again until nothing is left. If you can't launch any either, stop at `gbench try … --until replays` and hand back what you have.
 
 1. **`gbench start experiment.yaml`** replays the original and tries the judges on it. If it says that no conversation uses what your step writes by the final step, believe it: say in the file how a change would be seen, or work on another step.
-2. **Make one working folder of your own**, a worktree, with the line `next:` gives. All your versions are commits there. Never commit, switch branch or `try .` in the checkout the person works in.
+2. **Make one working folder of your own**, a worktree, with the line `next:` gives: `git worktree add ../<repo>-<graph>-work …`, beside the repository, never inside it. `try` takes that folder's root. All your versions are commits there. Never commit, switch branch or `try .` in the checkout the person works in.
 3. **Change one thing and commit it**, the subject saying the change in plain words: it names the version on the person's page.
 4. **`gbench try <the folder>`.** Meanwhile read outputs, or write the next version in the same folder: the bench replays the commit.
 5. Read the verdict, choose, go back to 3.
@@ -150,6 +150,7 @@ Other conversations, another step or another original make another experiment.
 **`gbench finish v3`** replays that version and the original on the conversations held back, and writes a report beside the file. Finish with the one version you would ship.
 
 - **It costs up to two tries: keep that back** from the budget. With less left, `gbench finish` with no version is free, and ends with what was learnt.
+- **`confirmed`** rests on the questions to win alone: one of them better again, none worse. A `must not worsen` question either `held` or `got worse`, and one that got worse confirms nothing. `how sure` says `a result counts only when it is 95 % sure`, more at each later look at the conversations held back.
 - **Not confirmed** is an answer too. Read which question failed and why, and not the conversations held back: a version made from one of those can't be confirmed on them. Go on if the budget and the looks left allow it.
 
 The code stays as it is: the version is a commit in your folder, and taking it into their branch is theirs to say.
