@@ -1,6 +1,6 @@
 ---
 name: graph-bench
-description: "Use in a project with LangGraph graphs (a langgraph.json, or an app that invokes its compiled graphs) when the person asks what the graph, bot or agent did: why it answered so, where a value came from, what a run cost, why the prompt cache isn't read, or to run it and watch. Also to improve one of its steps or prompts, or to know whether a change helped. Also for graph-bench, gbench, or a page to watch the runs. Not for writing or deploying a graph, LangGraph Studio, LangSmith, or projects without LangGraph."
+description: "Use in a project with LangGraph graphs (a langgraph.json, or an app that invokes its compiled graphs) when the person asks what the graph, bot or agent did: why it answered so, where a value came from, what a run cost, why the prompt cache isn't read, or to run it and watch. Also to improve one of its steps or prompts, or to know whether a change helped. Also for graph-bench, gbench, or a page to watch the runs. Gives the bench's answers and an experiment's verdict. Not for writing or deploying a graph, developing graph-bench itself, LangGraph Studio, LangSmith, or projects without LangGraph."
 ---
 
 # graph-bench
