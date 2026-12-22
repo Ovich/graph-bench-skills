@@ -6,7 +6,7 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 
 ## Keeping cases
 
-- An app: `gbench record --ok '<their words>' <your app's start command>` runs it with the hook, recording on while it lives. Its whole process tree ends with the record. Refused with `NODE_ENV=production`.
+- An app: recorded on Node as [app-projects.md](app-projects.md) says.
 - A served graph: its server with the hook ([setup.md](setup.md), exact capture), then recording on.
 - `gbench record` alone: the cases kept per served graph, stale ones, tags, store sizes.
 - **A state the app hasn't reached**: `gbench run <graph> --input-file <input.json> --seed <file|run>`. It runs on the bench's own hooked server of the original commit, on a private store seeded with the file or a kept run's seed, and keeps the run in the pool. Their project and store stay untouched. It is a paid run like any other.
