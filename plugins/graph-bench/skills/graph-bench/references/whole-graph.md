@@ -29,10 +29,11 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
   safe to replay: all
 ```
 
-- `cases`: `tags: [<key>:<value>]`, `balance: <key>` and `at most: <n>` choose from the pool. Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
+- `cases`: `from:` takes the graph, or a list of `<graph>/<run>`, a label naming a run. `tags: [<key>:<value>]`, `balance: <key>` and `at most: <n>` choose from the pool. Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
 - **`safe to replay: all` is a claim**: every step runs again, and only the store is private. A mail, an API write or a database outside the store goes out at every replay. `--dry-run` names what the kept runs reached outside (`its kept runs reached outside: <host>`): stub it first ([project-ready.md](project-ready.md), check 8).
 - `--dry-run` names the exact cases it pins, and what can't be replayed and why: stale, outside traffic, a semantic query, an unnamed graph.
 - A check of a whole graph declares `export const nodes = "*"` ([experiments.md](experiments.md), the file).
+- **What a reader's `nodes` holds**: the final state as a node named after the graph, `{ node: "<graph>", output: <final state> }`, and each node it declares in `export const nodes`.
 - **A reader or a check receives `store`** beside `nodes` and `sources`. Write a reader when the judges need the intended effect, not the raw changes:
 
 ```js
