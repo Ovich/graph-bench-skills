@@ -8,7 +8,7 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 
 - An app: recorded on Node as [app-projects.md](app-projects.md) says.
 - A served JS graph: start its server through the bench, `gbench record --ok '<their words>' -- <its serve command>`, recording on while it runs. Stop it by ending that `gbench record` (Ctrl+C, or stopping its background shell): recording goes back off, unless it was on before. `store capture: on` in the brief or `doctor` means a server here loads the hook.
-- `gbench record` alone: the cases kept per served graph, stale ones, tags, store sizes.
+- `gbench record` alone: the cases kept per served graph, stale ones, tags, store sizes. `gbench record <n>` shows each case's tags. One input on one seed is one case, whatever its thread: the newest is kept.
 - **A state the app hasn't reached**: `gbench run <graph> --input-file <input.json> --seed <file|run> --label <name>`. It runs on the bench's own hooked server of the original commit, on a private store seeded with the file or a kept run's seed, and keeps the run in the pool. It needs neither the person's server nor recording on, and leaves their project and store untouched. Its spend counts on the budget. With `--background` it answers at once, exit 3: `gbench record` then shows it, as a seeded run has no `wait`.
 - The seed file is a JSON array of items, `"key": null` for a namespace taken empty:
 
@@ -21,7 +21,7 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 
 ## The file
 
-`gbench start <graph> '<the person's goal>'` drafts `experiments/<graph>.yaml` from the cases kept, untracked, each value to write a `<fill: …>`. Then `gbench start experiments/<graph>.yaml --dry-run`.
+`gbench start <graph> '<the goal>'` drafts `experiments/<graph>.yaml` ([experiments.md](experiments.md), the file) from the cases kept of that graph only, untracked, each value to write a `<fill: …>`. The goal you pass is your proposal, under `agent:` as `see`, until the person says it in their words under `person:`. Bare `gbench start` proposes the graph with the most kept. Then the `--dry-run` line it gives.
 
 ```yaml
   work_on: intake          # <graph> alone: the whole graph, its final state judged
