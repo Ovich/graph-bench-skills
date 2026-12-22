@@ -38,6 +38,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 | try a quick what-if on one call's prompt, or ask a call why | [labs.md](references/labs.md) |
 | nothing served yet, the page, record, capture exact calls, `gbench.json`, the disk it takes, the key | [setup.md](references/setup.md) |
 | whether a project's code is ready, or why the bench refused a graph's shape | [project-ready.md](references/project-ready.md) |
+| a dry run or a stop names a pattern a replay can't reproduce (a function in the input, `not hermetic`, a recursion limit, a store that can't list) | [replayable-graphs.md](references/replayable-graphs.md), then tell the person the fix |
 | get past a failure its answer didn't settle | [troubleshooting.md](references/troubleshooting.md) |
 
 ## The rules
