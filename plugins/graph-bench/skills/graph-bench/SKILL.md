@@ -38,7 +38,7 @@ It starts or joins the project's bench, attaches the server that runs from this 
 | find why it said that, where a value came from, what a run cost | [reading.md](references/reading.md) |
 | run a graph or one step, continue a thread, answer an interrupt | [running.md](references/running.md) |
 | try a quick what-if on one call's prompt, or ask a call why | [labs.md](references/labs.md) |
-| start, record, capture exact calls, `gbench.json`, the key | [setup.md](references/setup.md) |
+| start, record, capture exact calls, `gbench.json`, the disk it takes, the key | [setup.md](references/setup.md) |
 | check whether a project's code is ready for the bench, or why it refused a graph's shape | [project-ready.md](references/project-ready.md) |
 | get past a failure its answer didn't settle | [troubleshooting.md](references/troubleshooting.md) |
 

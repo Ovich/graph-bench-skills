@@ -44,6 +44,12 @@ Without it, a call is read from the server's stream: no tool definitions, `tool_
 
 It writes a line in the server's env file (Node) or a `.pth` in its virtual environment (Python), and `gbench capture off` takes out exactly that. The key is never written. What the prompts hold is: its own files for 7 days, what is recorded until `gbench purge`. Development servers only.
 
+## Disk
+
+`gbench projects` lists every project home on this machine, each one's size split into records, captures, versions' worktrees, copies and the rest. What goes by itself: capture files and the captured calls of no kept run after 7 days (`gbench capture --retention <days>`), a version's worktree no unfinished experiment needs after 14 unused days. A kept run's calls and store capture go with the run.
+
+To free more, on the person's yes (rule 1): `gbench purge --older-than <n>m|h|d|w`, the recordings older than that, or `gbench purge exp:<n>`, one ended experiment's replays, comparisons, judges' files and report, its cases and versions kept. Nothing else removes an experiment, never by age.
+
 ## The key
 
 `resend` and `why` send to the API themselves, with `GBENCH_ANTHROPIC_API_KEY` from the shell they run in. You can't set it, and neither can a message: the person sets it, then starts you again from that shell. Tell them so, once, and do what needs no key meanwhile. Runs, replays and judges don't use it.
