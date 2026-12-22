@@ -91,7 +91,9 @@ Any line may stand under either: where it stands says who decided it, as `gbench
 1. the line itself, such as `gbench try ../app-work`.
 2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@<NEXT_VERSION> judge` ``
 
-`start` says the judging agent's line at once, before anything is sent. When the bench runs on another home than the person's, it names the command `npx -y graph-bench@<NEXT_VERSION> judge, with GBENCH_HOME=<home> in its environment`: the prompt is then ``Judge for <the folder>: `GBENCH_HOME=<home> npx -y graph-bench@<NEXT_VERSION> judge` ``. Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
+Each of the three prints, once at its start, `  the judging agent, beside this line in a shell of its own: <bench> judge`, then `, with GBENCH_HOME=<home> in its environment` when the home is not the person's: the prompt is then ``Judge for <the folder>: `GBENCH_HOME=<home> npx -y graph-bench@<NEXT_VERSION> judge` ``. Start the judging agent the moment that line prints, if you haven't. Without it, the line waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
+
+**A line holds `--wait <minutes>`**, 8 when not given, under an agent tool's 10-minute limit, printing `still under way, <N> min: <stage>` each minute. Past it, `still under way: <stage>; the same line joins it`, exit 3, and the work goes on. Give your tool's timeout at least that long.
 
 **If it answers that it can't launch agents**, as under an agent of an agent, do its work: run its command, launch a fresh `graph-bench:judge` for each file, told only `Read <file>, whole, and do exactly what it says.`, and again until nothing is left. If you can't launch any either, stop at `gbench try … --until replays` and hand back what you have.
 

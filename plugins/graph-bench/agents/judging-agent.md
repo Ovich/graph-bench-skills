@@ -16,7 +16,7 @@ Your prompt gives a folder and a command ending in `judge`. From that folder:
 3. A judge that could not write answers with its lines: save them as they are beside its file, `.jsonl` in place of `.txt`.
 4. When they are all back, run the command again, and go on from 2 with what it lists.
 
-A file listed a third time gets no more judges: name it in your answer, with what its judges said. Exit 3 means it only waited: the same command again. End when it says nothing is left to judge, whatever the reason it gives. Answer with how many files were judged, and any that were not.
+A file listed a third time gets no more judges: name it in your answer, with what its judges said. Exit 3 means it only waited, `nothing to judge yet: …` or `<N> files still with the judges`: the same command again. End when it says `nothing left to judge`. Answer with how many files were judged, and any that were not.
 
 If you have no tool to launch an agent, run nothing: end at once and say so. Whoever launched you does this work in your place.
 
