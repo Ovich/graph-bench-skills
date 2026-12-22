@@ -2,7 +2,7 @@
 
 ## Nothing is served yet
 
-Bare `gbench` names the graphs it found in `langgraph.json` and gives the start command. The server is the person's: tell them the command, or start it yourself, in the background, on their yes. It takes its key from the project's own `.env`: with none there, leave the start to them, as a key in your shell would pay for their runs. The bench attaches by itself once it answers.
+Bare `gbench` names the graphs it found in `langgraph.json` and gives the start command. The server is the person's: tell them the command, or start it yourself, in the background, on their yes. It takes its key from the project's own `.env`: with none there, leave the start to them, as a key in your shell would pay for their runs. The bench attaches by itself once it answers. Serve it with `--no-reload` (the brief's command carries it): the reload watcher costs memory and restarts the server when files change under a running line.
 
 - **A server runs but wasn't attached**: `gbench <its url>`, on another machine or in a container too. A Python server on Windows doesn't say where it was started: attach it only when its graphs are those of your `langgraph.json`.
 - **Several `langgraph.json`**: run from the folder of the one you work on.
