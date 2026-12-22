@@ -4,7 +4,7 @@
 
 And it is kept only while recording is on ([setup.md](setup.md)): with it off the run is paid, and lost.
 
-1. `gbench show <graph> --input-example` gives a first input, or the path of a skeleton to fill.
+1. `gbench show <graph> --input-example` gives a first input: a kept run's, else a skeleton to fill, each required field typed.
 2. `gbench run <graph> --input-file <path>`, or `--input -` for stdin. It waits up to 90 s.
 3. Still running, exit 3: `gbench wait <graph>/<run>`. Never the same `run` again: that starts a second one.
 
@@ -21,6 +21,7 @@ printf '%s' '{"messages": [{"role": "user", "content": "<text>"}]}' | gbench run
 - **It spends on the person's server.** Once a graph has had a run that cost something, the next one needs a budget. The words to send are theirs, unless the task gives them or you record for an experiment they agreed to.
 - **The next turn of a conversation**: `--thread '@last'`, or a thread's id.
 - **One step alone**: `--node <node> --input-file <its input>`, with `--continue` to run on to the end. A step inside a subgraph needs that subgraph in `langgraph.json`.
+  <!-- TODO(T75): a Python graph's `run --node` and its interrupt: a known limit, exact words to come from the orchestrator. -->
 - **Settings the graph needs** (`configurable`): `--config-file <path>`. `'@last'` takes the last run's.
 - `--label <name>` names a run, which makes it easier to find than `r12`.
 - **On a store state of your own**, never the person's store: `--seed <file|run>` ([whole-graph.md](whole-graph.md)).
