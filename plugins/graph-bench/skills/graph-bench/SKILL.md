@@ -15,7 +15,7 @@ Every `gbench …`, here and in the bench's answers, runs as `npx -y graph-bench
 npx -y graph-bench@<NEXT_VERSION>
 ```
 
-It starts or joins the project's bench, attaches the server that runs from this checkout, and prints the page's address and a brief. A server it didn't find: `gbench attach <its url>`. No `langgraph.json`, the app calls its graphs itself: [app-projects.md](references/app-projects.md).
+It starts or joins the bench, attaches this checkout's server (else `gbench attach <its url>`), and prints the page's address and its one status: servers, pools, experiment, budget. **When unsure, run bare `gbench`.** No `langgraph.json`, the app calls its graphs itself: [app-projects.md](references/app-projects.md).
 
 - **The bench says what comes next**: `next:` is a line to run, `hint:` what to do where no line does it. `gbench <verb> --help` has every form, `gbench show --help` every address.
 - **Exit codes**: 0 done · 1 failed · 2 refused · 3 not finished · 4 no progress · 5 no server · 6 the run waits for an answer.
