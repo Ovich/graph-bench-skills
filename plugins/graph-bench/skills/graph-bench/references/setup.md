@@ -26,7 +26,7 @@ Over SSH, in a container, or when it fails: the link alone, with `ssh -L <port>:
 
 ## Recording
 
-Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on --ok '<their words>'`, quoting their yes. `gbench record off` ends it, when it was you who turned it on. One switch for the whole project, every checkout.
+Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on --ok '<their words>'`, quoting their yes. `gbench record off` ends it and withdraws their words, when it was you who turned it on. One switch for the whole project, every checkout. Turned on by `gbench record --ok '<their words>' <cmd>`, it stays on after the app ends, however it ended (`app exited with code 3 · recording on until gbench record off`), and restarting the app needs no new `--ok`. `gbench record`, the brief and `doctor` say it: `recording on for <project> (all its checkouts) (rec 3, since 13:30:05, by '<their words>') (no hooked app running)`, the last part gone while a hooked app writes.
 
 `gbench record` lists the recordings with their day, `gbench record <n>` the runs of one. `--from 14:10 --to 14:30` lists only the runs active then.
 
