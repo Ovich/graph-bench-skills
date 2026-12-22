@@ -71,7 +71,7 @@ agent:                           # yours; a line moves up when they decide it
 
 Any line may stand under either: where it stands says who decided it, as `gbench start <graph>` drafts it. `gbench start --help` has every line, and how to write a check, a reader and references. What it can't tell you:
 
-- **Find the questions in the outputs.** Read ten recorded ones, not three (`gbench show support/r1/0001:response`), note what is wrong with each, and ask about that.
+- **Find the questions in the outputs.** Read ten recorded ones, not three (`gbench show support/r1/0001:response`, a whole graph's `gbench show <graph>/<run> --state`), note what is wrong with each, and ask about that.
 - **Names the person understands alone**, as they read them on the page without the question beside: three words at least, saying what does what, `outsider-understands-section` and not `clear`. The same for the conversations: `gbench run … --label nurse-to-clinic-lead`, never a date, a number or a piece of an id.
 - **One thing a question**, answered from the output alone: a judge knows nothing of your change. If it needs to see what the customer asked, a **reader**, a small program, shows it that.
 - **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade` where the degree matters. Five questions for judges at most, as many checks as you like.

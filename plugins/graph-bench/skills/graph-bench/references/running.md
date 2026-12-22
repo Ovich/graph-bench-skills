@@ -29,3 +29,5 @@ printf '%s' '{"messages": [{"role": "user", "content": "<text>"}]}' | gbench run
 **Exit 6, the run waits for an answer**: `gbench show '@interrupted'` shows what it asks, `gbench resume <graph>/thread:<id> --value <answer>` gives it. The answer is the person's when it approves something.
 
 **Exit 4, no progress**: the run stopped moving. Read it with `gbench show <graph>/<run>`, and look at the server's own console.
+
+**A seeded run that throws** answers `failed on the original's server: <error>`, exit 1, with `its server's log: <path>`: the bench's server, not the person's. Seeded runs keep their input, state and output, labelled `seeded`.
