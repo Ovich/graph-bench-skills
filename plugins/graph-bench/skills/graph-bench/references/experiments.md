@@ -19,9 +19,9 @@ Then one short message, with only what applies of:
 - a budget, when there is none;
 - the graph has changes not committed: is it those they want improved, or the last commit?
 - leave to add a `gbench.json`, when the graph reads a file git doesn't hold ([setup.md](setup.md));
-- the permissions `gbench start <file> --check` lists: one prompt at night ends the run.
+- the permissions `gbench start <file> --dry-run` lists: one prompt at night ends the run.
 
-After that you don't ask, you say: "I do X meanwhile". If they are gone before answering, do all that needs no yes: the file, its `--check`, the first version. Your own guess of what they want stands under `agent:` until they have said it, and your last message says so.
+After that you don't ask, you say: "I do X meanwhile". If they are gone before answering, do all that needs no yes: the file, its `--dry-run`, the first version. Your own guess of what they want stands under `agent:` until they have said it, and your last message says so.
 
 **How to go on is yours to settle. What counts as right is theirs.** Where an output could be right either way, don't guess: put its case under `disputed` in the file and go on. Results then come with and without it, and their answer goes in the file whenever it comes.
 
@@ -38,7 +38,7 @@ After that you don't ask, you say: "I do X meanwhile". If they are gone before a
 **Get 12 before you write a version, better 20.** With 6 held back, `finish` can be run on them once, for all your versions and experiments together. 20 conversations hold 7 back, and it can be run twice. When no more are to be had, work with what there is: `start` says what it can settle.
 
 - `gbench record` lists the recordings, `gbench record <n>` the runs of one. What is there already is yours to use.
-- For more: `gbench record on`, then the app or `gbench run` ([running.md](running.md)), then `gbench record off`, if it was you who turned it on. The switch is this checkout's own.
+- For more: `gbench record on --ok '<their words>'`, then the app or `gbench run` ([running.md](running.md)), then `gbench record off`, if it was you who turned it on. The switch is this checkout's own.
 - Cases belong to one graph. When the step to improve and what the person looks at are in two, write a small graph that joins them, and record on it.
 - **Recording runs the whole graph for real**: an email step sends an email. Read every step's code first. Where one sends or writes something, the yes to recording doesn't cover it. Stop each run before that step, with `gbench run … --interrupt-before <step>`, or ask, naming it.
 - Recording needs their server running. The experiment doesn't: the bench serves each version itself.
@@ -54,7 +54,7 @@ person:                          # theirs: changed only when they say so
   work_on: support/write_reply   # the step to improve
 
 agent:                           # yours; a line moves up when they decide it
-  cases: { recording: 3 }
+  cases: { from: recording:3 }
   better:
     says-when-it-arrives: Which reply tells the customer sooner when the order arrives?
   must not worsen:
@@ -81,7 +81,7 @@ agent:                           # yours; a line moves up when they decide it
 - **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
 - **A check or a reader is a file beside this one**, committed with it, by name, on your own branch.
 
-`gbench start experiment.yaml --check` is free: every fault at its line, what your conversations can settle, the cost.
+`gbench start experiment.yaml --dry-run` is free: every fault at its line, what your conversations can settle, the cost.
 
 ## The loop
 

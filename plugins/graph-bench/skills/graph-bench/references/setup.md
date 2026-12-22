@@ -30,7 +30,7 @@ Over SSH, in a container, or when it fails: the link alone, with `ssh -L <port>:
 
 ## Recording
 
-Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on` on their word. `gbench record off` ends it, when it was you who turned it on. One switch for every graph this checkout runs.
+Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on --ok '<their words>'`, quoting their yes. `gbench record off` ends it, when it was you who turned it on. One switch for every graph this checkout runs.
 
 `gbench record` lists the recordings with their day, `gbench record <n>` the runs of one. `--from 14:10 --to 14:30` keeps the runs of that time.
 
@@ -39,7 +39,7 @@ Nothing is kept until recording is on, and it is the person's to allow (rule 1):
 Without it, a call is read from the server's stream: no tool definitions, `tool_choice`, thinking or effort. With it, every call is recorded byte for byte inside the server's process. Turn it on when the question depends on one of those, or for a lab that must match.
 
 1. `gbench capture on --dry-run` says what it would write and keep. Show that to the person, and go on only on their yes.
-2. `gbench capture on --yes`, `--yes` standing for theirs. Then they restart their server.
+2. `gbench capture on --ok '<their words>'`, quoting their yes. Then they restart their server.
 3. `gbench doctor` says `active` once a call came through.
 
 It writes a line in the server's env file (Node) or a `.pth` in its virtual environment (Python), and `gbench capture off` takes out exactly that. The key is never written. What the prompts hold is: its own files for 7 days, what is recorded until `gbench purge`. Development servers only.

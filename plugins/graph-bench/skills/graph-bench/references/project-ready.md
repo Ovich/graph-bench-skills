@@ -12,7 +12,7 @@ Run these first, and after one recorded run. Never guess what they report.
 
 - `gbench doctor`: a failed import, `capture bypass: <reason>`, a Node too old for store capture.
 - `gbench show <graph>/<run>`: each call `exact`, `stream` or `state`. One in the code and not in the run is invisible.
-- `gbench start <file> --check`, free: per case, what can't be replayed and why.
+- `gbench start <file> --dry-run`, free: per case, what can't be replayed and why.
 
 **Its silence proves little**: outside reads are warned over new connections and HTTP only, never a warm pool, a cache or a file.
 
