@@ -6,7 +6,7 @@ Every line of an answer carries an address you can give back to `gbench show`. S
 |---|---|
 | Which call wrote this sentence? | `gbench find "<the words>"`, in the newest recording. Another: `--in <n>`, from `gbench record` |
 | What happened in this run? | `gbench show <graph>/<run>`: its model and tool calls, in order |
-| What was this call given, what did it answer? | `gbench show <graph>/<run>/<call>`. Its answer alone: `:response`. Its system prompt: `:system` |
+| What was this call given, what did it answer? | `gbench show <graph>/<run>/<call>`. Its answer alone, its text or the tool calls it asked for: `:response`. Its system prompt: `:system` |
 | Where did this value come from? | `gbench show <graph>/<run> --find '<text>'`, then `--changed <path>` for every step that touched it |
 | What did this run change? | `gbench show <graph>/<run> --state`. An app's run keeps no state: its calls' `:response` |
 | What differs from the call before? | `gbench show <graph>/<run>/<call> --context-diff`, or `--against run` |
