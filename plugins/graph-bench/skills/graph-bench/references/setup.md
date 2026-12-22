@@ -20,11 +20,7 @@ Every checkout of a repository shares one project: its runs, labs and experiment
 
 ## The page
 
-**Open it for the person once**, at your first `gbench` in the project in this conversation, unless they are away, and give the address as a link. Take it from the `page` line.
-
-- Windows: `powershell.exe -NoProfile -Command "Start-Process '<address>'"`
-- macOS: `open '<address>'`
-- Linux with a display: `xdg-open '<address>'`
+**Open it for the person once** (the OS's open command), at your first `gbench` in the project in this conversation, unless they are away, and give the address as a link. Take it from the `page` line.
 
 Over SSH, in a container, or when it fails: the link alone, with `ssh -L <port>:localhost:<port> <host>`, as the page listens on this machine only. `http://localhost:4174` lists every project of the machine.
 

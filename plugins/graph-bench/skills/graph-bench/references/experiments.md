@@ -40,7 +40,7 @@ After that you don't ask, you say: "I do X meanwhile". If they are gone before a
 - `gbench record` lists the recordings, `gbench record <n>` the runs of one. What is there already is yours to use.
 - For more: `gbench record on --ok '<their words>'`, then the app or `gbench run` ([running.md](running.md)), then `gbench record off`, if it was you who turned it on.
 - Cases belong to one graph. When the step to improve and what the person looks at are in two, write a small graph that joins them, and record on it.
-- **Recording runs the whole graph for real**: an email step sends an email. Read every step's code first. Where one sends or writes something, the yes to recording doesn't cover it. Stop each run before that step, with `gbench run … --interrupt-before <step>`, or ask, naming it.
+- **Recording runs the whole graph for real**: an email step sends an email. Read every step's code first. Where one sends or writes something, the yes to recording doesn't cover it. Stop each run before that step ([running.md](running.md)), or ask, naming it.
 - Recording needs their server running. The experiment doesn't, nor `run --seed` ([whole-graph.md](whole-graph.md)): the bench serves each version itself.
 
 ## The file
@@ -96,7 +96,7 @@ When the bench runs on another home than the person's, `start` names the command
 **If it answers that it can't launch agents**, as under an agent of an agent, do its work: run its command, launch a fresh `graph-bench:judge` for each file, told only `Read <file>, whole, and do exactly what it says.`, and again until nothing is left. If you can't launch any either, stop at `gbench try … --until replays` and hand back what you have.
 
 1. **`gbench start experiment.yaml`** replays the original and tries the judges on it. If it says that no conversation uses what your step writes by the final step, believe it: say in the file how a change would be seen, or work on another step.
-2. **Make one working folder of your own**, a worktree, with the line `next:` gives: `git worktree add ../<repo>-<graph>-work …`, beside the repository, never inside it. `try` takes that folder's root. All your versions are commits there. Never commit, switch branch or `try .` in the checkout the person works in.
+2. **Make one working folder of your own**, a worktree, with the line `next:` gives, beside the repository. `try` takes that folder's root. All your versions are commits there. Never commit, switch branch or `try .` in the checkout the person works in.
 3. **Change one thing and commit it**, the subject saying the change in plain words: it names the version on the person's page.
 4. **`gbench try <the folder>`.** Meanwhile read outputs, or write the next version in the same folder: the bench replays the commit.
 5. Read the verdict, choose, go back to 3.
@@ -152,6 +152,7 @@ Other conversations, another step or another original make another experiment.
 
 - **It costs up to two tries: keep that back** from the budget. With less left, `gbench finish` with no version is free, and ends with what was learnt.
 - **`confirmed`** rests on the questions to win alone: one of them better again, none worse. A `must not worsen` question either `held` or `got worse`, and one that got worse confirms nothing. `how sure` says `a result counts only when it is 95 % sure`, more at each later look at the conversations held back.
+- `but not confirmed under the questions first asked` appears when the questions changed on the way: the version is judged on the held-back conversations under the first set too, so a change of questions can't turn a result unsaid. Report both.
 - **Not confirmed** is an answer too. Read which question failed and why, and not the conversations held back: a version made from one of those can't be confirmed on them. Go on if the budget and the looks left allow it.
 
 The code stays as it is: the version is a commit in your folder, and taking it into their branch is theirs to say.

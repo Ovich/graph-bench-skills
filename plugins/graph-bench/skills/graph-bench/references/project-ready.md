@@ -54,7 +54,7 @@ Search the modules `langgraph.json` names and what they import. Links are Python
 **7. Stored data with no version stamp** · advice, until a stored shape changes
 - Find: no `dataVersion` in `gbench.json`, migrations that change stored shapes.
 - Hurts: older cases replay against code expecting the new shape.
-- Fix: `"dataVersion": "1"` in `gbench.json`, bumped with each such change: older cases are then refused as stale. Read from the working copy, uncommitted.
+- Fix: a `dataVersion` in `gbench.json`, bumped with each such change ([setup.md](setup.md)).
 
 **8. A real effect with no stub** · blocks
 - Find: `rg -n "nodemailer|sendgrid|smtplib|stripe|twilio|slack|webhook|INSERT|UPDATE"`.
