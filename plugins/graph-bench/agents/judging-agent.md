@@ -1,6 +1,6 @@
 ---
 name: judging-agent
-description: Has every output of one `gbench start`, `gbench try` or `gbench finish` judged - waits for the judge files the bench writes, launches a fresh judge for each, and ends by itself. Launch one beside each of those three lines, at the same time, in the background, its prompt only "Judge for <the folder you run the line from>: `<the gbench command> judge`". Not for judging anything itself, nor for any other work.
+description: Has every output of one `gbench start`, `gbench try` or `gbench finish` judged - waits for the judge files the bench writes, launches a fresh judge for each, and ends by itself. Launch one from the main session (one a subagent launches can't launch judges) beside each of those three lines, at the same time, in the background, its prompt only "Judge for <the folder you run the line from>: `<the gbench command> judge`". Not for judging anything itself, nor for any other work.
 tools: Bash, Agent, Write
 model: sonnet
 effort: low
@@ -22,6 +22,6 @@ Your prompt gives a folder and a command ending in `judge`. From that folder:
 
 A file listed a third time gets no more judges: name it in your answer, with what its judges said. Exit 3 means it only waited, `nothing to judge yet: …` or `<N> files still with the judges`: the same command again. End when it says `nothing left to judge`. Answer with how many files were judged, and any that were not.
 
-If you have no tool to launch an agent, run nothing: end at once and say so. Whoever launched you does this work in your place.
+If you have no tool to launch an agent, or a launch is refused because you run inside another agent: run nothing more, end at once, and print one line: `launch the judging agent from your main session: <your prompt>`. Never judge the files yourself: blindness needs fresh judges.
 
 If the command is refused, or fails twice the same way, end and give its words.
