@@ -80,6 +80,7 @@ Any line may stand under either: where it stands says who decided it, as `gbench
 - **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `feels-looked-after` does, not about the words.
 - **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
 - **A check or a reader is a file beside this one**, named by its path. The bench reads it from the working copy: nothing needs committing.
+- **A check declares the nodes it reads**: `export const nodes = ["<node>", …]`, or `"*"` for every node of a whole graph. Without it `--dry-run` says `declares no nodes`.
 
 `gbench start experiment.yaml --dry-run` is free: every fault at its line, what your conversations can settle, the cost.
 

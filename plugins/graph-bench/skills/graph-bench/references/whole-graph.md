@@ -7,7 +7,7 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 ## Keeping cases
 
 - An app: recorded on Node as [app-projects.md](app-projects.md) says.
-- A served JS graph: start its server through the bench, `gbench record --ok '<their words>' -- <its serve command>`, recording on while it runs. It stops with the record, or with the shell that launched it. `store capture: on` in the brief or `doctor` means a server here loads the hook.
+- A served JS graph: start its server through the bench, `gbench record --ok '<their words>' -- <its serve command>`, recording on while it runs. Stop it by ending that `gbench record` (Ctrl+C, or stopping its background shell): recording goes back off, unless it was on before. `store capture: on` in the brief or `doctor` means a server here loads the hook.
 - `gbench record` alone: the cases kept per served graph, stale ones, tags, store sizes.
 - **A state the app hasn't reached**: `gbench run <graph> --input-file <input.json> --seed <file|run> --label <name>`. It runs on the bench's own hooked server of the original commit, on a private store seeded with the file or a kept run's seed, and keeps the run in the pool. It needs neither the person's server nor recording on, and leaves their project and store untouched. Its spend counts on the budget. With `--background` it answers at once, exit 3: `gbench record` then shows it, as a seeded run has no `wait`.
 - The seed file is a JSON array of items, `"key": null` for a namespace taken empty:
@@ -30,7 +30,7 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 - `cases`: `tags: [<key>:<value>]`, `balance: <key>` and `at most: <n>` choose from the pool. Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
 - **`safe to replay: all` is a claim**: every step runs again, and only the store is private. A mail, an API write or a database outside the store goes out at every replay. `--dry-run` names what the kept runs reached outside (`its kept runs reached outside: <host>`): stub it first ([project-ready.md](project-ready.md), check 8).
 - `--dry-run` names the exact cases it pins, and what can't be replayed and why: stale, outside traffic, a semantic query, an unnamed graph.
-- **A check declares the nodes it reads**: `export const nodes = ["<node>", …]`, or `"*"` for every node of a whole graph. Without it `--dry-run` says `declares no nodes`.
+- A check of a whole graph declares `export const nodes = "*"` ([experiments.md](experiments.md), the file).
 - **A reader or a check receives `store`** beside `nodes` and `sources`. Write a reader when the judges need the intended effect, not the raw changes:
 
 ```js
