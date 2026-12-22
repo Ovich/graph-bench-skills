@@ -19,7 +19,8 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 
 - **A namespace keyed by the run's own thread or run id** names it by placeholder, `"{configurable.thread_id}"` or `"{configurable.run_id}"`: each replay reads its own. A kept run's seed does so already, and `--dry-run` says `store namespace <namespace> is keyed by the run's own id: seeded through its placeholder, each replay reading its own`. `--thread <id>` with `--seed` gives the seeded run that thread id.
 - **What a seed holds**: an undeclared touch seeds only what its call returned, a get its item or its absence, a search the items it returned. A prefix declared under `store.seed` ([setup.md](setup.md)) is walked whole at its first touch, up to 2,000 items, past which it says `seed of <prefix> cut at 2000 items`. Declare a namespace a version may search more widely than the original read: the dry run and its miss say `a version's search on <namespace> may need items the original never read: declare it under store.seed`.
-<!-- T101: stores without `search` seed only the keys they touch; its said line goes here once merged. -->
+- **A store that can't list** seeds only the keys its calls touch, and `gbench record` and the dry run say `store.seed <declaration>: this store can't list, so only touched keys are seeded`. Cases kept before that are seeded once from their recorded reads, said once: `<n> app cases seeded from their recorded reads`.
+- **`hook error ×<n>: <first message>`** in `gbench record`, `doctor` or the page: the hook failed in the app's process, and the first message says where. Read it, fix what it names, or report it as a bench fault. The hook a process loads is the copy of the bench version it started with (`<home>/capture/<version>/`): after upgrading the pin, restart the app or its server to load the new one.
 
 ## The file
 
