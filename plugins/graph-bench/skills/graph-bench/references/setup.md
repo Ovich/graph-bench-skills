@@ -2,7 +2,7 @@
 
 ## Nothing is served yet
 
-Bare `gbench` names the graphs it found in `langgraph.json` and gives the start command. The server is the person's: tell them the command, or start it yourself, in the background, on their yes. It takes its key from the project's own `.env`: with none there, leave the start to them, as a key in your shell would pay for their runs. The bench attaches by itself once it answers. Serve it with `--no-reload` (the brief's command carries it): the reload watcher costs memory and restarts the server when files change under a running line. For a JS graph with store capture the brief gives the record form, `gbench record -- <serve> --port <n>`, after the line that turns recording on. The last `--port` wins, so a script's hard-coded 2024 is overridden there. **One server a folder**: a second `langgraph dev` in the same folder shares its `.langgraph_api/` and rewrites its state files, and `doctor` says `stop all but one`.
+Bare `gbench` names the graphs it found in `langgraph.json` and gives the start command. The server is the person's: tell them the command, or start it yourself, in the background, on their yes. It takes its key from the project's own `.env`: with none there, leave the start to them, as a key in your shell would pay for their runs. The bench attaches by itself once it answers. Serve it with `--no-reload` (the brief's command carries it): the reload watcher costs memory and restarts the server when files change under a running line. For a JS graph with store capture the brief gives the record form, `gbench record -- <serve> --port <n>`, after the line that turns recording on, `gbench record on --ok '<their words>'`. The last `--port` wins, so a script's hard-coded 2024 is overridden there. **One server a folder**: a second `langgraph dev` in the same folder shares its `.langgraph_api/` and rewrites its state files, and `doctor` says `stop all but one`.
 
 - **A server runs but wasn't attached**: `gbench attach <its url>`, on another machine or in a container too. A Python server on Windows doesn't say where it was started: attach it only when its graphs are those of your `langgraph.json`.
 - **Several `langgraph.json`**: run from the folder of the one you work on. The project is the repository and that folder. At the repository's root gbench refuses, `this repository serves graphs from <a> and <b>: run gbench from one of them`, its `next:` lines `cd <server>; <the line>`.
@@ -20,13 +20,11 @@ Every checkout of a repository shares one project: its runs, labs and experiment
 
 ## The page
 
-**Open it for the person once** (the OS's open command), at your first `gbench` in the project in this conversation, unless they are away, and give the address as a link. Take it from the `page` line.
-
-Over SSH, in a container, or when it fails: the link alone, with `ssh -L <port>:localhost:<port> <host>`, as the page listens on this machine only. `http://localhost:4174` lists every project of the machine.
+When to open it is in SKILL.md (*The page*). Over SSH, in a container, or when opening fails: the link alone, with `ssh -L <port>:localhost:<port> <host>`, as the page listens on this machine only. `http://localhost:4174` lists every project of the machine.
 
 ## Recording
 
-Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on --ok '<their words>'`, quoting their yes. `gbench record off` ends it and withdraws their words, when it was you who turned it on. One switch for the whole project, every checkout. Turned on by `gbench record --ok '<their words>' <cmd>`, it stays on after the app ends, however it ended (`app exited with code 3 · recording on until gbench record off`), and restarting the app needs no new `--ok`. `gbench record`, the brief and `doctor` say it: `recording on for <project> (all its checkouts) (rec 3, since 13:30:05, by '<their words>') (no hooked app running)`, the last part gone while a hooked app writes.
+Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on --ok '<their words>'`, quoting their yes. `gbench record off` ends it and withdraws their words, when it was you who turned it on. One switch for the whole project, every checkout. An app started by `gbench record -- <cmd>` doesn't end it: recording stays on after the app ends, however it ended (`app exited with code 3 · recording on until gbench record off`), and restarting the app needs no new `--ok`. `gbench record`, the brief and `doctor` say it: `recording on for <project> (all its checkouts) (rec 3, since 13:30:05, by '<their words>') (no hooked app running)`, the last part gone while a hooked app writes.
 
 `gbench record` lists the recordings with their day, `gbench record <n>` the runs of one. `--from 14:10 --to 14:30` lists only the runs active then.
 
