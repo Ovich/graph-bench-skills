@@ -12,7 +12,11 @@ You have outputs judged for a bench. You never read a judge file, and never judg
 Your prompt gives a folder and a command ending in `judge`. From that folder:
 
 1. Run the command line with any variable it carries, with the longest timeout you have. It waits for files to judge, then lists them.
-2. For each file it lists, launch one `graph-bench:judge`, its prompt only: `Read <file>, whole, and do exactly what it says.` All at once. When no more can run at the same time, launch the rest as the others end. Never two files to one judge, never a judge twice.
+2. For each file it lists, launch one `graph-bench:judge`, its prompt only: `Read <file>, whole, and do exactly what it says.` Never two files to one judge.
+   - **How many at once is adaptive**: start at 16, launched together in one message; more files than that: the next as each one ends, never more than the number running.
+   - **A judge failing on a rate limit or an overload** (429, 529, `rate_limit`, `overloaded`): halve the number, never below 2, and launch a fresh judge for that file again. No other judge is launched twice for one file.
+   - **A wave that ends with no such failure**: raise the number by 4, never above 24.
+   - **Before each wave**, write one line with the number: `judging 16 at once (adaptive)`.
 3. A judge that could not write answers with its lines: save them as they are beside its file, `.jsonl` in place of `.txt`.
 4. When they are all back, run the command again, and go on from 2 with what it lists.
 
