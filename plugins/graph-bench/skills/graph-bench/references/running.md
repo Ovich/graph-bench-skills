@@ -23,6 +23,7 @@ printf '%s' '{"messages": [{"role": "user", "content": "<text>"}]}' | gbench run
 - **One step alone**: `--node <node> --input-file <its input>`, with `--continue` to run on to the end. A step inside a subgraph needs that subgraph in `langgraph.json`.
 - **Settings the graph needs** (`configurable`): `--config-file <path>`. `'@last'` takes the last run's.
 - `--label <name>` names a run, which makes it easier to find than `r12`.
+- **On a store state of your own**, never the person's store: `--seed <file|run>` ([whole-graph.md](whole-graph.md)).
 
 **Exit 6, the run waits for an answer**: `gbench show '@interrupted'` shows what it asks, `gbench resume <graph>/thread:<id> --value <answer>` gives it. The answer is the person's when it approves something.
 

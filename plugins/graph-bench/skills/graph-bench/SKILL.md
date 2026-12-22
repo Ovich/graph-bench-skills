@@ -34,6 +34,7 @@ It starts or joins the project's bench, attaches the server that runs from this 
 | To | Read |
 |---|---|
 | make something better, or know whether a change is | [experiments.md](references/experiments.md), whole, before anything else |
+| judge a whole graph's result, a graph that uses the store, or run on a store state of your own | [whole-graph.md](references/whole-graph.md), after experiments.md |
 | find why it said that, where a value came from, what a run cost | [reading.md](references/reading.md) |
 | run a graph or one step, continue a thread, answer an interrupt | [running.md](references/running.md) |
 | try a quick what-if on one call's prompt, or ask a call why | [labs.md](references/labs.md) |
