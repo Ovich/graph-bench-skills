@@ -14,11 +14,11 @@ Look at what is there: `gbench show` (one experiment runs at a time in a reposit
 
 Then one short message, with only what applies of:
 
-- what you understood they want to see, as a question in their words: "which of these two replies would you rather get?". The judges will be asked the same, on their Claude account;
-- leave to record, when there are fewer than 12 different conversations, and to start their server for it when it isn't running;
-- a budget, when there is none;
+- what you understood they want to see, as a question in their words: "which of these two replies would you rather get?". The judges will be asked the same, on their Claude account.
+- leave to record, when there are fewer than 12 different conversations, and to start their server for it when it isn't running.
+- a budget, when there is none.
 - the graph has changes not committed: is it those they want improved, or the last commit?
-- leave to add a `gbench.json`, when the graph reads a file git doesn't hold ([setup.md](setup.md));
+- leave to add a `gbench.json`, when the graph reads a file git doesn't hold ([setup.md](setup.md)).
 - the permissions `gbench start <file> --dry-run` lists: one prompt at night ends the run.
 
 After that you don't ask, you say: "I do X meanwhile". If they are gone before answering, do all that needs no yes: the file, its `--dry-run`, the first version. Your own guess of what they want stands under `agent:` until they have said it, and your last message says so.
@@ -45,7 +45,7 @@ After that you don't ask, you say: "I do X meanwhile". If they are gone before a
 
 ## The file
 
-An experiment is one file in the project, `experiment.yaml`. To change the experiment, edit the file.
+An experiment is one file in the project: `experiment.yaml` here, `experiments/<graph>.yaml` when `gbench start <graph>` drafts it. To change the experiment, edit the file.
 
 ```yaml
 person:                          # theirs: changed only when they say so
@@ -75,7 +75,7 @@ agent:                           # yours; a line moves up when they decide it
 - **Names the person understands alone**, as they read them on the page without the question beside: three words at least, saying what does what, `outsider-understands-section` and not `clear`. The same for the conversations: `gbench run … --label nurse-to-clinic-lead`, never a date, a number or a piece of an id.
 - **One thing a question**, answered from the output alone: a judge knows nothing of your change. If it needs to see what the customer asked, a **reader**, a small program, shows it that.
 - **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade` where the degree matters. Five questions for judges at most, as many checks as you like.
-- **What an output should hold**, when the person has it (their own examples, never text an agent wrote): `references: <file>`, an entry a case. Checks receive their case's entry; judges never see it.
+- **What an output should hold**, when the person has it (their own examples, never text an agent wrote): `references: <file>`, an entry a case. Checks receive their case's entry, judges never see it.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
 - **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `feels-looked-after` does, not about the words.
 - **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
@@ -87,7 +87,7 @@ agent:                           # yours; a line moves up when they decide it
 
 `start`, `try` and `finish` are **always two things, launched in the same message, both in the background**:
 
-1. the line itself, such as `gbench try ../app-work`;
+1. the line itself, such as `gbench try ../app-work`.
 2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@<NEXT_VERSION> judge` ``
 
 Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
@@ -162,10 +162,10 @@ Five lines in all, as [SKILL.md](../SKILL.md) says to write:
 
 "9 of 10 cases up" is how many did better, never how many are right. Then, in a few words, only what applies:
 
-- what got worse, and what `can't tell` leaves open;
-- `finish` didn't confirm it: worse there, no difference there, or too few to tell. Only the last is "likely, not proven";
-- most conversations were written by you;
-- the version uses another model or more calls, with what a run costs before and after (`--cost`);
+- what got worse, and what `can't tell` leaves open.
+- `finish` didn't confirm it: worse there, no difference there, or too few to tell. Only the last is "likely, not proven".
+- most conversations were written by you.
+- the version uses another model or more calls, with what a run costs before and after (`--cost`).
 - each disputed case, with the one question that settles it.
 
 Not what the experiment cost, the judges or the versions that lost: the report beside the file has them.

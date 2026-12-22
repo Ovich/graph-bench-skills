@@ -32,7 +32,7 @@ Over SSH, in a container, or when it fails: the link alone, with `ssh -L <port>:
 
 Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on --ok '<their words>'`, quoting their yes. `gbench record off` ends it, when it was you who turned it on. One switch for the whole project, every checkout.
 
-`gbench record` lists the recordings with their day, `gbench record <n>` the runs of one. `--from 14:10 --to 14:30` keeps the runs of that time.
+`gbench record` lists the recordings with their day, `gbench record <n>` the runs of one. `--from 14:10 --to 14:30` lists only the runs active then.
 
 ## Exact capture
 
@@ -46,9 +46,9 @@ It writes a line in the server's env file (Node) or a `.pth` in its virtual envi
 
 ## Disk
 
-`gbench projects` lists every project home on this machine, each one's size split into records, captures, versions' worktrees, copies and the rest. What goes by itself: capture files and the captured calls of no kept run after 7 days (`gbench capture --retention <days>`), a version's worktree no unfinished experiment needs after 14 unused days. A kept run's calls and store capture go with the run.
+`gbench projects` lists every project home on this machine, each one's size split by what holds it. What goes by itself: capture files and the captured calls of no kept run after 7 days (`gbench capture --retention <days>`), a version's worktree no unfinished experiment needs after 14 unused days. A kept run's calls and store capture go with the run.
 
-To free more, on the person's yes (rule 1): `gbench purge --older-than <n>m|h|d|w`, the recordings older than that, or `gbench purge exp:<n>`, one ended experiment's replays, comparisons, judges' files and report, its cases and versions kept. Nothing else removes an experiment, never by age.
+To free more, on the person's yes (rule 1): `gbench purge --older-than <n>m|h|d|w`, the recordings older than that, or `gbench purge exp:<n>`, one ended experiment's replays, comparisons, judges' files and report, its cases and versions kept. Nothing but `purge exp:<n>` or `purge --all` removes an experiment, never by age.
 
 ## The key
 
