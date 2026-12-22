@@ -37,6 +37,7 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 - `--dry-run` names the exact cases it pins, and what can't be replayed and why: stale, outside traffic, a semantic query, an unnamed graph.
 - A check of a whole graph declares `export const nodes = "*"` ([experiments.md](experiments.md), the file).
 - **What a reader's `nodes` holds**: the final state as a node named after the graph, `{ node: "<graph>", output: <final state> }`, and each node it declares in `export const nodes`.
+- **Without a reader**, a whole graph's judges first read `### store read`: the seed items the pair's runs read, each once, which an output is checked against. **With a reader they read only its text**: it passes on the store items its judges need, the `store.seed` items its `store.ops` gets and searches found.
 - **A reader or a check receives `store`** beside `nodes` and `sources`. Write a reader when the judges need the intended effect, not the raw changes:
 
 ```js
