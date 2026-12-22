@@ -79,7 +79,7 @@ agent:                           # yours; a line moves up when they decide it
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
 - **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `feels-looked-after` does, not about the words.
 - **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
-- **A check or a reader is a file beside this one**, committed with it, by name, on your own branch.
+- **A check or a reader is a file beside this one**, named by its path. The bench reads it from the working copy: nothing needs committing.
 
 `gbench start experiment.yaml --dry-run` is free: every fault at its line, what your conversations can settle, the cost.
 

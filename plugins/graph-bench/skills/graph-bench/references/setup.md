@@ -73,8 +73,8 @@ Versions are served from the bench's own copies. Each gets the packages of the p
 - `replay.<graph>.requires` names what a recorded run must hold to be replayed.
 - `replay: { "at once": 2 }`: replays in flight at most, by default 2 for a whole graph and 4 for a step. Lower it when the account's rate limit is shared: the bench already slows down on a 429 or 529.
 
-Its store keys, for whole-graph cases ([whole-graph.md](whole-graph.md)):
+The bench reads `gbench.json`, and the readers, checks and tags program it names, from the working copy: nothing needs committing. Its store keys, for whole-graph cases ([whole-graph.md](whole-graph.md)):
 
-- `"dataVersion": "1"`, bumped with each change of a stored shape: a case recorded under another is stale, never replayed.
+- `"dataVersion": "1"`, bumped with each change of a stored shape: a case recorded under another is stale, never replayed. A version whose committed `gbench.json` declares another keeps its own, and the bench says so: `dataVersion "<n>", <version>'s committed gbench.json, not this checkout's <m>`.
 - `"store": { "seed": [["documents", "{userId}"]] }` scopes what a seed takes, `{userId}` a value of the invocation's input.
 - `"tags": "./case-tags.mjs"`, a program of the project's: `({ input, seed }) => string[]` of `key:value` tags, run once per kept case. A changed program tags them again.
