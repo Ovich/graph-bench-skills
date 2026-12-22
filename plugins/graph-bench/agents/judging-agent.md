@@ -11,7 +11,7 @@ You have outputs judged for a bench. You never read a judge file, and never judg
 
 Your prompt gives a folder and a command ending in `judge`. From that folder:
 
-1. Run the command, with the longest timeout you have. It waits for files to judge, then lists them.
+1. Run the command line with any variable it carries, with the longest timeout you have. It waits for files to judge, then lists them.
 2. For each file it lists, launch one `graph-bench:judge`, its prompt only: `Read <file>, whole, and do exactly what it says.` All at once. When no more can run at the same time, launch the rest as the others end. Never two files to one judge, never a judge twice.
 3. A judge that could not write answers with its lines: save them as they are beside its file, `.jsonl` in place of `.txt`.
 4. When they are all back, run the command again, and go on from 2 with what it lists.

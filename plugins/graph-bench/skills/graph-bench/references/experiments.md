@@ -90,7 +90,7 @@ Any line may stand under either: where it stands says who decided it, as `gbench
 1. the line itself, such as `gbench try ../app-work`.
 2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@<NEXT_VERSION> judge` ``
 
-When the bench runs on another home than the person's, `start` gives the line with `GBENCH_HOME=<home> in its environment`: put that in the prompt. Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
+When the bench runs on another home than the person's, `start` names the command `npx -y graph-bench@<NEXT_VERSION> judge, with GBENCH_HOME=<home> in its environment`: the prompt is then ``Judge for <the folder>: `GBENCH_HOME=<home> npx -y graph-bench@<NEXT_VERSION> judge` ``. Without the second, the first waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
 
 **If it answers that it can't launch agents**, as under an agent of an agent, do its work: run its command, launch a fresh `graph-bench:judge` for each file, told only `Read <file>, whole, and do exactly what it says.`, and again until nothing is left. If you can't launch any either, stop at `gbench try … --until replays` and hand back what you have.
 
