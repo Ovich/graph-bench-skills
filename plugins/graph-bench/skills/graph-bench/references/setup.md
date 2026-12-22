@@ -16,7 +16,7 @@ Bare `gbench` names the graphs it found in `langgraph.json` and gives the start 
 { "dependencies": ["."], "graphs": { "agent": "./src/graph.py:graph" }, "env": ".env" }
 ```
 
-Every checkout of a repository shares one project: its runs, labs and experiments. The attached server, the recording switch and `@last` are each checkout's own.
+Every checkout of a repository shares one project: its runs, labs and experiments. The attached server and `@last` are each checkout's own. The recording switch is the project's, for every checkout.
 
 ## The page
 
@@ -30,7 +30,7 @@ Over SSH, in a container, or when it fails: the link alone, with `ssh -L <port>:
 
 ## Recording
 
-Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on --ok '<their words>'`, quoting their yes. `gbench record off` ends it, when it was you who turned it on. One switch for every graph this checkout runs.
+Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on --ok '<their words>'`, quoting their yes. `gbench record off` ends it, when it was you who turned it on. One switch for the whole project, every checkout.
 
 `gbench record` lists the recordings with their day, `gbench record <n>` the runs of one. `--from 14:10 --to 14:30` keeps the runs of that time.
 
