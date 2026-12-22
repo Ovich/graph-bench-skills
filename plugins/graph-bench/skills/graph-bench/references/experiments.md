@@ -137,7 +137,7 @@ Start with the final step: it is what the person looks at. There is no overall w
 
 ## Changing the questions
 
-Edit the file, then `start` again: every version is judged again on the outputs kept, with nothing replayed. Versions that lead nowhere first: `gbench set-aside v3 v4` keeps them readable but judges them no more (`--undo` brings one back). Nothing catches a question bent to fit a version, as fresh judges apply it faithfully. So:
+Edit the file, then `start` again: every version is judged again on the outputs kept, with nothing replayed. A reader or a check changed is a changed question too, held to the same rules: `--dry-run` says `reader changed: <n> judgments asked again, 0 replays (<question>)`. Versions that lead nowhere first: `gbench set-aside v3 v4` keeps them readable but judges them no more (`--undo` brings one back). Nothing catches a question bent to fit a version, as fresh judges apply it faithfully. So:
 
 - **Never because a version lost on it.** Only for a fault you can show in the outputs: it rewards length, two judges read it two ways, it asks two things.
 - `must not worsen` is tightened or added to, never loosened.
