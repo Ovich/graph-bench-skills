@@ -1,22 +1,30 @@
 # Make it better, or know whether a change helped
 
-An experiment shows what a change does to real recorded inputs: the code before and after, side by side, judged blind. It is a tool for developing, not a ceremony: **run the smallest thing that answers the question, show it, decide the next one.** Nothing has to be complete, and any amount is allowed.
+An experiment shows what a change does to real recorded inputs: the code before and after, side by side, judged blind. It is a tool for developing, not a ceremony: **run the smallest thing that answers the question, show it, decide the next one.**
 
 ## Start from what they want to know
 
 | They say | Run | Enough when |
 |---|---|---|
-| "did my fix work?" | the 1 to 3 cases where it went wrong, by name | those outputs are right, read by you |
+| "did my fix work?" | their commit, on the 1 to 3 cases where it went wrong, `--cases r4,r9`; the original is the commit before the fix | the fault is gone in every replay, read in the outputs |
 | "is this better?", "try this idea" | a first wave of about 8 cases | you can say leave it, repair it or go on |
 | "make this step better" | several ideas, a first wave each, more waves for the best | the best one holds on cases it hadn't seen |
 | "can I ship it?", "does it break anything?" | many cases, then the final check | the result holds on cases no version ran on |
+| "is v4 better than v3?" | `gbench try v4 --against v3`, on the cases both have run, then more | one leads clearly, or neither does and they pick |
+| "too slow", "too dear" | fewer cases, `--replays 1`, fewer questions for judges | they get an answer sooner; say that small gains won't show |
 | "why does it say that?" | no experiment: [reading.md](reading.md) | |
 
-The numbers are starting points. **What they say wins**: "all of them", "one replay each", "only the nurses", "three ideas before you show me".
+**What they say wins over any number here**: "all of them", "one replay each", "only the nurses", "three ideas before you show me". Do it, and say first what it costs them, when it does:
 
-**How closely they work with you** shows in how they ask. Talking with you about the change: in pair, each wave waits for their go. "Work on it tonight", "tell me when it's done": alone, you choose and go on, until the goal is met or the budget spent, and wait for nothing. Unclear: in pair. They change it at any moment.
+- **every case used leaves none for the final check**, short of new recordings.
+- **many cases take many judges**, on the Claude account they work with, not on the budget: say how many judgments, from the bench's answer.
+- one replay each gives no noise band, so a small difference can't be told from chance.
+
+**How closely they work with you** shows in how they ask. Talking with you about the change: in pair, each wave waits for their go. What they asked for is the go for all it takes: "try this" for the first wave, "run everything" for everything. "Work on it tonight", "tell me when it's done": alone, you choose and go on, and wait for nothing, until the goal is met, no idea is left that a failure you read supports, or the budget is spent. Then the final check, when what is left pays for it. Unclear: in pair. They change it at any moment.
 
 ## Before the first version
+
+As much of this as the question needs: to check a fix, the outputs that were wrong and one question or check that names the fault are enough.
 
 1. **Read about ten outputs** of the step (`gbench show <graph>/<run>/<call>:response`), or all there are. Name what goes wrong, count it, and take the kind that matters most to the person.
 2. **Find what they look at in the end**: the reply, the report, the rows of the CV. A better step whose output never gets there is the costliest mistake there is.
@@ -31,7 +39,7 @@ Too few recordings, or none of the kind that fails: [recording-cases.md](recordi
 
 `gbench start <file>` opens the experiment. Then, for each version:
 
-1. **Change one thing and commit it** in a working folder of your own, the worktree the bench's `next:` line gives, never in the checkout the person works in. The subject says the change in plain words: it names the version on their page.
+1. **Change one thing and commit it** in a working folder of your own, the worktree the bench's `next:` line gives, never in the checkout the person works in. A change they committed themselves is a version too: try that commit. The subject says the change in plain words: it names the version on their page.
 2. **Check it does what you meant**: `gbench try <folder> --only <case>`, one replay, no judge. Your change isn't in the output: fix it first.
 3. **Run a wave**: `gbench try v3 --cases 8`. The judging agent goes with it (*Running the lines*).
 4. **Read outputs, not only counts**: one it won, one it lost, one left level, `gbench show v3/<case>`. Then decide.
@@ -48,8 +56,8 @@ A number takes the same first cases for every version, from different conversati
 **After each wave, one of four**, with its reason from the outputs:
 
 - **Leave it**: as many down as up, or the idea doesn't do what you meant. Nothing to tidy: commit the next idea.
-- **Repair it**: it wins where you meant, and loses for a reason you read. The repair is a new version.
-- **Go on**: clearly more up than down. Only this earns another wave: more cases, or the kind you haven't covered.
+- **Repair it**: it wins where you meant, and loses for a reason you read. This comes before going on. The repair is a new version.
+- **Go on**: at least two more up than down, no loss you can explain by the change. Only this earns another wave: more cases, or the kind you haven't covered.
 - **Keep it**: a fix of a plain fault, right now on its own cases, nothing else worse. It needs no win.
 
 **In pair, a wave ends in one message** that stands alone on a phone: what happened, one output before and after in two or three lines, what surprised you, which of the four you would do, one question. Alone, take the decision and go on.
@@ -74,16 +82,15 @@ A number takes the same first cases for every version, from different conversati
 
 - **A first wave steers, it proves nothing**: it shows big changes only, and fewer than 6 conversations can never read better. Ten turns of one conversation count as one.
 - **Cases you picked by name show whether the fault is gone**, not whether the version is better in general: say so when you tell it.
-- **Before you call a lost case chance, read its raw answer**, one lost in a single replay of three above all: that is how a bug hides.
+- **Before you call a lost case chance, read its raw answers**, each replay's (`gbench show v3/<case>`), one lost in a single replay of three above all: that is how a bug hides.
 - **An empty output can pass every `must not worsen` question**: have a check that something is there.
 - **Looked at often enough, chance says "better" once.** What you keep goes on to more cases whatever the first wave said, and you say how many versions you tried.
-- More cases tell more than more replays of the same.
 
 `gbench why v3/<case> '<question>'` asks the model itself: a lead, no proof.
 
 ## The final check
 
-Before something is shipped for good, or when they ask for proof: `gbench finish v3 --confirm` runs the version and the original on cases no version has run on, so nothing was tuned on them. Only the version you would ship, once. None left: it says so, record new ones. Not confirmed is an answer too: read why, and never build a version from those cases and confirm it on them.
+Before something is shipped for good, or when they ask for proof: `gbench finish v3 --confirm` runs the version and the original on cases no version has run on, so nothing was tuned on them. It is compared with the original, whatever else you compared it with, so first settle which version you would ship: the check is for that one, once. None left: it says so, record new ones. Not confirmed is an answer too: read why, and never build a version from those cases and confirm it on them.
 
 `gbench finish v3` alone sends nothing: it writes the report on what is in, however far it is. The version stays a commit in your folder. Taking it into their branch is theirs to say.
 
@@ -92,11 +99,11 @@ Before something is shipped for good, or when they ask for proof: `gbench finish
 `start`, `try` and `finish` are **always two things, launched in the same message, both in the background**:
 
 1. the line itself, such as `gbench try ../app-work`.
-2. the agent `graph-bench:judging-agent`, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.3.0 judge` ``. **Launch it from your main session**: one launched by a subagent can't launch its judges.
+2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.3.0 judge` ``. **Launch it from your main session**: one launched by a subagent can't launch its judges.
 
-Each of the three prints, once at its start, `  the judging agent, beside this line in a shell of its own: <bench> judge`, then `, with GBENCH_HOME=<home> in its environment` when the home is not the person's: the prompt is then ``Judge for <the folder>: `GBENCH_HOME=<home> npx -y graph-bench@0.3.0 judge` ``. Start the judging agent the moment that line prints, if you haven't. Without it, the line waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
+Each of the three prints, once at its start, `  the judging agent, beside this line in a shell of its own: <bench> judge`, then `, with GBENCH_HOME=<home> in its environment` when the home is not the person's: the prompt is then ``Judge for <the folder>: `GBENCH_HOME=<home> npx -y graph-bench@0.3.0 judge` ``. Without it, the line waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed.
 
-**A line holds `--wait <minutes>`**, 8 when not given, under an agent tool's 10-minute limit, printing `still under way, <N> min: <stage>` each minute. Past it, `still under way: <stage>; the same line joins it`, exit 3, and the work goes on. Give your tool's timeout at least that long.
+**A line holds `--wait <minutes>`**, 8 when not given, under an agent tool's 10-minute limit, printing `still under way, <N> min: <stage>` each minute. Past it, `still under way: <stage>; the same line joins it`, exit 3, and the work goes on.
 
 **It answers that it can't launch agents**: [judging-without-it.md](judging-without-it.md).
 
