@@ -33,7 +33,7 @@ As much of this as the question needs: to check a fix, the outputs that were wro
 
 Ask the person in one message what only they can give, and only what is missing: what a better output is, in their words; a budget; leave to record; whether uncommitted changes are theirs to improve or not. **What counts as right is theirs**: an output that could be right either way goes under `disputed`, and you go on.
 
-Too few recordings, or none of the kind that fails: [recording-cases.md](recording-cases.md). Few is no reason to wait: start on what there is.
+Too few recordings, none of the kind that fails, or the graph changed since they were made: [recording-cases.md](recording-cases.md). Few is no reason to wait: start on what there is.
 
 ## A wave
 

@@ -34,7 +34,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 |---|---|
 | make something better, or know whether a change is | [experiments.md](references/experiments.md), whole, before anything else |
 | write an experiment's file, or change its questions | [experiment-file.md](references/experiment-file.md) |
-| have too few recordings, or none of the kind that fails | [recording-cases.md](references/recording-cases.md) |
+| have too few recordings, or ones made before the graph changed | [recording-cases.md](references/recording-cases.md) |
 | have outputs judged where the judging agent can't launch agents | [judging-without-it.md](references/judging-without-it.md) |
 | a whole graph's result, a graph using the store, a run on a seeded store | [whole-graph.md](references/whole-graph.md), after experiments.md |
 | find why it said that, where a value came from, what a run cost | [reading.md](references/reading.md) |

@@ -1,6 +1,10 @@
 # Recording more cases
 
-**Recordings are disposable**: material from the app as it was, not a collection to look after. One is good as long as the current code can still run it. The bench takes the newest first, and skips one the original can't run any more (a graph renamed, an input or stored data that changed shape). Many skipped: record new ones, a few minutes of use. An experiment keeps the cases it ran on.
+**Each time recording is switched on, a new recording begins: a newer version of the material.** A new experiment uses the newest one that holds cases of its graph; an older one only when you name it, `cases: { from: recording:<n> }`. A running experiment keeps its own.
+
+So the graph may have changed since, by anyone, with or without the bench. **Before an experiment, look whether the newest recording still fits**: `gbench record` says when it was made, `git log` what changed since. Changed what the graph receives, stores or is called: switch recording off and on, and have the app used for a few minutes. Changed only its prompts, its model or its inside: the recording holds. Unsure: run one case. What the original can't run any more, the bench skips and says.
+
+**A recording left on for days mixes the code of all those days**: off once there is enough, on again after such a change.
 
 After a change to what a graph receives or stores, read one replayed case whole before you trust a count: a renamed field may be ignored without a word, on both sides.
 
