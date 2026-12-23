@@ -32,7 +32,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 
 | To | Read |
 |---|---|
-| make something better, or know whether a change is | [experiments.md](references/experiments.md), whole, before anything else |
+| make something better, or know whether a change is | [experiments.md](references/experiments.md), whole, before anything else; its file and questions: [experiment-file.md](references/experiment-file.md) |
 | a whole graph's result, a graph using the store, a run on a seeded store | [whole-graph.md](references/whole-graph.md), after experiments.md |
 | find why it said that, where a value came from, what a run cost | [reading.md](references/reading.md) |
 | run a graph or one step, continue a thread, answer an interrupt | [running.md](references/running.md) |
