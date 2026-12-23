@@ -51,7 +51,7 @@ Too few recordings, or none of the kind that fails: [recording-cases.md](recordi
 | how many replays of each, 3 when not said | `--replays 1` |
 | compared with what, the original when not said | `--against v2` |
 
-A number takes the same first cases for every version, from different conversations and kinds. The original runs only on the cases a wave uses, once for all versions, and shows there how much it moves by itself: the **noise band**, which gets surer with each wave.
+A number takes the same cases for every version, the newest recordings first, from different conversations and kinds. The original runs only on the cases a wave uses, once for all versions, and shows there how much it moves by itself: the **noise band**, which gets surer with each wave.
 
 **After each wave, one of four**, with its reason from the outputs:
 
