@@ -105,6 +105,30 @@ Each of the three prints, once at its start, `  the judging agent, beside this l
 
 A cheap look first: `gbench try … --only <case>`, one replay, no judge. Lost the thread, after a break or a long session: `gbench show` says where the experiment stands.
 
+## A try runs in waves
+
+`try` replays a version in waves: first a **quick look**, one case a conversation, replayed once and judged in full; then the rest by whole conversations, two or three waves. Its first line says the plan, what it may send at most, and the budget left. After each wave it says the tally so far, `won 3 of 3 so far · not a verdict yet`: no better or worse is said before the last wave.
+
+**A version that can't win any more stops** after the wave that shows it:
+
+```
+v2 · the day first
+  better out of reach after wave 1 (3 of 7 conversations): stopped for futility · not won: 2 of 3 judged
+  not replayed: waves 2–3 · 4 conversations · 32 replays and 256 judgments not sent · optional: gbench try v2 --full
+hint: stopped: better out of reach · commit a new idea, then gbench try
+next: gbench show v2 --not-won
+```
+
+- **The stop is final for a plain `try`**: the same line again sends nothing and says the stop. Read `show v2 --not-won`, the cases it didn't win, and commit a new idea.
+- **`--full`** is the only way on: no early stop, every wave replayed and judged; it also continues a stopped version. Only when the person asks to see one whole.
+- **`--quick`** stops after the quick look: a cheap first read, `not a verdict`. A later `gbench try v2` goes on from it, nothing replayed twice.
+- **Too few conversations** for a result at this bar: the round stops before anything is sent, `better out of reach: 7 conversations, a result needs 8`. Record more, or `--quick` to read outputs.
+- **A breached guard vetoes the version**: the round stops on it (`<guard> breached after wave 1 whatever the rest gives`), or, on a complete round, `<guard> breached: finish will refuse; commit a fix, then gbench try`. Never `finish` it.
+
+What a stop means, for the person: an early stop never changes a verdict. A stopped version could not have read better even with every conversation replayed, so the chance of a false "better" and the chance of catching a real gain are those of a full round. Stopping saves replays only. "Better" must also leave the original's own band, how far it moves against itself: centred on no change, from its replays at `start`.
+
+How much it finds and saves, at the 95 % bar (more at stricter bars): with 7 conversations a real +0.3 reads better 14 % of the time, +0.6 63 % of the time. About half of the versions that change nothing stop by wave 1, about 95 % by wave 2: about 37 % of the replays saved on average.
+
 ## Reading a verdict
 
 ```
