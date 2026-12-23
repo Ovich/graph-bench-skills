@@ -29,7 +29,7 @@ Any line may stand under either: where it stands says who decided it, as `gbench
 - **Find the questions in the outputs.** Read ten recorded ones, not three (`gbench show support/r1/0001:response`, a whole graph's `gbench show <graph>/<run> --state`), note what is wrong with each, and ask about that.
 - **Names the person understands alone**, as they read them on the page without the question beside: three words at least, saying what does what, `outsider-understands-section` and not `clear`. The same for the conversations: `gbench run … --label nurse-to-clinic-lead`, never a date, a number or a piece of an id.
 - **One thing a question**, answered from the output alone: a judge knows nothing of your change. If it needs to see what the customer asked, a **reader**, a small program, shows it that.
-- **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade` where the degree matters. Five questions for judges at most, as many checks as you like.
+- **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade` where the degree matters. Few questions for judges, five at most, each a cost at every replay: the one that decides, the one your change could most plausibly break, and others once a version is worth keeping. As many checks as you like: they are free.
 - **What an output should hold**, when the person has it (their own examples, never text an agent wrote): `references: <file>`, an entry a case. Checks receive their case's entry, judges never see it.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
 - **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `feels-looked-after` does, not about the words.
@@ -37,7 +37,7 @@ Any line may stand under either: where it stands says who decided it, as `gbench
 - **A check or a reader is a file beside this one**, named by its path. The bench reads it from the working copy: nothing needs committing.
 - **A check declares the nodes it reads**: `export const nodes = ["<node>", …]`, or `"*"` for every node of a whole graph. Without it `--dry-run` says `declares no nodes`.
 
-`gbench start experiment.yaml --dry-run` is free: every fault at its line, what your conversations can settle, the cost.
+`gbench start experiment.yaml --dry-run` is free: every fault at its line, how many cases there are, what one costs.
 
 ## Changing the questions
 
@@ -45,6 +45,6 @@ Edit the file, then `start` again: every version is judged again on the outputs 
 
 - **Never because a version lost on it.** Only for a fault you can show in the outputs: it rewards length, two judges read it two ways, it asks two things.
 - `must not worsen` is tightened or added to, never loosened.
-- Not once `finish` has read the conversations held back.
+- Not once `finish --confirm` has run.
 
-Other conversations, another step or another original make another experiment.
+Another step or another original makes another experiment. Other cases don't: any recorded case of the graph can be run at any time.

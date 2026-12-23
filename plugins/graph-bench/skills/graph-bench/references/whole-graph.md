@@ -24,18 +24,18 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 
 ## The file
 
-`gbench start <graph> '<the goal>'` drafts `experiments/<graph>.yaml` ([experiments.md](experiments.md), the file) from that graph's recorded cases only, untracked, each value to write a `<fill: …>`. The goal you pass is your proposal, under `agent:` as `see`, until the person says it in their words under `person:`. Bare `gbench start` proposes the graph with the most recorded. Then the `--dry-run` line it gives.
+`gbench start <graph> '<the goal>'` drafts `experiments/<graph>.yaml` ([experiment-file.md](experiment-file.md)) from that graph's recorded cases only, untracked, each value to write a `<fill: …>`. The goal you pass is your proposal, under `agent:` as `see`, until the person says it in their words under `person:`. Bare `gbench start` proposes the graph with the most recorded. Then the `--dry-run` line it gives.
 
 ```yaml
   work_on: intake          # <graph> alone: the whole graph, its final state judged
-  cases: { from: intake, at most: 24 }
+  cases: { from: intake }
   safe to replay: all
 ```
 
-- `cases`: `from:` takes the graph, or a list of `<graph>/<run>`, a label naming a run. `tags: [<key>:<value>]`, `balance: <key>` and `at most: <n>` choose from the pool. Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
+- `cases`: `from:` takes the graph, or a list of `<graph>/<run>`, a label naming a run. `tags: [<key>:<value>]` narrows them, `balance: <key>` spreads a wave evenly over that key's values. Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
 - **`safe to replay: all` is a claim**: every step runs again, and only the store is private. A mail, an API write or a database outside the store goes out at every replay. `--dry-run` names what the recorded runs reached outside (`its recorded runs reached outside: <host>`): stub it first ([project-ready.md](project-ready.md), check 8).
 - `--dry-run` names the exact cases it pins, and what can't be replayed and why: stale, outside traffic, a semantic query, an unnamed graph.
-- A check of a whole graph declares `export const nodes = "*"` ([experiments.md](experiments.md), the file).
+- A check of a whole graph declares `export const nodes = "*"` ([experiment-file.md](experiment-file.md)).
 - **What a reader's `nodes` holds**: the final state as a node named after the graph, `{ node: "<graph>", output: <final state> }`, and each node it declares in `export const nodes`.
 - **Without a reader**, a whole graph's judges first read `### store read`: the seed items the pair's runs read, each once, which an output is checked against. **With a reader they read only its text**: it passes on the store items its judges need, the `store.seed` items its `store.ops` gets and searches found.
 - **A reader or a check receives `store`** beside `nodes` and `sources`. Write a reader when the judges need the intended effect, not the raw changes:
