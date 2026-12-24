@@ -76,7 +76,7 @@ Another telling of a chosen person confirms nothing.
 
 ## The end
 
-**The final check**: `gbench finish v3 --confirm --cases 8` runs the version and the original on cases no version ran on. Every recorded case tried already, play a few new people for it, once the version is final, and run no `try` on them. On people already met it says so, and proves less. Settle first which version it is for. Not confirmed is an answer too: read why, and never tune on those people and confirm on them. A version changed after its final check, even by one line, is another version: confirm it on new conversations, or tell the person it isn't confirmed.
+**The final check**: `gbench finish v3 --confirm --cases 8` runs the version and the original on cases no version ran on. Every recorded case tried already, play a few new people for it, once the version is final, and run no `try` on them. On people already met it says so, and proves less. Settle first which version it is for. Not confirmed is an answer too: read why, and never tune on those people and confirm on them. A version changed after its final check, even by one line, is another version: confirm it on new cases, or tell the person it isn't confirmed.
 
 Then **`gbench finish`**: it ends the experiment and writes the report beside the file, every version in it. Tell how many you tried: among many, one looks better by chance. Several ideas and no win: say so, and stop.
 
