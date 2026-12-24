@@ -56,7 +56,7 @@ Another telling of a chosen person confirms nothing.
 **A replay shows one place.** What only shows over several turns is played in the app, and said as not measured.
 
 - **A change of what comes in** goes into the app first, alone, and the app is played again: a replay gives the step what was recorded.
-- **A change of what goes out**: one reader reads both shapes. `--only` on one case, both texts read, before the first wave.
+- **A change of what goes out**: one reader reads both shapes. `--only` on one case, both texts read by you, before the first wave. Never a stop for the person: replays are judged straight away, and the person looks at the result.
 
 ## Reading a result
 
