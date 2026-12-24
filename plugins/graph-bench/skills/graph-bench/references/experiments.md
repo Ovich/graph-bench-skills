@@ -33,7 +33,7 @@ Another telling of a chosen person confirms nothing.
 2. **On one case**: `gbench try <folder> --cases '<case>'`, 3 replays. Read what changed: `gbench show v1 --diff`. Not what you meant: fix that first.
 3. **The same line with `--replays 10`** sends 7 more. For a good result as for a bad one: 3 replays mislead both ways. Drop only what crashes, or misses its own target.
 4. **Then every case of the experiment, without being asked**: `gbench try v1 --cases all`, once the conversations are over. Read what was lost, repair it, and run the repair on the same ones: that says it holds. Many cases, or dear ones: 8, then 16, then all.
-5. **Dropping it sooner is yours to decide**: say which version, and why. **One still in the running isn't told as a result while cases of the experiment wait for it**: say "on 1 of 7 cases so far", and go on. The budget is the limit: when it stops you, say what is left.
+5. **Dropping it sooner is yours to decide**: say which version, and why. **One still in the running isn't told as a result while cases of the experiment wait for it**: say what is left, in the shape of [After a round](#after-a-round), and go on. The budget is the limit: when it stops you, say it too.
 
 | Say | With |
 |---|---|
@@ -89,6 +89,18 @@ Without it, the line waits for judges that never come. The line's answer wakes y
 - **Another line can start while one is at work**: the one before is left as it is, and its own line picks it up.
 - **The versions' servers stay up between lines**, two of them, 10 minutes at most. The next line starts them again and says so. `gbench finish` stops them.
 - Lost the thread: `gbench show`.
+
+## After a round
+
+Whenever a round's judging ends and you write to the person, these three, in this order:
+
+1. **What was tried, on how many of how many**: the cases of the experiment, from the first lines of `gbench show`.
+2. **What it looks like so far.** While cases are left it is a first look: never "final", "no better", "it works".
+3. **What you do with the cases left**: "I run it on the other 14 now, about $0.13", and you do; or "I drop it", and why the others wouldn't change that. A bad first look on two is no reason: they were picked because they fail.
+
+> The version that writes a job's work down without asking ran on 2 of the 16 conversations, both picked because they were hard. So far it still asks in 3 tries of 6. I'm running it on the other 14 now, about 13 cents, to see whether that holds.
+
+**Propose no next version before saying what this one hasn't been tried on.**
 
 ## What you tell the person
 
