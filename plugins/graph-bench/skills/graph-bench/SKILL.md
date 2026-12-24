@@ -20,7 +20,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 - **The page**: open it for the person once (the OS's open command), at your first `gbench` in the project in this conversation, from its `page` line, and give it as a link. Not when they are away, nor when another agent launched you: then the link goes in your answer. Over SSH or in a container: [setup.md](references/setup.md).
 - **The bench says what comes next**: `next:` is a line to run, `hint:` what to do where no line does it. `gbench <verb> --help` has every form, `gbench show --help` every address.
 - **Exit codes**: 0 done · 1 failed · 2 refused · 3 not finished · 4 no progress · 5 no server · 6 the run waits for an answer.
-- **On exit 3**, run its `next:` line: for `start`, `try`, `finish` and `judge` the same line, which goes on. **Not for `gbench run`**, where it starts and pays for a second run: `gbench wait <graph>/<run>`. A moving count (`7 of 18 replays in, about 4 min left`) is progress. **The same reason twice, nothing moved: stop, and say it.**
+- **On exit 3**, run its `next:` line: for `start`, `try`, `finish` and `judge` the same line, which goes on. **Not for `gbench run`**, where it starts and pays for a second run: `gbench wait <graph>/<run>`. A moving count (`7 of 18 replays in, about 4 min left`) is progress. **The same reason twice, nothing moved: stop, and say it.** Except while the bench upgrades its records after a new version, minutes on large ones: the same line, until it answers.
 - Quote `'@last'` and any address with brackets, and give JSON from a file or stdin: a shell breaks them.
 
 ## The words
