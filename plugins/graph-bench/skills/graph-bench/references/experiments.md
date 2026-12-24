@@ -16,14 +16,14 @@ Playing runs the whole graph for real: a step that sends an email sends it. Read
 2. **Write the file**: `gbench start <graph> '<the goal>'` drafts it, [experiment-file.md](experiment-file.md) says how to fill it. No rubric yet is fine: replays run, nothing is judged.
 3. **`gbench start <file>`** opens it, measured from today's commit. It sends nothing. What is played from now on, recording on, is its cases.
 4. **Play**: [recording-cases.md](recording-cases.md). One person first, timed. An earlier recording may do.
-5. **Read the original's answers before any change**: `gbench try original --cases all`, then `gbench show original/<case>`. Write the questions from them, and freeze the one that decides. Open the file again only once that line is over: `gbench start` can end it early. With questions in it, `try original` has its judging agent beside it. From the sixth conversation it is judged against itself too: how far chance alone moves it, and how often each yes or no question holds.
+5. **Read the original's answers before any change**: `gbench try original --cases all`, then `gbench show original/<case>`. Write the questions from them, and freeze the one that decides. Open the file again only once that line is over: `gbench start` can end it early. With questions in it, `try original` has its judging agent beside it. From the sixth case it is judged against itself too: how far chance alone moves it, and how often each yes or no question holds.
 
 Whose fix is it? Checking a commit they made: `original:` in the file is the commit before it, and their commit is the version.
 
 ## Two kinds of people
 
 - **Chosen**, by name, to work on: first the one where the original fails, in 3 replays of 3 if there is one, then those most unlike them. What the last one showed says who comes next. They never count: their result is told beside the verdict.
-- **Everyone else**, by a count, to confirm. One conversation is one case, and every version meets the same ones.
+- **Everyone else**, by a count, to confirm. One thread is one case, however many runs it holds, and every version meets the same ones.
 
 Another telling of a chosen person confirms nothing.
 
@@ -32,7 +32,7 @@ Another telling of a chosen person confirms nothing.
 1. **Change one thing and commit it** in a working folder of your own, the worktree the `next:` line gives, never in the checkout the person works in. The subject says the change in plain words: it names the version on their page.
 2. **On one case**: `gbench try <folder> --cases '<case>'`, 3 replays. Read what changed: `gbench show v1 --diff`. Not what you meant: fix that first.
 3. **The same line with `--replays 10`** sends 7 more. For a good result as for a bad one: 3 replays mislead both ways. Drop only what crashes, or misses its own target.
-4. **Then a first wave, about six more**: `gbench try v1 --cases 6`, those picked by name not counted, without being asked, once the conversations are over. Only a clearly bad first look stops you here: drop it, and say why.
+4. **Then a first wave, about six more**: `gbench try v1 --cases 6`, those picked by name not counted, without being asked, once the cases are recorded. Only a clearly bad first look stops you here: drop it, and say why.
 5. **Then stop and look**, with what was lost read:
    - **a clear gain, or one worth proving**: the rest, `--cases all`. A loss repaired runs on the same cases: that says it holds.
    - **no clear gain**: say so, and go to the next version, made from what the answers show. The rest stays untried, and you say how many.
@@ -43,7 +43,7 @@ Another telling of a chosen person confirms nothing.
 
 | Say | With |
 |---|---|
-| so many conversations in all, only the missing ones sent | `--cases 16`, `--cases all` |
+| so many cases in all, only the missing ones sent | `--cases 16`, `--cases all` |
 | these, to work on | `--cases '<case>,<case>'` |
 | so many replays of each in all, 3 when not said | `--replays 10` |
 | against another version, whatever its result | `gbench try v4 --against v3` |
@@ -53,7 +53,7 @@ Another telling of a chosen person confirms nothing.
 
 **What to try**: three to five ideas different in kind, not five wordings of one: what the call is given, its instructions, the model (a version like any other, named under `may pay for`), splitting the step, taking it out. Most change nothing or lose. Two without a gain on one idea: change the idea.
 
-**A replay shows one place.** What only shows over several turns is played in the app, and said as not measured.
+**A replay shows one place.** What only shows over several runs of a thread is played in the app, and said as not measured.
 
 - **A change of what comes in** goes into the app first, alone, and the app is played again: a replay gives the step what was recorded.
 - **A change of what goes out**: one reader reads both shapes. `--only` on one case, both texts read by you, before the first wave. Never a stop for the person: replays are judged straight away, and the person looks at the result.
@@ -62,8 +62,8 @@ Another telling of a chosen person confirms nothing.
 
 | The bench says | It means |
 |---|---|
-| **8 replays better, 1 worse** | under six conversations: how the replays went, no more |
-| **better**, **worse** | beyond chance, on the conversations it ran on |
+| **8 replays better, 1 worse** | under six cases: how the replays went, no more |
+| **better**, **worse** | beyond chance, on the cases it ran on |
 | **can't tell** | common on 8. A reason for 8 more when the idea is worth it |
 | **no loss seen** | the best a `must not worsen` question can say |
 | **earlier rubric** | judged before you changed it: `gbench try <version>` judges it on today's |
@@ -76,7 +76,7 @@ Another telling of a chosen person confirms nothing.
 
 ## The end
 
-**The final check**: `gbench finish v3 --confirm --cases 8` runs the version and the original on conversations no version ran on. Every recorded case tried already, play a few new people for it, once the version is final, and run no `try` on them. On people already met it says so, and proves less. Settle first which version it is for. Not confirmed is an answer too: read why, and never tune on those people and confirm on them. A version changed after its final check, even by one line, is another version: confirm it on new conversations, or tell the person it isn't confirmed.
+**The final check**: `gbench finish v3 --confirm --cases 8` runs the version and the original on cases no version ran on. Every recorded case tried already, play a few new people for it, once the version is final, and run no `try` on them. On people already met it says so, and proves less. Settle first which version it is for. Not confirmed is an answer too: read why, and never tune on those people and confirm on them. A version changed after its final check, even by one line, is another version: confirm it on new conversations, or tell the person it isn't confirmed.
 
 Then **`gbench finish`**: it ends the experiment and writes the report beside the file, every version in it. Tell how many you tried: among many, one looks better by chance. Several ideas and no win: say so, and stop.
 
@@ -104,7 +104,7 @@ Whenever a round's judging ends and you write to the person, these three, in thi
 2. **What it looks like so far.** On one or two cases it is a first look: never "final", "no better", "it works".
 3. **What you do next, and what is left untried**, with its cost: a first wave, the rest, or the next version.
 
-> The version that writes a job's work down without asking ran on 2 of the 16 conversations, both picked because they were hard. So far it still asks in 3 tries of 6, too few to tell. I'm running it on six more now, about 6 cents.
+> The version that writes a job's work down without asking ran on 2 of the 16 cases, both picked because they were hard. So far it still asks in 3 tries of 6, too few to tell. I'm running it on six more now, about 6 cents.
 
 > It has now run on 8 of the 16, and there is no clear gain. I'd go to the next version, which takes the choice to ask away. The other 8 would cost about 5 cents, if you'd rather see them first.
 
@@ -114,6 +114,6 @@ Whenever a round's judging ends and you write to the person, these three, in thi
 
 Five lines in all, as [SKILL.md](../SKILL.md) says to write:
 
-> With this version customers would read the arrival day in the first sentence. It did better in 9 conversations of 10, and no loss was seen in kindness or facts. It is the commit "the day first" on `reply-work`, not merged. The replies side by side: <the page's address>
+> With this version customers would read the arrival day in the first sentence. It did better in 9 cases of 10, and no loss was seen in kindness or facts. It is the commit "the day first" on `reply-work`, not merged. The replies side by side: <the page's address>
 
 "9 of 10" is how many did better, never how many are right. Then, in a few words, only what applies: what got worse; that it ran on few people, or on ones you chose or wrote; that it wasn't confirmed; what wasn't measured; another model or more calls, with what a run costs before and after (`--cost`); each disputed case, with the one question that settles it.

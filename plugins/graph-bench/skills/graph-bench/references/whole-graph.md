@@ -32,7 +32,7 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
   safe to replay: all
 ```
 
-- `cases`: `from:` takes the graph, or a list of `<graph>/<run>`, a label naming a run. `tags: [<key>:<value>]` says which conversations may be drawn. Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
+- `cases`: `from:` takes the graph, or a list of `<graph>/<run>`, a label naming a run. `tags: [<key>:<value>]` says which runs may be drawn. Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
 - **`safe to replay: all` is a claim**: every step runs again, and only the store is private. A mail, an API write or a database outside the store goes out at every replay. The draft names what the recorded runs reached outside (`its recorded runs reached outside: <host>`): stub it first ([project-ready.md](project-ready.md), check 8).
 - `gbench start` says what is recorded and can't be replayed, and why.
 - A check of a whole graph declares `export const nodes = "*"` ([experiment-file.md](experiment-file.md)).

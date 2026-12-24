@@ -25,7 +25,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 
 ## The words
 
-- A **recording** holds the runs kept between switching recording on and off. A **case** is one conversation's recorded input of a **step** (a node), or of a whole graph.
+- A **recording** holds the runs kept between switching recording on and off. A **case** is one thread's recorded input of a **step** (a node), or of a whole graph.
 - A **version** is a commit, `v1` the first, measured against the **original**. A case is **replayed** on both, and **judges** compare the outputs: fresh agents, blind to which version wrote which, on the account Claude Code runs on, outside the budget.
 
 ## Where to go

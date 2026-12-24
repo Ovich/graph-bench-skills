@@ -13,7 +13,7 @@ Every line of an answer carries an address you can give back to `gbench show`. S
 | What did the app receive? | `gbench show <graph>/<run> --client` |
 | What did it cost, and where? | `gbench show <graph>/<run> --cost` |
 | Why did the cache write instead of read? | `gbench show <graph>/<run> --cache` |
-| What did a whole conversation do? | `gbench show <graph>/thread:<id>` |
+| What did a whole thread do? | `gbench show <graph>/thread:<id>` |
 
 `gbench show --help` narrows each of them.
 

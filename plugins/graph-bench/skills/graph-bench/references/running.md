@@ -19,7 +19,7 @@ printf '%s' '{"messages": [{"role": "user", "content": "<text>"}]}' | gbench run
 ```
 
 - **It spends on the person's server.** Once a graph has had a run that cost something, the next one needs a budget. The words to send are theirs, unless the task gives them or you record for an experiment they agreed to.
-- **The next turn of a conversation**: `--thread '@last'`, or a thread's id.
+- **The next run of a thread**: `--thread '@last'`, or a thread's id.
 - **One step alone**: `--node <node> --input-file <its input>`, with `--continue` to run on to the end. A step inside a subgraph needs that subgraph in `langgraph.json`.
   A node that calls `interrupt()` waits there, on Python as on JS: exit 6, then `gbench resume`. Read the wait through gbench, not the server's `/threads/<id>/state`: on Python a goto's interrupt shows only in the thread's `interrupts`.
 - **Settings the graph needs** (`configurable`): `--config-file <path>`. `'@last'` takes the last run's.
