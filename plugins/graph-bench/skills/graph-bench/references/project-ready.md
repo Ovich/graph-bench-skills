@@ -13,7 +13,7 @@ Run these first, and after one recorded run. Never guess what they report.
 - `gbench doctor`: a failed import, `capture bypass: <reason>`, a Node too old for store capture.
 - `gbench show <graph>/<run>`: each call `exact`, `stream` or `state`. One in the code and not in the run is invisible.
 - `gbench show <graph>/<run> --store`, with store capture: its seed, store calls, misses, outside traffic and `not hermetic`.
-- `gbench start <file> --dry-run`, free: per case, what can't be replayed and why.
+- `gbench start <file>`, free: what is recorded and can't be replayed, and why.
 
 **Its silence proves little**: outside reads are warned over new connections and HTTP only, never a warm pool, a cache or a file.
 
@@ -51,10 +51,10 @@ Search the modules `langgraph.json` names and what they import. Links are Python
 - Hurts: the stream shows LangChain chat models only, exact capture Anthropic calls through `fetch` or `httpx` inside a run. Others have no cost, no lab.
 - Fix: a LangChain chat model in the node. **Python under 3.11, async**: pass the node's `config` to `ainvoke`, or the call leaves the run. [Streaming](https://docs.langchain.com/oss/python/langgraph/streaming)
 
-**7. Stored data with no version stamp** · advice, until a stored shape changes
-- Find: no `dataVersion` in `gbench.json`, migrations that change stored shapes.
-- Hurts: older cases replay against code expecting the new shape.
-- Fix: a `dataVersion` in `gbench.json`, bumped with each such change ([setup.md](setup.md)).
+**7. Stored data whose shape changes** · advice
+- Find: migrations that change stored shapes.
+- Hurts: cases recorded before replay against code expecting the new shape.
+- Fix: play the app again after each such change ([recording-cases.md](recording-cases.md)).
 
 **8. A real effect with no stub** · blocks
 - Find: `rg -n "nodemailer|sendgrid|smtplib|stripe|twilio|slack|webhook|INSERT|UPDATE"`.

@@ -1,18 +1,25 @@
-# Recording more cases
+# Playing the app for an experiment's cases
 
-**Each time recording is switched on, a new recording begins: a newer version of the material.** A new experiment uses the newest one that holds cases of its graph; an older one only when you name it, `cases: { from: recording:<n> }`. A running experiment keeps its own.
+An experiment takes what is played after it opened, recording on: one conversation, one case. `gbench record` says what is there.
 
-So the graph may have changed since, by anyone, with or without the bench. **Before an experiment, look whether the newest recording still fits**: `gbench record` says when it was made, `git log` what changed since. Changed what the graph receives, stores or is called: switch recording off and on, and have the app used for a few minutes. Changed only its prompts, its model or its inside: the recording holds. Unsure: run one case. What the original can't run any more, the bench skips and says.
+1. **`gbench start <file>`**, then `gbench record on`.
+2. **Restart the app on the code to measure.** Look first who else uses it: another agent, the person's own browser. Taken: serve your own, from your folder, on another port.
+3. **Play one person, timed**, and read the answer whole.
+4. **From that time, decide how many**: at 10 seconds each, as many as there are. At 4 minutes, three or four, and the others behind the work. Play what will be drawn, not all there is: playing costs too.
+5. **When the time is up, no conversation begins.** Those going finish, then `gbench record off`, or a version you try in the app becomes a case.
 
-**A recording left on for days mixes the code of all those days**: off once there is enough, on again after such a change.
+**The people are written, varied and close to real use, by a script that lives in the project**: each its own situation, manner and trouble, with a name that says it (`angry-second-delay`, not `test-3`). The list is what lasts, and grows with each fault met. No script: writing one is the first thing to offer. Say in your result that the people were written.
 
-After a change to what a graph receives or stores, read one replayed case whole before you trust a count: a renamed field may be ignored without a word, on both sides.
+**Who gets played, in the list's order.** The ones you choose are worked on, the others confirm: play enough of both. Six conversations make a verdict possible, 8 may hold one loss, and the final check needs others again.
 
-**Different conversations count, not cases.** Ten turns of one, or one message run ten times, are one. With 6 a result becomes possible, 8 may hold one loss, and the final check needs 6 more that no version ran on. More of a kind that fails tells more than more of any.
+## An earlier recording
 
-Use what is recorded, then what the person gives, then real use of the app, then ones you write, varied and close to real use: say which are yours. Enough of each kind: turn recording off, as each turn of each graph is kept, and it takes disk.
+Name it in the file, `cases: { from: recording:5 }`, or beside what is played, `from: [<graph>, recording:5]`. `gbench start` names the latest, and the commit it was played on. It will do when:
 
-- For more: `gbench record on --ok '<their words>'`, then the app or `gbench run` ([running.md](running.md)), then `gbench record off`, if it was you who turned it on.
+- nothing before the step changed: `git diff <its commit>` says it. The step itself may have, as both sides run anew.
+- or the step comes so late in a conversation that playing up to it takes too long.
+
+After a change to what a graph receives or stores, read one replayed case whole before you trust a count: a renamed field may be ignored without a word, on both sides. The answer says how many cases were played on another commit than the original's.
+
 - Cases belong to one graph. When the step to improve and what the person looks at are in two, write a small graph that joins them, and record on it.
-- **Recording runs the whole graph for real**: an email step sends an email. Read every step's code first. Where one sends or writes something, the yes to recording doesn't cover it. Stop each run before that step ([running.md](running.md)), or ask, naming it.
-- Recording needs their server running. The experiment doesn't, nor `run --seed` ([whole-graph.md](whole-graph.md)): the bench serves each version itself.
+- Every turn of every graph is kept while recording is on, and takes disk.
