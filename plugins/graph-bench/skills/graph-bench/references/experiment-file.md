@@ -1,6 +1,6 @@
 # The experiment's file
 
-An experiment is one file in the project: `gbench start <graph>` drafts `experiments/<graph>.yaml`. It needs a goal and a graph or its step. The questions can come later. To change the experiment, edit the file.
+An experiment is one file in the project: `gbench start <graph>` drafts `experiments/<graph>.yaml`. It needs a goal and a graph or its step. Its questions, the **rubric**, can come later. To change the experiment, edit the file.
 
 ```yaml
 person:                          # what they said, changed only when they say so
@@ -40,9 +40,9 @@ Any line may stand under either: where it stands says who decided it. `gbench st
 
 `gbench start <file>` says every fault at its line and sends nothing. `gbench try` runs each reader and check on what its cases recorded before it sends anything, and says where one gives nothing.
 
-## Changing the questions
+## Changing the rubric
 
-Edit the file, then `gbench try <version>`: it is judged on the questions of now, on the replays kept, nothing sent again. The other versions keep their result, marked `earlier questions`, until you try them again. A reader or a check changed is a changed question too. Nothing catches a question bent to fit a version:
+Edit the file, then `gbench try <version>`: it is judged on the rubric of now, on the replays kept, nothing sent again. The other versions keep their result, marked `earlier rubric`, until you try them again. A reader or a check changed is a changed question too. Nothing catches a question bent to fit a version:
 
 - **The one that decides is frozen** once a version is read. A guard may be added, for a fault read in any output.
 - **None changes because a version lost on it.** Only for a fault you can show: it rewards length, it asks two things.
@@ -50,4 +50,4 @@ Edit the file, then `gbench try <version>`: it is judged on the questions of now
 
 **A question whose reader or check finds nothing in all of one side gets no verdict**: the outputs changed shape. Have the reader read both.
 
-Another step, `final` or original opens another experiment. Other cases or questions don't.
+Another step, `final` or original opens another experiment. Other cases or another rubric don't.

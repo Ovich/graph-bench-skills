@@ -13,7 +13,7 @@ Playing runs the whole graph for real: a step that sends an email sends it. Read
 ## Open it, then play
 
 1. **Find what goes wrong.** Read some outputs (`gbench show <graph>/<run>/<call>:response`), and what the person looks at in the end: a better step whose output never gets there is the costliest mistake there is. `gbench show` lists what was tried before.
-2. **Write the file**: `gbench start <graph> '<the goal>'` drafts it, [experiment-file.md](experiment-file.md) says how to fill it. No question yet is fine.
+2. **Write the file**: `gbench start <graph> '<the goal>'` drafts it, [experiment-file.md](experiment-file.md) says how to fill it. No rubric yet is fine: replays run, nothing is judged.
 3. **`gbench start <file>`** opens it, measured from today's commit. It sends nothing. What is played from now on, recording on, is its cases.
 4. **Play**: [recording-cases.md](recording-cases.md). One person first, timed. An earlier recording may do.
 5. **Read the original's answers before any change**: `gbench try original --cases <n>`, then `gbench show original/<case>`. Write the questions from them, and freeze the one that decides. From the sixth conversation it is judged against itself too: how far chance alone moves it, and how often each yes or no question holds.
@@ -60,7 +60,7 @@ Another telling of a chosen person confirms nothing.
 | **better**, **worse** | beyond chance, on the conversations it ran on |
 | **can't tell** | common on 8. A reason for 8 more when the idea is worth it |
 | **no loss seen** | the best a `must not worsen` question can say |
-| **earlier questions** | judged before you changed them: `gbench try <version>` judges it on today's |
+| **earlier rubric** | judged before you changed it: `gbench try <version>` judges it on today's |
 
 - `gbench show v1 --diff` is the version read in one command: only the lines that differ, a case at a time, the replay it lost most. `gbench show v1/<case> --diff` has all its replays, `gbench show v1/<case>` what the judges chose and why.
 - **Read the raw answers before you call a loss chance**, a case lost in one replay of three above all: that is how a bug hides.
@@ -78,7 +78,7 @@ The version stays a commit in your folder. Taking it into their branch is theirs
 
 ## Running the lines
 
-`try`, once the file has questions, and `finish <version> --confirm` are **two things launched in the same message, both in the background**:
+`try`, once the file has a rubric, and `finish <version> --confirm` are **two things launched in the same message, both in the background**:
 
 1. the line itself.
 2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.3.0 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.

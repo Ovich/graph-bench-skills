@@ -33,7 +33,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 | To | Read |
 |---|---|
 | make something better, or know whether a change is | [experiments.md](references/experiments.md), whole, before anything else |
-| write an experiment's file, or change its questions | [experiment-file.md](references/experiment-file.md) |
+| write an experiment's file, or change its rubric | [experiment-file.md](references/experiment-file.md) |
 | play the app for an experiment, or know whether an earlier recording will do | [recording-cases.md](references/recording-cases.md) |
 | have outputs judged where the judging agent can't launch agents | [judging-without-it.md](references/judging-without-it.md) |
 | a whole graph's result, a graph using the store, a run on a seeded store | [whole-graph.md](references/whole-graph.md), after experiments.md |
