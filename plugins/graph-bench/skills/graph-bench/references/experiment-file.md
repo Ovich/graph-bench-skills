@@ -5,7 +5,6 @@ An experiment is one file in the project: `gbench start <graph>` drafts `experim
 ```yaml
 person:                          # what they said, changed only when they say so
   see: Customers learn when their order arrives, in a reply they'd want to receive
-  may pay for: [claude-haiku-5-5]
 
 agent:                           # yours; a line moves up when they decide it
   final: support/send_reply      # the step whose output they look at; here it only writes the state
@@ -21,6 +20,7 @@ agent:                           # yours; a line moves up when they decide it
   at the final step:
     better: { leaves-no-question: Which message leaves the customer with no question to ask? }
   good enough: the day in 9 replies of 10, nothing worse
+  may pay for: [claude-haiku-5-5]
   safe to replay: [write_reply, send_reply]
 ```
 
