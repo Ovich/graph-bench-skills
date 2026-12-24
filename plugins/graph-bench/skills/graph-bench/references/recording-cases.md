@@ -2,6 +2,8 @@
 
 An experiment takes what is played after it opened, recording on: one conversation, one case. `gbench record` says what is there.
 
+**A Python app**: what is played in it becomes a case only once exact capture is on, and that takes the person's yes ([setup.md](setup.md#exact-capture)). Ask before anyone plays. Without it, only what `gbench run` starts is a case.
+
 1. **`gbench start <file>`**, then `gbench record on`.
 2. **Restart the app on the code to measure.** Look first who else uses it: another agent, the person's own browser. Taken: serve your own, from your folder, on another port.
 3. **Play one person, timed**, and read the answer whole.
