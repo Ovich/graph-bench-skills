@@ -14,6 +14,12 @@ An experiment takes what is played after it opened, recording on: one conversati
 
 **Who gets played, in the list's order.** The ones you choose are worked on, the others confirm: play enough of both. Six conversations make a verdict possible, 8 may hold one loss, and the final check needs others again.
 
+## Asked for more cases
+
+1. **Say first which recorded ones the version hasn't been tried on**, and propose those: "v1 ran on 1 of 7 cases; the original is judged on the 6 others". `gbench try v1 --cases all` sends only what is missing. Record more only when they are used up, or none shows the trouble you look for. Keep some for the final check.
+2. **New ones recorded: the original runs on them first**, `gbench try original --cases all`, with its judging agent beside it.
+3. **Then each version still in the running, on the same ones.** One given up isn't run: say which you leave out, and why.
+
 ## An earlier recording
 
 Name it in the file, `cases: { from: recording:5 }`, or beside what is played, `from: [<graph>, recording:5]`. `gbench start` names the latest, and the commit it was played on. It will do when:
