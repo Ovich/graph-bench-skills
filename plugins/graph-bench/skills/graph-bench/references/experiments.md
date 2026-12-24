@@ -87,7 +87,7 @@ Without it, the line waits for judges that never come. The line's answer wakes y
 
 - **A line holds `--wait <minutes>`**, 8 when not given, then exit 3 and the work goes on. The same line joins it.
 - **Another line can start while one is at work**: the one before is left as it is, and its own line picks it up.
-- **The versions' servers stay up between lines**, two at most, so the next `try` doesn't wait for them. `gbench finish` stops them.
+- **The versions' servers stay up between lines**, two of them, 10 minutes at most. The next line starts them again and says so. `gbench finish` stops them.
 - Lost the thread: `gbench show`.
 
 ## What you tell the person
