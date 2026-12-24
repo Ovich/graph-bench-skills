@@ -32,8 +32,14 @@ Another telling of a chosen person confirms nothing.
 1. **Change one thing and commit it** in a working folder of your own, the worktree the `next:` line gives, never in the checkout the person works in. The subject says the change in plain words: it names the version on their page.
 2. **On one case**: `gbench try <folder> --cases '<case>'`, 3 replays. Read what changed: `gbench show v1 --diff`. Not what you meant: fix that first.
 3. **The same line with `--replays 10`** sends 7 more. For a good result as for a bad one: 3 replays mislead both ways. Drop only what crashes, or misses its own target.
-4. **Then every case of the experiment, without being asked**: `gbench try v1 --cases all`, once the conversations are over. Read what was lost, repair it, and run the repair on the same ones: that says it holds. Many cases, or dear ones: 8, then 16, then all.
-5. **Dropping it sooner is yours to decide**: say which version, and why. **One still in the running isn't told as a result while cases of the experiment wait for it**: say what is left, in the shape of [After a round](#after-a-round), and go on. The budget is the limit: when it stops you, say it too.
+4. **Then a first wave, about six more**: `gbench try v1 --cases 6`, those picked by name not counted, without being asked, once the conversations are over. Only a clearly bad first look stops you here: drop it, and say why.
+5. **Then stop and look**, with what was lost read:
+   - **a clear gain, or one worth proving**: the rest, `--cases all`. A loss repaired runs on the same cases: that says it holds.
+   - **no clear gain**: say so, and go to the next version, made from what the answers show. The rest stays untried, and you say how many.
+
+   Each stop is the person's to decide if they take part. Left to work alone, you decide by this same rule. The budget is the limit: when it stops you, say what is left.
+
+**One or two cases are never a result, good or bad.** A version read 0 better, 2 worse on its two picked cases, and 3 better, 0 worse on the six after.
 
 | Say | With |
 |---|---|
@@ -95,12 +101,14 @@ Without it, the line waits for judges that never come. The line's answer wakes y
 Whenever a round's judging ends and you write to the person, these three, in this order:
 
 1. **What was tried, on how many of how many**: the cases of the experiment, from the first lines of `gbench show`.
-2. **What it looks like so far.** While cases are left it is a first look: never "final", "no better", "it works".
-3. **What you do with the cases left**: "I run it on the other 14 now, about $0.13", and you do; or "I drop it", and why the others wouldn't change that. A bad first look on two is no reason: they were picked because they fail.
+2. **What it looks like so far.** On one or two cases it is a first look: never "final", "no better", "it works".
+3. **What you do next, and what is left untried**, with its cost: a first wave, the rest, or the next version.
 
-> The version that writes a job's work down without asking ran on 2 of the 16 conversations, both picked because they were hard. So far it still asks in 3 tries of 6. I'm running it on the other 14 now, about 13 cents, to see whether that holds.
+> The version that writes a job's work down without asking ran on 2 of the 16 conversations, both picked because they were hard. So far it still asks in 3 tries of 6, too few to tell. I'm running it on six more now, about 6 cents.
 
-**Propose no next version before saying what this one hasn't been tried on.**
+> It has now run on 8 of the 16, and there is no clear gain. I'd go to the next version, which takes the choice to ask away. The other 8 would cost about 5 cents, if you'd rather see them first.
+
+**Never propose the next version without the count of what this one wasn't tried on.**
 
 ## What you tell the person
 
