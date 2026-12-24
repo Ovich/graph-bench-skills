@@ -23,9 +23,9 @@ An experiment takes what is played after it opened, recording on: one conversati
 
 By the person's words, or by a sentence copied from the page ("Run v1 on the 6 cases the original is already judged on, and judge them: gbench://…"): that one names recorded cases, so record nothing, go to 3.
 
-1. **Say first which recorded ones the version hasn't been tried on**, and propose those: "v1 ran on 1 of 7 cases; the original is judged on the 6 others". `gbench try v1 --cases all` sends only what is missing. Record more only when they are used up, or none shows the trouble you look for. Keep some for the final check.
+1. **Say first which recorded ones the version hasn't been tried on**, and propose those: "v1 ran on 1 of 7 cases; the original is judged on the 6 others". `gbench try v1 --cases all` sends only what is missing. Record more only when they are used up, or none shows the trouble you look for.
 2. **New ones recorded: the original runs on them first**, `gbench try original --cases all`, with its judging agent beside it.
-3. **Then each version still in the running, on the same ones.** One given up isn't run: say which you leave out, and why.
+3. **Then each version still in the running, on the same ones.** One given up isn't run: say which you leave out, and why. People played for the final check are left to it.
 
 ## An earlier recording
 
