@@ -27,7 +27,7 @@ When to open it is in SKILL.md (*The page*). Over SSH, in a container, or when o
 There is no switch: what runs decides.
 
 - **The bench is up**: every run on its attached servers is kept.
-- **An app runs with the hook** (`gbench record -- <its command>`, or exact capture on): its runs are kept, the bench up or not. It reads at its next start what it missed.
+- **An app runs with the hook** (`gbench record -- <its command>`, or exact capture on): its runs are kept, the bench up or not. It reads at its next start what it missed. Started with `gbench record`, it is shown as running before its first run; with exact capture alone, from its first call. A Node app's runs keep their steps: `gbench show <run> --state`.
 
 `gbench record` says what was recorded. A day's runs, or an hour's: `gbench show '@today'`, `'@2026-12-24T14:10..14:30'`.
 
