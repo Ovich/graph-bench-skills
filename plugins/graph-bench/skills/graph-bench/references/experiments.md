@@ -87,7 +87,7 @@ The version stays a commit in your folder. Taking it into their branch is theirs
 `try`, once the file has a rubric, and `finish <version> --confirm` are **two things launched in the same message, both in the background**:
 
 1. the line itself.
-2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.3.0 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
+2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.0 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
 
 Without it, the line waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed. **It answers that it can't launch agents**: [judging-without-it.md](judging-without-it.md).
 
@@ -95,6 +95,16 @@ Without it, the line waits for judges that never come. The line's answer wakes y
 - **Another line can start while one is at work**: the one before is left as it is, and its own line picks it up.
 - **The versions' servers stay up between lines**, two of them, 10 minutes at most. The next line starts them again and says so. `gbench finish` stops them.
 - Lost the thread: `gbench show`.
+
+## Several at once
+
+`gbench start <file>` ends the experiment that is open. **`gbench start <file> --beside`** leaves it going and opens this one apart: its own versions, servers and judges. Only the budget and the cases' runs are shared. Give each a branch of its own, and an idea that starts from the original again a side branch: an idea that failed then needs no undoing.
+
+With several open, `--exp 2` says which one a line is about. The lines gbench prints carry it already: copy them whole, the judging agent's too. A line that doesn't say is answered with the open ones and the line for each.
+
+**A step further down the graph**: improve the earlier step first, judged `at the final step` too. Only if the end is still not good enough, a second experiment on the later step, its `original:` the first one's version. Its cases are new runs of the app on that version: the ones recorded before hold what the old step gave it.
+
+**Two winners were never tried together.** One taken in: merge it into the other's branch and try that commit.
 
 ## After a round
 
