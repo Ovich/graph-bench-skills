@@ -98,9 +98,11 @@ Without it, the line waits for judges that never come. The line's answer wakes y
 
 ## Several at once
 
-`gbench start <file>` ends the experiment that is open. **`gbench start <file> --beside`** leaves it going and opens this one apart: its own versions, servers and judges. Only the budget and the cases' runs are shared. Each works in a worktree and a branch of its own.
+`gbench start <file>` ends the experiment that is open. **`gbench start <file> --beside`** leaves it going and opens this one apart: its own versions, servers and judges. Only the budget and the cases' runs are shared. Give each a branch of its own, and an idea that starts from the original again a side branch: an idea that failed then needs no undoing.
 
 With several open, `--exp 2` says which one a line is about. The lines gbench prints carry it already: copy them whole, the judging agent's too. A line that doesn't say is answered with the open ones and the line for each.
+
+**A step further down the graph**: improve the earlier step first, judged `at the final step` too. Only if the end is still not good enough, a second experiment on the later step, its `original:` the first one's version. Its cases are new runs of the app on that version: the ones recorded before hold what the old step gave it.
 
 **Two winners were never tried together.** One taken in: merge it into the other's branch and try that commit.
 
