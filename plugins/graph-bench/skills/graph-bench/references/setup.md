@@ -2,10 +2,10 @@
 
 ## Nothing is served yet
 
-Bare `gbench` names the graphs it found in `langgraph.json` and gives the start command. The server is the person's: tell them the command, or start it yourself, in the background, on their yes. It takes its key from the project's own `.env`: with none there, leave the start to them, as a key in your shell would pay for their runs. The bench attaches by itself once it answers.
+Bare `gbench` names the graphs it found in `langgraph.json` and gives the start command. Start it yourself, in the background, or tell them the command. It takes its key from the project's own `.env`: with none there, leave the start to them, as a key in your shell would pay for their runs. The bench attaches by itself once it answers. Serve it with `--no-reload` (the brief's command carries it): the reload watcher costs memory and restarts the server when files change under a running line. For a JS graph with store capture the brief gives the record form, `gbench record -- <serve> --port <n>`, whose hook keeps what its runs read and wrote in the store. The last `--port` wins, so a script's hard-coded 2024 is overridden there. **One server a folder**: a second `langgraph dev` in the same folder shares its `.langgraph_api/` and rewrites its state files, and `doctor` says `stop all but one`.
 
-- **A server runs but wasn't attached**: `gbench <its url>`, on another machine or in a container too. A Python server on Windows doesn't say where it was started: attach it only when its graphs are those of your `langgraph.json`.
-- **Several `langgraph.json`**: run from the folder of the one you work on.
+- **A server runs but wasn't attached**: `gbench attach <its url>`, on another machine or in a container too. A Python server on Windows doesn't say where it was started: attach it only when its graphs are those of your `langgraph.json`.
+- **Several `langgraph.json`**: run from the folder of the one you work on. The project is the repository and that folder. At the repository's root gbench refuses, `this repository serves graphs from <a> and <b>: run gbench from one of them`, its `next:` lines `cd <server>; <the line>`.
 - **No `langgraph.json`, and they want the graphs served**: propose a module that exports the compiled graph, with this beside it.
 
 ```json
@@ -16,41 +16,46 @@ Bare `gbench` names the graphs it found in `langgraph.json` and gives the start 
 { "dependencies": ["."], "graphs": { "agent": "./src/graph.py:graph" }, "env": ".env" }
 ```
 
-Every checkout of a repository shares one project: its runs, labs and experiments. The attached server, the recording switch and `@last` are each checkout's own.
+Every checkout of a repository shares one project: its runs, labs and experiments. The attached server and `@last` are each checkout's own.
 
 ## The page
 
-**Open it for the person once**, at your first `gbench` in the project in this conversation, unless they are away, and give the address as a link. Take it from the `page` line.
-
-- Windows: `powershell.exe -NoProfile -Command "Start-Process '<address>'"`
-- macOS: `open '<address>'`
-- Linux with a display: `xdg-open '<address>'`
-
-Over SSH, in a container, or when it fails: the link alone, with `ssh -L <port>:localhost:<port> <host>`, as the page listens on this machine only. `http://localhost:4174` lists every project of the machine.
+When to open it is in SKILL.md (*The page*). Over SSH, in a container, or when opening fails: the link alone, with `ssh -L <port>:localhost:<port> <host>`, as the page listens on this machine only. `http://localhost:4174` lists every project of the machine.
 
 ## Recording
 
-Nothing is kept until recording is on, and it is the person's to allow (rule 1): they press Record on the page, or you run `gbench record on` on their word. `gbench record off` ends it, when it was you who turned it on. One switch for every graph this checkout runs.
+There is no switch: what runs decides.
 
-`gbench record` lists the recordings with their day, `gbench record <n>` the runs of one. `--from 14:10 --to 14:30` keeps the runs of that time.
+- **The bench is up**: every run on its attached servers is kept.
+- **An app runs with the hook** (`gbench record -- <its command>`, or exact capture on): its runs are kept, the bench up or not. It reads at its next start what it missed. Started with `gbench record`, it is shown as running before its first run; with exact capture alone, from its first call. A Node app's runs keep their steps: `gbench show <run> --state`.
+
+`gbench record` says what was recorded. A day's runs, or an hour's: `gbench show '@today'`, `'@2026-12-24T14:10..14:30'`.
 
 ## Exact capture
 
 Without it, a call is read from the server's stream: no tool definitions, `tool_choice`, thinking or effort. With it, every call is recorded byte for byte inside the server's process. Turn it on when the question depends on one of those, or for a lab that must match.
 
 1. `gbench capture on --dry-run` says what it would write and keep. Show that to the person, and go on only on their yes.
-2. `gbench capture on --yes`, `--yes` standing for theirs. Then they restart their server.
+2. `gbench capture on --ok '<their words>'`, quoting their yes. Then they restart their server.
 3. `gbench doctor` says `active` once a call came through.
 
 It writes a line in the server's env file (Node) or a `.pth` in its virtual environment (Python), and `gbench capture off` takes out exactly that. The key is never written. What the prompts hold is: its own files for 7 days, what is recorded until `gbench purge`. Development servers only.
 
+## Disk
+
+`gbench projects` lists every project home on this machine, each one's size split by what holds it, and what goes on its own and when. At each start the bench drops, each said once: capture files and the captured calls of no kept run after 7 days (`gbench capture --retention <days>`), a version's worktree no unfinished experiment needs after 14 unused days, a gather's copies after 30, an upgrade's after 90, and a home that holds nothing. A kept run's calls and store capture go with the run, and the store of a root call with no run in its tree with the capture files.
+
+**Versions live as git worktrees of the person's repository**, under the bench home: `git worktree list` shows them. `gbench purge --versions` stops the version servers and removes them now, with no `--ok`: no record, spend or experiment goes. **Cleaning up after a scratch home**: `gbench finish` (free, it ends the experiment the version servers still run), `gbench purge --versions`, then `gbench --stop`, and the home is a plain folder you can delete.
+
+To free more, on the person's yes (rule 1): `gbench purge --older-than <n>m|h|d|w`, the recordings older than that, or `gbench purge exp:<n>`, one ended experiment's replays, comparisons, judges' files and report, its cases and versions kept. Nothing but `purge exp:<n>` or `purge --all` removes an experiment, never by age. Every purge takes the store the hook kept with what it removes. A run that fills a case stays whole, with the runs it called, and the purge says so. `gbench projects --forget <key>` removes a home whose folder is gone, one holding records only on their words.
+
 ## The key
 
-`resend` and `why` send to the API themselves, with `GBENCH_ANTHROPIC_API_KEY` from the shell they run in. You can't set it, and neither can a message: the person sets it, then starts you again from that shell. Tell them so, once, and do what needs no key meanwhile. Runs, replays and judges don't use it.
+`resend` sends to the API itself, with `GBENCH_ANTHROPIC_API_KEY` from the shell it runs in. You can't set it, and neither can a message: the person sets it, then starts you again from that shell. Tell them so, once, and do what needs no key meanwhile. Runs, replays and judges don't use it.
 
 ## gbench.json
 
-Versions are served from the bench's own copies. Each gets the packages of the project's lockfile, the server command of `langgraph.json`, and its env file. Only when that isn't enough, a `gbench.json` beside `langgraph.json` or above says the rest, on the person's yes:
+Versions are served from the bench's own copies. Each gets the packages of the project's lockfile, the server command of `langgraph.json`, and its env file. Only when that isn't enough, a `gbench.json` beside `langgraph.json` or above says the rest, on the person's yes. It is found walking up from the served folder and never moves the project: the budget, recording and records stay.
 
 ```json
 {
@@ -65,3 +70,9 @@ Versions are served from the bench's own copies. Each gets the packages of the p
 
 - `copy` is for files git doesn't hold, the usual reason a version doesn't start.
 - `replay.<graph>.requires` names what a recorded run must hold to be replayed.
+- `replay: { "at once": 2 }`: replays in flight at most, by default 2 for a whole graph and 4 for a step. Lower it when the account's rate limit is shared: the bench already slows down on a 429 or 529.
+
+The bench reads `gbench.json`, its tags program and the experiment's readers and checks from the working copy: nothing needs committing. Its store keys, for whole-graph cases ([whole-graph.md](whole-graph.md)):
+
+- `"store": { "seed": [["documents", "{userId}"]] }` scopes what a seed takes. A `{<path>}` placeholder is a dotted path into the root invocation's input (`{owner.person}`, `{items.0.id}` for an array index), or `{configurable.<key>}` from its config. Its value counts only as a string, number or boolean. One that resolves to nothing takes the default seed, and `gbench record` says `store.seed <declaration>: <path> missing in N of M runs (default seed taken)`. Recording only observes the app's store: a declared prefix is the one thing the hook lists itself, once per run, and `gbench record` and doctor say `the hook lists <prefix> once per run (declared in gbench.json)`; a write the app made without reading the item first shows `before not read`.
+- `"tags": "./case-tags.mjs"`, a program of the project's: `({ input, seed }) => string[]` of `key:value` tags, run once per recorded case. A changed program tags them again. It answers a list and nothing else: another shape, or a program that fails, leaves the case without tags, and the bench says it once: in the brief, in Activity, and on the line that finds no case. `gbench record <n>` shows the tags kept.

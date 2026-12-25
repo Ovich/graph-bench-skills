@@ -6,14 +6,14 @@ Every line of an answer carries an address you can give back to `gbench show`. S
 |---|---|
 | Which call wrote this sentence? | `gbench find "<the words>"`, in the newest recording. Another: `--in <n>`, from `gbench record` |
 | What happened in this run? | `gbench show <graph>/<run>`: its model and tool calls, in order |
-| What was this call given, what did it answer? | `gbench show <graph>/<run>/<call>`. Its answer alone: `:response`. Its system prompt: `:system` |
+| What was this call given, what did it answer? | `gbench show <graph>/<run>/<call>`. Its answer alone, its text or the tool calls it asked for: `:response`. Its system prompt: `:system` |
 | Where did this value come from? | `gbench show <graph>/<run> --find '<text>'`, then `--changed <path>` for every step that touched it |
-| What did this run change? | `gbench show <graph>/<run> --state` |
+| What did this run change? | `gbench show <graph>/<run> --state`. An app's run keeps no state: its calls' `:response` |
 | What differs from the call before? | `gbench show <graph>/<run>/<call> --context-diff`, or `--against run` |
 | What did the app receive? | `gbench show <graph>/<run> --client` |
 | What did it cost, and where? | `gbench show <graph>/<run> --cost` |
 | Why did the cache write instead of read? | `gbench show <graph>/<run> --cache` |
-| What did a whole conversation do? | `gbench show <graph>/thread:<id>` |
+| What did a whole thread do? | `gbench show <graph>/thread:<id>` |
 
 `gbench show --help` narrows each of them.
 
@@ -37,6 +37,6 @@ Each call says how it was seen:
 - `stream`: rebuilt from the server's stream. Tool definitions, `tool_choice`, thinking and effort are unknown.
 - `state`: a run another client started, read from what its thread keeps. No request, and in JS no model name, so no price.
 
-A run from before recording was on is gone: say so, and ask for recording on.
+A run made with neither the bench nor the hook is gone: say so, and run it again with one of them.
 
 In `--client`, `⚠ no state write` beside a change means that what the client was told is not in the state. It may be meant so: look before you call it a bug.

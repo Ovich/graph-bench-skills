@@ -1,10 +1,10 @@
 # When its answer didn't settle it
 
-- **`@graph-bench/… is not installed`, again and again.** npx keeps a copy that was installed before its other half was there. Delete the one folder under `_npx`, in the folder `npm config get cache` names, that holds `node_modules/graph-bench`, then the same line.
+- **`@graph-bench/… is not installed`, again and again.** npx keeps a copy that was installed before its other half was there. Delete the one folder under `_npx`, in the folder `npm config get cache` names, that holds `node_modules/graph-bench`, then the same line. Outside npx, the bench's own reason: `npm skipped optional dependencies? Reinstall without --no-optional / --omit=optional.`
 - **Exit 5, no server.** `gbench doctor --url <url>` says why: nothing there, not an Agent Server, the other of http and https, or a graph that failed to import. For that last one, read the server's own console: usually a file its loader can't load, two copies of LangGraph, or a `langgraph.json` outside the package that owns the graphs.
+- **A run fails `Anthropic API key not found`.** The bench says `the graph's server has no ANTHROPIC_API_KEY`, in the run's `hint:` and under that server in `doctor`. The person puts it in the project's `.env` (or that server's environment) and restarts the server. Never the key yourself (rule 4): tell them, and do what needs no run meanwhile.
 - **`v3 not ready: … its log: <path>`.** The line says what is missing, else the log does. A file git doesn't hold goes under `copy`, a package under `install` ([setup.md](setup.md), gbench.json).
-- **Exit 3 again and again.** The answer says what it waits for. For `start`, `try` and `finish` it is nearly always the judges: launch the judging agent again beside the line, if the last one ended. The same reason a second time is no accident: stop, and say it.
-- **A run was not kept.** Recording was off, or is off in this checkout: each has its own switch. In an app, the hook's variables were missing when it started.
+- **A run was not kept.** The bench was down, and the app ran without the hook: its variables were missing when it started.
 - **Over the budget.** The answer gives the line that raises it. It goes to the person, with what you would do with the money. Meanwhile, everything that only reads is free.
 - **The API refused.** A rate limit or an overload is tried again by itself. A replay the service failed isn't counted, and the same line sends it again. One that failed in the version's own code counts against that version.
 - **This project's bench runs a newer gbench.** It refuses this one. Something else on this machine uses it, so tell the person before any `gbench --stop`.
