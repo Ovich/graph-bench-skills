@@ -96,6 +96,14 @@ Without it, the line waits for judges that never come. The line's answer wakes y
 - **The versions' servers stay up between lines**, two of them, 10 minutes at most. The next line starts them again and says so. `gbench finish` stops them.
 - Lost the thread: `gbench show`.
 
+## Several at once
+
+`gbench start <file>` ends the experiment that is open. **`gbench start <file> --beside`** leaves it going and opens this one apart: its own versions, servers and judges. Only the budget and the cases' runs are shared. Each works in a worktree and a branch of its own.
+
+With several open, `--exp 2` says which one a line is about. The lines gbench prints carry it already: copy them whole, the judging agent's too. A line that doesn't say is answered with the open ones and the line for each.
+
+**Two winners were never tried together.** One taken in: merge it into the other's branch and try that commit.
+
 ## After a round
 
 Whenever a round's judging ends and you write to the person, these three, in this order:
