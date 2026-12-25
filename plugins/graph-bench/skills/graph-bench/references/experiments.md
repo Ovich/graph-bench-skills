@@ -47,7 +47,7 @@ A chosen case told in other words confirms nothing.
 | these, to work on | `--cases '<case>,<case>'` |
 | so many replays of each in all, 3 when not said | `--replays 10` |
 | against another version, whatever its result | `gbench try v4 --against v3` |
-| one replay, no judge: does it run at all? | `--only <case>` |
+| one replay, no judge: does it run at all? No version number yet: read it as `<commit>/<case>` | `--only <case>` |
 
 **A random fault shows with more replays, a fault tied to one kind of input only with more cases.** A rare one skips the one case: seen once in ten replays, 3 replays of one case miss it 7 times out of 10, and a perfect repair reads better on 8 cases 1 time in 7. Take 24 cases, or 8 at 10 replays, and a final check as large.
 
@@ -62,13 +62,13 @@ A chosen case told in other words confirms nothing.
 
 | The bench says | It means |
 |---|---|
-| **8 replays better, 1 worse** | under six cases: how the replays went, no more |
-| **better**, **worse** | beyond chance, on the cases it ran on |
+| **better**, **worse** | beyond chance, on the cases it ran on. Under six cases it says how little that is |
+| **same** | no replay went better or worse, or next to no change |
 | **can't tell** | common on 8. A reason for 8 more when the idea is worth it |
-| **no loss seen** | the best a `must not worsen` question can say |
+| **better in 3 of 3: refund-refused (kind)** | that case won every replay, on that criterion. A count: among ten cases one does by chance. Read the case; it is no reason to keep the version |
 | **earlier rubric** | judged before you changed it: `gbench try <version>` judges it on today's |
 
-- `gbench show v1 --diff` is the version read in one command: only the lines that differ, a case at a time, the replay it lost most. `gbench show v1/<case> --diff` has all its replays, `gbench show v1/<case>` what the judges chose and why.
+- **Start with the reasons**: `gbench show v1 --no`, why each yes or no criterion got a no, then `gbench show v1/<case>` on the case it lost most, what the judges chose and why. The line's `next:` names both. `gbench show v1 --diff` then has the lines that differ, a case at a time.
 - **Read the raw answers before you call a loss chance**, a case lost in one replay of three above all: that is how a bug hides.
 - **An empty output can pass every `must not worsen` question**: have a check that something is there.
 - **The numbers don't choose.** Keep the version you want, a worse one included, go on from it, and say which and why.
