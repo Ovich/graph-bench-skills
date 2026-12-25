@@ -5,7 +5,7 @@ A case is one input to the graph: a document, a ticket, a question, a series of 
 ```yaml
 cases:
   refund-refused: { shows: a refund the rules forbid }
-  long-document:  { shows: 40 pages, two languages }
+  long-document:  { shows: "40 pages, two languages" }
   empty-order:    { shows: nothing to work on }
 ```
 
@@ -18,7 +18,9 @@ cases:
 5. **From that time decide how many, and how many at once**, and say it in the chat before you go on. At 10 seconds each, all of them. At 4 minutes, three or four now and the others behind the work.
 6. **Name them**: `gbench case` lists the cases and the latest threads that no case names, with the runs of each. `gbench case refund-refused=support/r41 long-document=support/r44` fills them, all or none.
 
-The run you name is what is tested. The earlier runs of its thread are its history. A second run of the same thread is a second case. Once a version ran on a case, another run is another case, with a name of its own.
+The run you name is what is tested. The earlier runs of its thread are its history. A step that ran several times in it: the last one, and the answer says so. A second run of the same thread is a second case, though a verdict counts the two as one. Once a version ran on a case, another run is another case, with a name of its own.
+
+**A name is the graph's, not the experiment's**: one filled in an earlier experiment is filled here from the start, by the same run, and `gbench start` says since when. After a change that makes that run old, take a new name.
 
 ## The script that runs them
 
@@ -28,7 +30,7 @@ It lives in the project, beside the experiment's file, and grows with each fault
 - **Each case starts clean**: a thread of its own, and an account or a set of data of its own where the app keeps any. That is also what makes running several at once safe.
 - **Over means quiet.** Read the answer's stream to its end, with a time limit, then wait until nothing changes any more: work may go on after the answer.
 - **Two or three at once** to begin with. The provider's rate limit and the machine's memory stop you first.
-- **Write down which thread was which case.** `gbench case` shows the thread's first 8 characters.
+- **Give each case's thread its id yourself, and write down which was which.** `gbench case` shows its first 8 characters: match on that, never on the time.
 
 **Where the graph talks with someone**, their replies are fixed texts, or a model that answers from written facts.
 
