@@ -47,7 +47,7 @@ It writes a line in the server's env file (Node) or a `.pth` in its virtual envi
 
 **Versions live as git worktrees of the person's repository**, under the bench home: `git worktree list` shows them. `gbench purge --versions` stops the version servers and removes them now, with no `--ok`: no record, spend or experiment goes. **Cleaning up after a scratch home**: `gbench finish` (free, it ends the experiment the version servers still run), `gbench purge --versions`, then `gbench --stop`, and the home is a plain folder you can delete.
 
-To free more, on the person's yes (rule 1): `gbench purge --older-than <n>m|h|d|w`, the recordings older than that, or `gbench purge exp:<n>`, one ended experiment's replays, comparisons, judges' files and report, its cases and versions kept. Nothing but `purge exp:<n>` or `purge --all` removes an experiment, never by age. Every purge takes the store the hook kept with what it removes. A root call a kept case or another experiment's sample needs stays, and the purge says who needs it. `gbench projects --forget <key>` removes a home whose folder is gone, one holding records only on their words.
+To free more, on the person's yes (rule 1): `gbench purge --older-than <n>m|h|d|w`, the recordings older than that, or `gbench purge exp:<n>`, one ended experiment's replays, comparisons, judges' files and report, its cases and versions kept. Nothing but `purge exp:<n>` or `purge --all` removes an experiment, never by age. Every purge takes the store the hook kept with what it removes. A run that fills a case stays whole, with the runs it called, and the purge says so. `gbench projects --forget <key>` removes a home whose folder is gone, one holding records only on their words.
 
 ## The key
 

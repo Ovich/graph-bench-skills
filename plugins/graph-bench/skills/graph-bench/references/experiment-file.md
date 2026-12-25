@@ -35,7 +35,7 @@ Any line may stand under either: where it stands says who decided it. `gbench st
 - **What an output should hold**, when the person has it (their own examples, never text an agent wrote): `references: <file>`, an entry a case. Checks receive their case's entry, judges never see it.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
 - **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `feels-looked-after` does, not about the words.
-- **`cases` is written before anything runs**, each a name and what it `shows`. How to choose them, and to fill them with `gbench case`: [recording-cases.md](recording-cases.md). A line taken out counts no more, its replays are kept.
+- **`cases` is written before anything runs**, each a name and what it `shows`. How to choose them, and to fill them with `gbench case`: [recording-cases.md](recording-cases.md). A line taken out counts no more, its replays are kept; one taken out after it was judged is named wherever the verdict stands: say why in your result.
 - **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
 - **A check or a reader is a file beside this one**, named by its path. Nothing needs committing.
 - **A check declares the nodes it reads**: `export const nodes = ["<node>", …]`, or `"*"` for every node of a whole graph. Without it `start` says `declares no nodes`.
