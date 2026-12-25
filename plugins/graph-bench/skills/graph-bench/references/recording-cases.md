@@ -1,40 +1,51 @@
-# Playing the app for an experiment's cases
+# Making an experiment's cases
 
-An experiment takes what is played after it opened, recording on: one thread, one case. `gbench record` says what is there.
+A case is one input to the graph: a document, a ticket, a question, a series of messages. The experiment's file names each case, a run of yours fills it, and **nothing else ever becomes one**.
 
-**What is played becomes a case only where the app's model calls are kept.** Otherwise only what `gbench run` starts is one.
+```yaml
+cases:
+  refund-refused: { shows: a refund the rules forbid }
+  long-document:  { shows: 40 pages, two languages }
+  empty-order:    { shows: nothing to work on }
+```
 
-- **A Node app**: start it with `gbench record -- <its command>`, no yes needed. It ends with the shell that started it: give it a background one of its own.
-- **A Python app**: exact capture on, and that takes the person's yes ([setup.md](setup.md#exact-capture)). Ask before anyone plays.
+**No budget left? Ask for it before you run anything**: the first replay needs it.
 
-**No budget left? Ask for it now too**, before anyone plays: the first replay needs it.
+1. **Write the list first**, in the file, each with a name that says it (`second-late-parcel`, not `test-3`) and what it should show: the usual input, the hard ones, the one that goes wrong. Close to real use, and unlike each other. Six make a verdict possible, 8 may hold one loss, the final check needs others again. `gbench start <file>` shows the list on the page, each with no run yet.
+2. **Have the runs kept.** Runs on an attached server are. An app that calls its graphs itself: a Node app started with `gbench record -- <its command>`, in a background shell of its own, no yes needed. A Python app needs exact capture, which takes the person's yes ([setup.md](setup.md#exact-capture)).
+3. **Serve the code to measure.** Look first who else uses that server: another agent, the person's browser. Taken: serve your own, from your folder, on another port.
+4. **Run one case, timed**, and read its answer whole.
+5. **From that time decide how many, and how many at once**, and say it in the chat before you go on. At 10 seconds each, all of them. At 4 minutes, three or four now and the others behind the work.
+6. **Name them**: `gbench case` lists the cases and the latest threads that no case names, with the runs of each. `gbench case refund-refused=support/r41 long-document=support/r44` fills them, all or none.
 
-1. **`gbench start <file>`**, then `gbench record on`.
-2. **Restart the app on the code to measure.** Look first who else uses it: another agent, the person's own browser. Taken: serve your own, from your folder, on another port.
-3. **Play one person, timed**, and read the answer whole.
-4. **From that time, decide how many**: at 10 seconds each, as many as there are. At 4 minutes, three or four, and the others behind the work. Play what will be drawn, not all there is: playing costs too. **Say the plan in the chat before you go on**: how many people, how many at once, for how long.
-5. **When the time is up, no new one begins.** Those going finish, then `gbench record off`, or a version you try in the app becomes a case.
+The run you name is what is tested. The earlier runs of its thread are its history. A second run of the same thread is a second case. Once a version ran on a case, another run is another case, with a name of its own.
 
-**The people are written, varied and close to real use, by a script that lives in the project**: each its own situation, manner and trouble, with a name that says it (`angry-second-delay`, not `test-3`). The list is what lasts, and grows with each fault met. No script: writing one is the first thing to offer. Say in your result that the people were written.
+## The script that runs them
 
-**Who gets played, in the list's order.** The ones you choose are worked on, the others confirm: play enough of both. Six cases make a verdict possible, 8 may hold one loss, and the final check needs others again.
+It lives in the project, beside the experiment's file, and grows with each fault met. None there: write it. The bench never runs an app's inputs, as every app takes them its own way.
 
-## Asked for more cases
+- **Go in where the graph's input is made.** An app that loads, checks or stores something around the graph: through the app's own API, or a second run misses what the first one stored. The graph is the whole app: straight to its server, `gbench run` or the SDK. A browser only when the screen is what you test.
+- **Each case starts clean**: a thread of its own, and an account or a set of data of its own where the app keeps any. That is also what makes running several at once safe.
+- **Over means quiet.** Read the answer's stream to its end, with a time limit, then wait until nothing changes any more: work may go on after the answer.
+- **Two or three at once** to begin with. The provider's rate limit and the machine's memory stop you first.
+- **Write down which thread was which case.** `gbench case` shows the thread's first 8 characters.
 
-By the person's words, or by a sentence copied from the page ("Run v1 on the 6 cases the original is already judged on, and judge them: gbench://…"): that one names recorded cases, so record nothing, go to 3.
+**Where the graph talks with someone**, their replies are fixed texts, or a model that answers from written facts.
 
-1. **Say first which recorded ones the version hasn't been tried on**, and propose those: "v1 ran on 1 of 7 cases; the original is judged on the 6 others". `gbench try v1 --cases all` sends only what is missing. Record more only when they are used up, or none shows the trouble you look for.
-2. **New ones recorded: the original runs on them first**, `gbench try original --cases all`, with its judging agent beside it.
-3. **Then each version still in the running, on the same ones.** One given up isn't run: say which you leave out, and why. People played for the final check are left to it.
+- **Fixed**: free, and true to the facts. The reply can miss what was asked: read each thread before you name it.
+- **A model**: follows any question. It costs, and can make a fact up: read what it said against its facts before you name it.
 
-## An earlier recording
+Every version is replayed on the same recorded input, so both compare fairly. Say in your result that the inputs were written.
 
-Name it in the file, `cases: { from: recording:5 }`, or beside what is played, `from: [<graph>, recording:5]`. `gbench start` names the latest, and the commit it was played on. It will do when:
+## More cases
 
-- nothing before the step changed: `git diff <its commit>` says it. The step itself may have, as both sides run anew.
-- or the step comes so late in a thread that playing up to it takes too long.
+Asked by the person, or by a sentence copied from the page ("Run v1 on the 6 cases…", which names cases that have their run: go to 2):
 
-After a change to what a graph receives or stores, read one replayed case whole before you trust a count: a renamed field may be ignored without a word, on both sides. The answer says how many cases were played on another commit than the original's.
+1. **First those the version hasn't been tried on**: "v1 ran on 1 of 7". `gbench try v1 --cases all` sends only what is missing. Add lines to the list when they are used up, or when none shows the trouble you look for.
+2. **On new ones the original runs first**: `gbench try original --cases all`, with its judging agent beside it. Then each version still in the running. Say which you leave out, and why. Those kept for the final check are left to it.
 
-- Cases belong to one graph. When the step to improve and what the person looks at are in two, write a small graph that joins them, and record on it.
-- Every run of every graph is kept while recording is on, and takes disk.
+## A run recorded earlier
+
+It fills a case like any other, under a name. It will do when nothing before the step changed since (`git diff <its commit>`), or when the step comes so late that getting there again takes too long. After a change to what a graph receives or stores, read one replayed case whole before you trust a count: a renamed field may be ignored without a word, on both sides.
+
+Cases belong to one graph. When the step to improve and what the person looks at are in two, write a small graph that joins them, and run the cases on it.

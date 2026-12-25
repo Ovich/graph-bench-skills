@@ -9,7 +9,9 @@ person:                          # what they said, changed only when they say so
 agent:                           # yours; a line moves up when they decide it
   final: support/send_reply      # the step whose output they look at; here it only writes the state
   work_on: support/write_reply   # the step to improve
-  cases: { from: support }       # what is played from now on, as with no line; recording:5 takes an earlier one
+  cases:                         # the list; only a run put under a name here is a case
+    second-late-parcel: { shows: the customer already wrote once }
+    no-order-number: { shows: the reply must ask for it }
   better:
     says-when-it-arrives: Which reply tells the customer sooner when the order arrives?
   must not worsen:
@@ -27,13 +29,13 @@ agent:                           # yours; a line moves up when they decide it
 Any line may stand under either: where it stands says who decided it. `gbench start --help` has every line, and how to write a check, a reader and references. What it can't tell you:
 
 - **Find the questions in the outputs.** Read ten of the original's, not three (`gbench show original/<case>`), before a version's: note what is wrong with each, and ask about that.
-- **Names the person understands alone**, as they read them on the page without the question beside: three words at least, `outsider-understands-section` and not `clear`. The same for the runs you record: `gbench run … --label second-late-parcel`, never a date, a number or a piece of an id.
+- **Names the person understands alone**, as they read them on the page without the question beside: three words at least, `outsider-understands-section` and not `clear`. The same for the cases: `second-late-parcel`, never a date, a number or a piece of an id.
 - **One thing a question**, answered from the output alone: a judge knows nothing of your change. If it needs to see what the customer asked, a **reader**, a small program, shows it that.
 - **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade` where the degree matters. Few questions for judges, five at most, each a cost at every replay: the one that decides, the one your change could most plausibly break. As many checks as you like: they are free.
 - **What an output should hold**, when the person has it (their own examples, never text an agent wrote): `references: <file>`, an entry a case. Checks receive their case's entry, judges never see it.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
 - **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `feels-looked-after` does, not about the words.
-- **`tags: [<key>:<value>]`** under `cases`, for a whole graph: which runs may be drawn, when the change concerns one kind.
+- **`cases` is written before anything runs**, each a name and what it `shows`. How to choose them, and to fill them with `gbench case`: [recording-cases.md](recording-cases.md). A line taken out counts no more, its replays are kept.
 - **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
 - **A check or a reader is a file beside this one**, named by its path. Nothing needs committing.
 - **A check declares the nodes it reads**: `export const nodes = ["<node>", …]`, or `"*"` for every node of a whole graph. Without it `start` says `declares no nodes`.

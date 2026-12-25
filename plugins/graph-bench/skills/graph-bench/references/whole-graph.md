@@ -7,9 +7,9 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 ## Keeping cases
 
 - An app: recorded on Node as [app-projects.md](app-projects.md) says.
-- A served JS graph: its server started in record form ([setup.md](setup.md)), which turns recording on. Bare `gbench` finds and attaches it on any port. Stop it by ending that `gbench record` (Ctrl+C, or stopping its background shell): recording stays on until `gbench record off` ([setup.md](setup.md)). `store capture: on` in the brief or `doctor` means a server here loads the hook.
+- A served JS graph: its server started in record form ([setup.md](setup.md)). Bare `gbench` finds and attaches it on any port. Stop it by ending that `gbench record` (Ctrl+C, or stopping its background shell). `store capture: on` in the brief or `doctor` means a server here loads the hook.
 - `gbench record` also lists the cases recorded per served graph, tags and store sizes, and `gbench record <n>` each case's tags. One input on one seed is one case, whatever its thread: the newest is kept.
-- **A state the app hasn't reached**: `gbench run <graph> --input-file <input.json> --seed <file|run> --label <name>`. It runs on the bench's own hooked server of the original commit, on a private store seeded with the file or a kept run's seed, and keeps the run in the pool. It needs neither the person's server nor recording on, and leaves their project and store untouched. Its spend counts on the budget. With `--background` it answers at once, exit 3: `gbench record` then shows it, as a seeded run has no `wait`.
+- **A state the app hasn't reached**: `gbench run <graph> --input-file <input.json> --seed <file|run> --label <name>`. It runs on the bench's own hooked server of the original commit, on a private store seeded with the file or a kept run's seed, and keeps the run in the pool. It needs no server of the person's, and leaves their project and store untouched. Its spend counts on the budget. With `--background` it answers at once, exit 3: `gbench record` then shows it, as a seeded run has no `wait`.
 - The seed file is a JSON array of items, `"key": null` for a namespace taken empty:
 
 ```json
@@ -24,15 +24,16 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 
 ## The file
 
-`gbench start <graph> '<the goal>'` drafts `experiments/<graph>.yaml` ([experiment-file.md](experiment-file.md)) from that graph's recorded cases only, untracked, each value to write a `<fill: …>`. The goal you pass is your proposal, under `agent:` as `see`, until the person says it in their words under `person:`. Bare `gbench start` proposes the graph with the most recorded.
+`gbench start <graph> '<the goal>'` drafts `experiments/<graph>.yaml` ([experiment-file.md](experiment-file.md)) from that graph's recorded runs only, untracked, each value to write a `<fill: …>`. The goal you pass is your proposal, under `agent:` as `see`, until the person says it in their words under `person:`. Bare `gbench start` proposes the graph with the most recorded.
 
 ```yaml
   work_on: intake          # <graph> alone: the whole graph, its final state judged
-  cases: { from: intake }
+  cases:
+    second-upload: { shows: a document that replaces another }
   safe to replay: all
 ```
 
-- `cases`: `from:` takes the graph, or a list of `<graph>/<run>`, a label naming a run. `tags: [<key>:<value>]` says which runs may be drawn. Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
+- `cases`: each a name and what it shows, filled by `gbench case` ([recording-cases.md](recording-cases.md)). Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
 - **`safe to replay: all` is a claim**: every step runs again, and only the store is private. A mail, an API write or a database outside the store goes out at every replay. The draft names what the recorded runs reached outside (`its recorded runs reached outside: <host>`): stub it first ([project-ready.md](project-ready.md), check 8).
 - `gbench start` says what is recorded and can't be replayed, and why.
 - A check of a whole graph declares `export const nodes = "*"` ([experiment-file.md](experiment-file.md)).

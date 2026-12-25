@@ -2,7 +2,7 @@
 
 **A run is for real.** Every step runs, and one that sends an email, charges a card or writes to a database does so. Read the steps before you run a graph you don't know. Where one does, the person's yes names it, or the run stops before it: `--interrupt-before <step>`.
 
-And it is kept only while recording is on ([setup.md](setup.md)): with it off the run is paid, and lost.
+It is kept, as every run on an attached server.
 
 1. `gbench show <graph> --input-example` gives a first input: a kept run's, else a skeleton to fill, each required field typed.
 2. `gbench run <graph> --input-file <path>`, or `--input -` for stdin. It waits up to 90 s.

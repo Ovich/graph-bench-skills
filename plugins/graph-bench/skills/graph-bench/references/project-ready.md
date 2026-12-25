@@ -54,11 +54,11 @@ Search the modules `langgraph.json` names and what they import. Links are Python
 **7. Stored data whose shape changes** · advice
 - Find: migrations that change stored shapes.
 - Hurts: cases recorded before replay against code expecting the new shape.
-- Fix: play the app again after each such change ([recording-cases.md](recording-cases.md)).
+- Fix: run the cases again after each such change ([recording-cases.md](recording-cases.md)).
 
 **8. A real effect with no stub** · blocks
 - Find: `rg -n "nodemailer|sendgrid|smtplib|stripe|twilio|slack|webhook|INSERT|UPDATE"`.
-- Hurts: recording runs it for real, and replays run the steps under `safe to replay` again, a whole graph's every step.
+- Hurts: running a case does it for real, and replays run the steps under `safe to replay` again, a whole graph's every step.
 - Fix: the step writes the effect as an item of an outbox namespace in the store, and a worker outside the graph performs it. With store capture (check 11) a replay's store is private, so nothing goes out, and a whole graph's judges read the intended effect among the store's changes. A step case's replays read an empty store, and their judges the step's output alone. Without store capture, Python included, the replay writes the store its server is configured with: the real one when that is their database. Where that can't be done: the effect in its own last node, behind an adapter stubbed when `configurable.gbench.replay` is set, keyed for idempotency. [Fault tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
 
 **9. What the import needs** · blocks

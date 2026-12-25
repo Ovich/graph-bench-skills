@@ -37,6 +37,6 @@ Each call says how it was seen:
 - `stream`: rebuilt from the server's stream. Tool definitions, `tool_choice`, thinking and effort are unknown.
 - `state`: a run another client started, read from what its thread keeps. No request, and in JS no model name, so no price.
 
-A run from before recording was on is gone: say so, and ask for recording on.
+A run made with neither the bench nor the hook is gone: say so, and run it again with one of them.
 
 In `--client`, `⚠ no state write` beside a change means that what the client was told is not in the state. It may be meant so: look before you call it a bug.

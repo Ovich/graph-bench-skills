@@ -16,7 +16,7 @@ Bare `gbench` names the graphs it found in `langgraph.json` and gives the start 
 { "dependencies": ["."], "graphs": { "agent": "./src/graph.py:graph" }, "env": ".env" }
 ```
 
-Every checkout of a repository shares one project: its runs, labs and experiments. The attached server and `@last` are each checkout's own. The recording switch is the project's, for every checkout.
+Every checkout of a repository shares one project: its runs, labs and experiments. The attached server and `@last` are each checkout's own.
 
 ## The page
 
@@ -24,9 +24,12 @@ When to open it is in SKILL.md (*The page*). Over SSH, in a container, or when o
 
 ## Recording
 
-Nothing is kept until recording is on: `gbench record on`, or Record on the page. `gbench record off` ends it, when it was you who turned it on. One switch for the whole project, every checkout. An app started by `gbench record -- <cmd>` doesn't end it: recording stays on after the app ends, however it ended (`app exited with code 3 · recording on until gbench record off`). `gbench record`, the brief and `doctor` say it: `recording on for <project> (all its checkouts) (rec 3, since 13:30:05) (no hooked app running)`, the last part gone while a hooked app writes.
+There is no switch: what runs decides.
 
-`gbench record` lists the recordings with their day, `gbench record <n>` the runs of one. `--from 14:10 --to 14:30` lists only the runs active then.
+- **The bench is up**: every run on its attached servers is kept.
+- **An app runs with the hook** (`gbench record -- <its command>`, or exact capture on): its runs are kept, the bench up or not. It reads at its next start what it missed.
+
+`gbench record` says what was recorded. A day's runs, or an hour's: `gbench show '@today'`, `'@2026-12-24T14:10..14:30'`.
 
 ## Exact capture
 

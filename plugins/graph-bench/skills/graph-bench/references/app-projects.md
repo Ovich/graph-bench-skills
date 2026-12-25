@@ -8,7 +8,7 @@ No `langgraph.json`, and an API, a worker or a script invokes the compiled graph
 
 1. `gbench capture on --dry-run`, from the app's folder, says what the hook would write and keep. Show that to the person.
 2. On their yes, `gbench capture on --ok '<their words>'`. **Node**: it prints the line that starts the app with the hook, and writes nothing. **Python**: it writes a `.pth` in the app's virtual environment, and prints the variable to start with. Bun can't be captured yet.
-3. `gbench record on`, the app restarted with that line, then used as usual. What was called before is gone.
+3. The app restarted with that line, then used as usual. From there every run is kept, the bench up or not. What was called before is gone.
 
 Unnamed graphs show under `app`. `{ metadata: { graph_id: "<name>" } }` in the invoke's config names one: that is their code, so propose it.
 

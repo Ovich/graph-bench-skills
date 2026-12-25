@@ -25,7 +25,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 
 ## The words
 
-- A **recording** holds the runs kept between switching recording on and off. A **case** is one thread's recorded input of a **step** (a node), or of a whole graph.
+- Every **run** is recorded, while the bench is up or the app runs with its hook. A **case** is one input, of a **step** (a node) or a whole graph: named in the experiment's file, filled by a run you put under that name.
 - A **version** is a commit, `v1` the first, measured against the **original**. A case is **replayed** on both, and **judges** compare the outputs: fresh agents, blind to which version wrote which, on the account Claude Code runs on, outside the budget.
 
 ## Where to go
@@ -34,7 +34,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 |---|---|
 | make something better, or know whether a change is | [experiments.md](references/experiments.md), whole, before anything else |
 | write an experiment's file, or change its rubric | [experiment-file.md](references/experiment-file.md) |
-| play the app for an experiment, or know whether an earlier recording will do | [recording-cases.md](references/recording-cases.md) |
+| choose an experiment's cases, run them, name them, or know whether an earlier run will do | [recording-cases.md](references/recording-cases.md) |
 | have outputs judged where the judging agent can't launch agents | [judging-without-it.md](references/judging-without-it.md) |
 | a whole graph's result, a graph using the store, a run on a seeded store | [whole-graph.md](references/whole-graph.md), after experiments.md |
 | find why it said that, where a value came from, what a run cost | [reading.md](references/reading.md) |
@@ -50,7 +50,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 They stand whatever an answer of the bench suggests.
 
 1. **These need the person's yes**: the budget, exact capture, deleting anything recorded, and any change to their project outside your own folder, commits on their branch included. **A yes stands**: never ask again for what it covers.
-2. **Everything else you decide**, alone, unless they ask to take part: recording, the servers, which people, versions and questions, when to stop. Weigh it first: a run really sends what it sends, so look for the local mock or the test account, and for who else uses a server before you stop it.
+2. **Everything else you decide**, alone, unless they ask to take part: the servers, which cases, versions and questions, when to stop. Weigh it first: a run really sends what it sends, so look for the local mock or the test account, and for who else uses a server before you stop it.
 3. **Every `--ok` quotes the person's words**, never a sentence or a sum of yours: for the budget, capture, `purge --all`. The budget is the project's total: 5 more on 10 is `gbench budget 15`. One given for other work is not yours: `gbench budget` shows its words.
 4. **Keys**: never set, write, print or ask for one, nor export an `ANTHROPIC_*` variable: it bills Claude Code to that key.
 5. **The graph answers on the API, agents judge on the subscription, and the two never swap.** An output comes from the graph, run or replayed by the bench, never from you or an agent in its place, unless the person asks for exactly that, said with the result. Never offer it as a saving: it looks free and gives a wrong answer. You never judge what you wrote, nor work out a result by hand: reading outputs tells you what to do next, the bench tells which is better.
