@@ -18,7 +18,7 @@ cases:
 5. **From that time decide how many, and how many at once**, and say it in the chat before you go on. At 10 seconds each, all of them. At 4 minutes, three or four now and the others behind the work.
 6. **Name them**: `gbench case` lists the cases and the latest threads that no case names, with the runs of each. `gbench case refund-refused=support/r41 long-document=support/r44` fills them, all or none.
 
-The run you name is what is tested. The earlier runs of its thread are its history. A step that ran several times in it: the last one, and the answer says so. A second run of the same thread is a second case, though a verdict counts the two as one. Once a version ran on a case, another run is another case, with a name of its own.
+The run you name is what is tested. **A step's case** starts from the state recorded before it, the thread's earlier runs included; a step that ran several times in the run: the last one, and the answer says so. **A whole graph's case** is the input it was given and the store it read: what earlier runs left in the thread is in it only when the app gives it in the input, or when `gbench case` says it is. A second run of the same thread is a second case, though a verdict counts the two as one. Once a version ran on a case, another run is another case, with a name of its own.
 
 **A name is the graph's, not the experiment's**: one filled in an earlier experiment is filled here from the start, by the same run, and `gbench start` says since when. After a change that makes that run old, take a new name.
 
