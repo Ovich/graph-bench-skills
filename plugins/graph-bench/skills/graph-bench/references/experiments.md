@@ -73,7 +73,7 @@ A rubric written before any answer was judged is a first guess. Once the second 
    - it reads the same on every pair: it can't tell versions apart. Take it out, unless it guards against a harm
    - a fault you saw that no question caught: add one
 4. **Show the person** two or three of those pairs, what the judges said, and what you would change. Taking a guard out, or changing the question that decides, is theirs to accept. Left to work alone, change it and tell them, with the result under the old questions and under the new.
-5. **Judge again, at the least, the last version, or the one running, and those it depends on**: the version it is judged against, and so on back to the original. `gbench try <version>` for each: their replays are kept, nothing is sent again. The others keep their result, marked `earlier rubric`, until you need them.
+5. **Pick which versions to judge again, never all of them.** At the least the last one, or the one running, and those it depends on: the version it is judged against, and so on back to the original. Add another only if you may still go on from it. `gbench try <version>` for each: its replays are kept, nothing is sent again. The rest keep their result, marked `earlier rubric`.
 
 Nothing to change is a good answer: say so in one line, with the pairs you read. From then on the question that decides is frozen: [Changing the rubric](experiment-file.md#changing-the-rubric).
 
