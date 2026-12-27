@@ -39,6 +39,8 @@ A chosen case told in other words confirms nothing.
 
    Each stop is the person's to decide if they take part. Left to work alone, you decide by this same rule. The budget is the limit: when it stops you, say what is left.
 
+**They say wait, doubt the change, or have another idea while a version runs: stop it first, then talk.** `gbench try v3 --stop`: nothing more is sent or paid for, and it counts in nothing, as if never tried. The experiment and the original's replays stay. What you then agree on, committed, starts at 0 replays. One already judged keeps its result.
+
 **One or two cases are never a result, good or bad.** A version read 0 better, 2 worse on its two picked cases, and 3 better, 0 worse on the six after.
 
 | Say | With |
