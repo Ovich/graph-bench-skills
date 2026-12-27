@@ -15,7 +15,7 @@ cases:
 2. **Have the runs kept.** Runs on an attached server are. An app that calls its graphs itself: a Node app started with `gbench record -- <its command>`, in a background shell of its own, no yes needed. A Python app needs exact capture, which takes the person's yes ([setup.md](setup.md#exact-capture)).
 3. **Serve the code to measure.** Look first who else uses that server: another agent, the person's browser. Taken: serve your own, from your folder, on another port.
 4. **Run one case, timed**, and read its answer whole.
-5. **From that time decide how many, and how many at once**, and say it in the chat before you go on. At 10 seconds each, all of them. At 4 minutes, three or four now and the others behind the work.
+5. **From that time decide how many, and how many at once**, and say it in the chat before you go on. At 4 minutes each, a few now and the others behind the work.
 6. **Name them**: `gbench case` lists the cases and the latest threads that no case names, with the runs of each and the first words each was given: read those before you name one. `gbench case refund-refused=support/r41 long-document=support/r44` fills them, all or none.
 
 The run you name is what is tested. **A step's case** starts from the state recorded before it, the thread's earlier runs included; a step that ran several times in the run: the last one, and the answer says so. **A whole graph's case** is the input it was given, the store it read, and what the thread's earlier runs left in its state. Where that state isn't recorded (an app calling its graph itself), `gbench case` says so: the replay then knows only what the input holds, so choose a thread's first run, or have the app give the history in the input. A run given a key, or text in a field named like one (`apiKey`, `password`), is no case: the hook takes it out, and the refusal names the field. Have the app give keys outside the input and the state. A second run of the same thread is a second case, though a verdict counts the two as one. Two threads given the very same input are not seen as one: name only one of them. Once a version ran on a case, another run is another case, with a name of its own.
@@ -29,7 +29,7 @@ It lives in the project, beside the experiment's file, and grows with each fault
 - **Go in where the graph's input is made.** An app that loads, checks or stores something around the graph: through the app's own API, or a second run misses what the first one stored. The graph is the whole app: straight to its server, `gbench run` or the SDK. A browser only when the screen is what you test.
 - **Each case starts clean**: a thread of its own, and an account or a set of data of its own where the app keeps any. That is also what makes running several at once safe.
 - **Over means quiet.** Read the answer's stream to its end, with a time limit, then wait until nothing changes any more: work may go on after the answer.
-- **Two or three at once** to begin with. The provider's rate limit and the machine's memory stop you first.
+- **Two or three at once**, one where the graph makes many calls in parallel. The provider's rate limit sees the runs at once times the calls each makes in parallel, and it stops you first, or the machine's memory does.
 - **Give each case's thread its id yourself, and write down which was which.** `gbench case` shows how it begins, and `--json` the whole of it: match on that, never on the time.
 
 **Where the graph talks with someone**, their replies are fixed texts, or a model that answers from written facts.
