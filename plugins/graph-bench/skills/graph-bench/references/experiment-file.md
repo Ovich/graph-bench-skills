@@ -46,9 +46,9 @@ Any line may stand under either: where it stands says who decided it. `gbench st
 
 Edit the file, then `gbench try <version>`: it is judged on the rubric of now, on the replays kept, nothing sent again. The other versions keep their result, marked `earlier rubric`, until you try them again. A reader or a check changed is a changed question too. Nothing catches a question bent to fit a version:
 
-- **The one that decides is frozen** once a version is read. A guard may be added, for a fault read in any output.
-- **None changes because a version lost on it.** Only for a fault you can show: it rewards length, it asks two things.
-- `must not worsen` is tightened or added to, never loosened.
+- **One planned review, at v2 or v3**, where any question may be reworded, added or taken out: [Step back on the rubric](experiments.md#step-back-on-the-rubric-at-v2-or-v3).
+- **After it, the one that decides is frozen.** A guard may be added, for a fault read in any output; none is loosened.
+- **At no time does one change because a version lost on it.** Only for a fault you can show on a pair: it rewards length, it asks two things.
 
 **A question whose reader or check finds nothing in all of one side gets no verdict**: the outputs changed shape. Have the reader read both.
 

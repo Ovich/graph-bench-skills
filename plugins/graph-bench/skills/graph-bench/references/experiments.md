@@ -60,6 +60,23 @@ A chosen case told in other words confirms nothing.
 - **A change of what comes in** goes into the app first, alone, and the cases are run again: a replay gives the step what was recorded.
 - **A change of what goes out**: one reader reads both shapes. `--only` on one case, both texts read by you, before the first wave. Never a stop for the person: replays are judged straight away, and the person looks at the result.
 
+## Step back on the rubric, at v2 or v3
+
+A rubric written before any answer was judged is a first guess. Once the second version is judged on its first wave, the third at the latest, **stop making versions and check the questions**, once in every experiment:
+
+1. **Read five or six pairs**, both outputs whole, and choose yourself before you look at what the judges chose: those where judges disagree, a clear win, a clear loss, one read the same.
+2. **Then their reasons**, `gbench show v2/<case>` and `gbench show v2 --no`. Do they speak of what the person cares about?
+3. **Say what each question is worth**:
+   - the reasons reward length, wording or something harmless: word it again, with what counts and what doesn't
+   - you and the judges choose apart, or they contradict each other: it asks two things, or a rule is missing
+   - two give the same reasons: one goes
+   - it reads the same on every pair: it can't tell versions apart. Take it out, unless it guards against a harm
+   - a fault you saw that no question caught: add one
+4. **Show the person** two or three of those pairs, what the judges said, and what you would change. Taking a guard out, or changing the question that decides, is theirs to accept. Left to work alone, change it and tell them, with the result under the old questions and under the new.
+5. **Judge again** the original and every version still in the running: `gbench try original`, then `gbench try <version>`. Their replays are kept, nothing is sent again.
+
+Nothing to change is a good answer: say so in one line, with the pairs you read. From then on the question that decides is frozen: [Changing the rubric](experiment-file.md#changing-the-rubric).
+
 ## Reading a result
 
 | The bench says | It means |
