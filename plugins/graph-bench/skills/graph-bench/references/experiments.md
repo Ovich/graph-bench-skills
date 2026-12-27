@@ -12,11 +12,11 @@ It runs the whole graph for real: a step that sends an email sends it. Read ever
 
 ## Open it, then fill its cases
 
-1. **Find what goes wrong.** Read some outputs (`gbench show <graph>/<run>/<call>:response`), and what the person looks at in the end: a better step whose output never gets there is the costliest mistake there is. `gbench show` lists what was tried before.
+1. **Find what goes wrong.** Read some outputs (`gbench show <graph>/<run>/<call>:response`), and what the person looks at in the end: a better step whose output never gets there is the costliest mistake there is. Read what the next step does with it too: one that rewrites every line throws polish away. **Find which step or call first shows the fault** ([reading.md](reading.md)). If it is code, no prompt will change it: the code fix is a version like any other. `gbench show` lists what was tried before.
 2. **Write the file**, the list of its cases first: `gbench start <graph> '<the goal>'` drafts it, [experiment-file.md](experiment-file.md) says how to fill it. No rubric yet is fine: replays run, nothing is judged.
 3. **`gbench start <file>`** opens it, measured from today's commit. It sends nothing. The page shows the list, each case with no run yet: the person can say what is missing.
 4. **Run the cases, then name them**: [recording-cases.md](recording-cases.md). One first, timed. A run recorded earlier may do.
-5. **Read the original's answers before any change**: `gbench try original --cases all`, then `gbench show original/<case>`. Write the questions from them, and freeze the one that decides. Open the file again only once that line is over: `gbench start` can end it early. With questions in it, `try original` has its judging agent beside it. From the sixth case it is judged against itself too: how far chance alone moves it, and how often each yes or no question holds.
+5. **Read the original's answers before any change**: `gbench try original --cases all`, then `gbench show original/<case>`. Write the questions from them, and freeze the one that decides. Open the file again only once that line is over: `gbench start` can end it early. With questions in it, `try original` has its judging agent beside it. It is judged against itself too, from the first case with two replays: how far chance alone moves it, and how often each yes or no question holds.
 
 Whose fix is it? Checking a commit they made: `original:` in the file is the commit before it, and their commit is the version.
 
