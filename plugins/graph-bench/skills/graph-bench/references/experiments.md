@@ -39,7 +39,7 @@ A chosen case told in other words confirms nothing.
 
    Each stop is the person's to decide if they take part. Left to work alone, you decide by this same rule. The budget is the limit: when it stops you, say what is left.
 
-**They say wait, doubt the change, or have another idea while a version runs: stop it first, then talk.** `gbench try v3 --stop`: nothing more is sent or paid for, and it counts in nothing, as if never tried. The experiment and the original's replays stay. What you then agree on, committed, starts at 0 replays. One already judged keeps its result.
+**They say wait, doubt the change, or have another idea while a version runs: stop it first, then talk.** `gbench try v3 --stop`: nothing more is sent or paid for, and it counts in nothing, crossed out in their list under its own number. The experiment and the original's replays stay. What you then agree on, committed, is the next version, from 0 replays. One already judged keeps its result.
 
 **One or two cases are never a result, good or bad.** A version read 0 better, 2 worse on its two picked cases, and 3 better, 0 worse on the six after.
 
@@ -62,15 +62,17 @@ A chosen case told in other words confirms nothing.
 
 ## Step back on the rubric, at v2 or v3
 
-A rubric written before any answer was judged is a first guess. Once the second version is judged on its first wave, the third at the latest, **stop making versions and check the questions**, once in every experiment:
+A rubric written before any answer was judged is a first guess. Once the second version is judged on its first wave, the third at the latest, **stop making versions and check the questions**, in every experiment. The bench says so once. Do it again when the same reason comes back in most replays of a case, or when a version makes a kind of output the questions were not written for:
 
-1. **Read five or six pairs**, both outputs whole, and choose yourself before you look at what the judges chose: those where judges disagree, a clear win, a clear loss, one read the same.
+1. **Read five or six pairs**, both outputs whole, and choose yourself before you look at what the judges chose: those where judges disagree, a clear win, a clear loss, the lowest grades, one read the same.
 2. **Then their reasons**, `gbench show v2/<case>` and `gbench show v2 --no`. Do they speak of what the person cares about?
 3. **Say what each question is worth**:
    - the reasons reward length, wording or something harmless: word it again, with what counts and what doesn't
    - you and the judges choose apart, or they contradict each other: it asks two things, or a rule is missing
    - two give the same reasons: one goes
    - it reads the same on every pair: it can't tell versions apart. Take it out, unless it guards against a harm
+   - the original has nothing of what it asks about: beating it there means nothing. Compare with the first version that has it, `--against`
+   - the fault they name comes from another step, or the input supports what they call wrong: say so in the question
    - a fault you saw that no question caught: add one
 4. **Show the person** two or three of those pairs, what the judges said, and what you would change. Taking a guard out, or changing the question that decides, is theirs to accept. Left to work alone, change it and tell them, with the result under the old questions and under the new.
 5. **Pick which versions to judge again, never all of them.** At the least the last one, or the one running, and those it depends on: the version it is judged against, and so on back to the original. Add another only if you may still go on from it. `gbench try <version>` for each: its replays are kept, nothing is sent again. The rest keep their result, marked `earlier rubric`.
