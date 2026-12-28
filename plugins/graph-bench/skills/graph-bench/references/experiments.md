@@ -90,6 +90,7 @@ Nothing to change is a good answer: say so in one line, with the pairs you read.
 | **earlier rubric** | judged before you changed it: `gbench try <version>` judges it on today's |
 
 - **Start with the reasons**: `gbench show v1 --no`, why each yes or no criterion got a no, then `gbench show v1/<case>` on the case it lost most, what the judges chose and why. The line's `next:` names both. `gbench show v1 --diff` then has the lines that differ, a case at a time.
+- **Read what each call was sent before you decide the next version**: `gbench show v1/<case>` opens with it (`Sent: original vs v1`), the changed lines only. A change you did not write is often an earlier call's new answer: it is marked `from call <n>`.
 - **Read the raw answers before you call a loss chance**, a case lost in one replay of three above all: that is how a bug hides.
 - **An empty output can pass every `must not worsen` question**: have a check that something is there.
 - **The numbers don't choose.** Keep the version you want, a worse one included, go on from it, and say which and why.
@@ -108,7 +109,7 @@ The version stays a commit in your folder. Taking it into their branch is theirs
 `try`, once the file has a rubric, and `finish <version> --confirm` are **two things launched in the same message, both in the background**:
 
 1. the line itself.
-2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.4 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
+2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.5 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
 
 Without it, the line waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed. **It answers that it can't launch agents**: [judging-without-it.md](judging-without-it.md).
 
