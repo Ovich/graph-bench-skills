@@ -39,6 +39,8 @@ A chosen case told in other words confirms nothing.
 
    Each stop is the person's to decide if they take part. Left to work alone, you decide by this same rule. The budget is the limit: when it stops you, say what is left.
 
+**They say wait, doubt the change, or have another idea while a version runs: stop it first, then talk.** `gbench try v3 --stop`: nothing more is sent or paid for, and it counts in nothing, crossed out in their list under its own number. The experiment and the original's replays stay. What you then agree on, committed, is the next version, from 0 replays. One already judged keeps its result.
+
 **One or two cases are never a result, good or bad.** A version read 0 better, 2 worse on its two picked cases, and 3 better, 0 worse on the six after.
 
 | Say | With |
@@ -57,6 +59,25 @@ A chosen case told in other words confirms nothing.
 
 - **A change of what comes in** goes into the app first, alone, and the cases are run again: a replay gives the step what was recorded.
 - **A change of what goes out**: one reader reads both shapes. `--only` on one case, both texts read by you, before the first wave. Never a stop for the person: replays are judged straight away, and the person looks at the result.
+
+## Step back on the rubric, at v2 or v3
+
+A rubric written before any answer was judged is a first guess. Once the second version is judged on its first wave, the third at the latest, **stop making versions and check the questions**, in every experiment. The bench says so once. Do it again when the same reason comes back in most replays of a case, or when a version makes a kind of output the questions were not written for:
+
+1. **Read five or six pairs**, both outputs whole, and choose yourself before you look at what the judges chose: those where judges disagree, a clear win, a clear loss, the lowest grades, one read the same.
+2. **Then their reasons**, `gbench show v2/<case>` and `gbench show v2 --no`. Do they speak of what the person cares about?
+3. **Say what each question is worth**:
+   - the reasons reward length, wording or something harmless: word it again, with what counts and what doesn't
+   - you and the judges choose apart, or they contradict each other: it asks two things, or a rule is missing
+   - two give the same reasons: one goes
+   - it reads the same on every pair: it can't tell versions apart. Take it out, unless it guards against a harm
+   - the original has nothing of what it asks about: beating it there means nothing. Compare with the first version that has it, `--against`
+   - the fault they name comes from another step, or the input supports what they call wrong: say so in the question
+   - a fault you saw that no question caught: add one
+4. **Show the person** two or three of those pairs, what the judges said, and what you would change. Taking a guard out, or changing the question that decides, is theirs to accept. Left to work alone, change it and tell them, with the result under the old questions and under the new.
+5. **Pick which versions to judge again, never all of them.** At the least the last one, or the one running, and those it depends on: the version it is judged against, and so on back to the original. Add another only if you may still go on from it. `gbench try <version>` for each: its replays are kept, nothing is sent again. The rest keep their result, marked `earlier rubric`.
+
+Nothing to change is a good answer: say so in one line, with the pairs you read. From then on the question that decides is frozen: [Changing the rubric](experiment-file.md#changing-the-rubric).
 
 ## Reading a result
 
@@ -87,12 +108,12 @@ The version stays a commit in your folder. Taking it into their branch is theirs
 `try`, once the file has a rubric, and `finish <version> --confirm` are **two things launched in the same message, both in the background**:
 
 1. the line itself.
-2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.2 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
+2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.3 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
 
 Without it, the line waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed. **It answers that it can't launch agents**: [judging-without-it.md](judging-without-it.md).
 
 - **A line holds `--wait <minutes>`**, 8 when not given, then exit 3 and the work goes on. The same line joins it.
-- **Another line can start while one is at work**: the one before is left as it is, and its own line picks it up.
+- **Another line stops the one at work**: nothing more of it is sent. Tell the person: no judge asked of it yet, its version stands crossed out in the list, with what it had. Its own line goes on with it.
 - **The versions' servers stay up between lines**, two of them, 10 minutes at most. The next line starts them again and says so. `gbench finish` stops them.
 - Lost the thread: `gbench show`.
 
