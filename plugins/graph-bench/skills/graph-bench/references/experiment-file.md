@@ -13,9 +13,9 @@ agent:                           # yours; a line moves up when they decide it
     second-late-parcel: { shows: the customer already wrote once }
     no-order-number: { shows: the reply must ask for it }
   better:
-    says-when-it-arrives: Which reply tells the customer sooner when the order arrives?
+    customer-would-rather-get: You wrote to the shop, and one of these comes back. Which would you rather receive?
   must not worsen:
-    feels-looked-after: "Which reply, if it were yours, would make you feel looked after?"
+    says-when-it-arrives: { yes or no: Does it say when the order arrives? }
     promises-only-true: { yes or no: Does it promise only what the shop can keep? }
     stays-10-to-45-words: { check: words 10-45 }
     day-comes-first: { check: ./checks/day-first.mjs }
@@ -28,19 +28,35 @@ agent:                           # yours; a line moves up when they decide it
 
 Any line may stand under either: where it stands says who decided it. `gbench start --help` has every line, and how to write a check, a reader and references. What it can't tell you:
 
-- **Find the questions in the outputs.** Read ten of the original's, not three (`gbench show original/<case>`), before a version's: note what is wrong with each, and ask about that.
+- **What to ask, what the judge is shown, how grades are worded**: [Questions a judge can be trusted with](#questions-a-judge-can-be-trusted-with), before you write one.
 - **Names the person understands alone**, as they read them on the page without the question beside: three words at least, `outsider-understands-section` and not `clear`. The same for the cases: `second-late-parcel`, never a date, a number or a piece of an id.
-- **One thing a question**, answered from the output alone: a judge knows nothing of your change. If it needs to see what the customer asked, a **reader**, a small program, shows it that. A question about one part of a long output names a reader of its own, `opens-well: { which: Which opening makes you read on?, read: ./readers/opening.mjs }` (`read:` goes beside `yes or no` and `grade` too): its judges see that part alone, the others the file's `read:` or the whole output. A reader gives a text, `{ markdown: "…" }`, which the page shows formatted, or `{ json: <value> }`, shown as a tree. Only a part of a JSON output matters: a reader of one line, `export default ({ nodes: [{ output }] }) => ({ json: output.experience })`.
-- **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade`, 1 to 5 with each grade described, where the person will ask how good it is or by how much it improved: which-is-better never says that, only how often a version wins. **Offer them one when you propose the rubric**, for the output they care about most, beside the which-is-better that decides: small gains don't always move a grade. Each grade is a point a judge can see met (`4: names the day and what to do if it slips`), never `good` or `very good`; the person reads the five before they count. Few questions for judges, five at most, each a cost at every replay: the one that decides, the one your change could most plausibly break. As many checks as you like: they are free.
+- **One thing a question**: a judge knows nothing of your change. What it is shown is the step's output, or what a **reader**, a small program, makes of it: only a part, what the customer asked beside it, the text after later steps. A question about one part of a long output names a reader of its own, `opens-well: { which: Which opening makes you read on?, read: ./readers/opening.mjs }` (`read:` goes beside `yes or no` and `grade` too): its judges see that part alone, the others the file's `read:` or the whole output. A reader gives a text, `{ markdown: "…" }`, which the page shows formatted, or `{ json: <value> }`, shown as a tree. Only a part of a JSON output matters: a reader of one line, `export default ({ nodes: [{ output }] }) => ({ json: output.experience })`.
+- **The form**: which of two is better, for most things. `yes or no` for facts. A **check**, a program, for whatever a program can tell. `grade`, 1 to 5 with each grade described, where the person will ask how good it is or by how much it improved: which-is-better never says that, only how often a version wins. **Offer them one when you propose the rubric**, for the output they care about most, beside the which-is-better that decides: small gains don't always move a grade. The person reads the five grades before they count. Few questions for judges, five at most, each a cost at every replay: the one that decides, the one your change could most plausibly break. As many checks as you like: they are free.
 - **What an output should hold**, when the person has it (their own examples, never text an agent wrote): `references: <file>`, an entry a case. Checks receive their case's entry, judges never see it.
 - **`must not worsen` holds what your change could cost.** Shorter could be colder: ask about warmth.
-- **Watch for a question that rewards length**: the longer reply wins, whatever it says. Ask about the reader's wish, as `feels-looked-after` does, not about the words.
 - **`cases` is written before anything runs**, each a name and what it `shows`. How to choose them, and to fill them with `gbench case`: [recording-cases.md](recording-cases.md). A line taken out counts no more, its replays are kept; one taken out after it was judged is named wherever the verdict stands: say why in your result.
 - **`safe to replay`**: these steps run for real at every replay, the original's first. One that sends or writes for real is not listed, or is made safe **in the original too**: commit the stub on a branch of yours, and name it under `original:` before you start.
 - **A check or a reader is a file beside this one**, named by its path. Nothing needs committing.
 - **A check declares the nodes it reads**: `export const nodes = ["<node>", …]`, or `"*"` for every node of a whole graph. Without it `start` says `declares no nodes`.
 
 `gbench start <file>` says every fault at its line and sends nothing. `gbench try` runs each reader and check on what its cases recorded before it sends anything, and says where one gives nothing.
+
+## Questions a judge can be trusted with
+
+**A judge stands in for a real person.** It is asked what that person would decide, never whether the output follows your idea of a good one: an output can follow every rule and be the one nobody would choose.
+
+1. **Read ten of the original's outputs first**, not three (`gbench show original/<case>`), and beside one case's input a real run's. Note what is wrong with each. A field that real use fills and every case leaves empty makes the comparison unfair: record cases that have it.
+2. **Name the person, and the moment**: the customer, opening the reply. For what must be true, someone who checks it against the sources.
+3. **Show the judge what that person has in hand, no more and no less.** The customer has the reply as it is sent: later steps rewrite it, so the reader takes it after them. The checker has everything the step was given and nothing it wasn't, and is told that what the output leaves out is no error.
+4. **Ask for their decision, in one plain sentence.** `Which would you rather receive?` decides. Add a question only for what this one can't tell: why, or a harm.
+5. **A grade is one impression, clearly told**, how far that person is won over, small faults allowed at 4. Never a list of faults: one slip then costs a whole grade, and different outputs get the same one.
+   - no: `3: the day is missing, or the apology is too long, or the next step is unclear`
+   - yes: `3: my answer is in there, but I have to look for it`
+6. **Try to cheat it.** Take a good output and cut something useful, then pad it with empty words. If either could do as well, word it again. "Nothing superfluous" is won by cutting.
+7. **Read one judge file whole**, of the first the bench writes: `gbench show compare:<n>` names them while they wait. Anything missing, extra, or not as the person would see it?
+8. **Test it on the first judged pairs, before you believe a verdict.** Choose between five yourself, both outputs whole, a short one against a full one among them, then look at the judges' choice. The person's choice counts over yours: ask for theirs, or offer the pairs the page has for them to label, blind. Where you differ from the judges, suspect the question, then what they were shown, and only then the version. Correct it now: it is still cheap, the replays are kept.
+
+Until the question that decides has answered, there is no result, whatever the others say. A win is the whole version's: judges' reasons may suggest which of its changes did it, only a version with that one alone shows it.
 
 ## Changing the rubric
 
