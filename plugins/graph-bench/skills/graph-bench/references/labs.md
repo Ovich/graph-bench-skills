@@ -1,8 +1,18 @@
 # Labs: one call taken out
 
-A scratch pad: one model call written out as files, to ask it why or to try a what-if. Never a result. What looks better there becomes code, and is measured in an experiment ([experiments.md](experiments.md)). What a call behind a version's output was sent and answered needs no lab: `gbench show <version>/<case>/<replay>/<call>`.
+A scratch pad: one model call written out as files, to look at with the person, to ask it why or to try a what-if. Never a result. What looks better there becomes code, and is measured in an experiment ([experiments.md](experiments.md)). What a call behind a version's output was sent and answered needs no lab: `gbench show <version>/<case>/<replay>/<call>`.
 
-Both need `GBENCH_ANTHROPIC_API_KEY`, set by the person ([setup.md](setup.md)). With no key, a quick look at a change of the code is `gbench try … --only <case>`, inside an experiment.
+Looking needs no key. `gbench resend` needs `GBENCH_ANTHROPIC_API_KEY`, set by the person ([setup.md](setup.md)); Run on the page uses the app's own key, from its env file, and only the person presses it. With no key, a quick look at a change of the code is `gbench try … --only <case>`, inside an experiment.
+
+## Look at a call with the person
+
+The page's **Call labs** shows exactly what the model saw, whole, with its answers below. The person can copy it up to any block, and run it again.
+
+1. `gbench lab exp:<n>/<version>/<case>/<replay>/<call> --as <name>` opens a version's call, or `<graph>/<run>/<call>` a run's. Give the person the page's address.
+2. To set a second call beside it, when they ask: `gbench lab exp:<n>/<other version>/<case>/<replay>/<call> --as <other name> --beside <name>`, the same case. `gbench lab lab:<name> --alone` takes it away.
+3. To show your next idea: edit the lab's files. With no call beside it, the edit appears at once next to the original, before anything is sent.
+
+A replay whose exact request was not recorded is refused.
 
 ## Ask it why
 

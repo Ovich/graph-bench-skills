@@ -44,7 +44,7 @@ Every version is replayed on the same recorded input, so both compare fairly. Sa
 Asked by the person, or by a sentence copied from the page ("Run v1 on the 6 cases…", which names cases that have their run: go to 2):
 
 1. **First those the version hasn't been tried on**: "v1 ran on 1 of 7". `gbench try v1 --cases all` sends only what is missing. Add lines to the list when they are used up, or when none shows the trouble you look for.
-2. **On new ones the original runs first**: `gbench try original --cases all`, with its judging agent beside it. Then each version still in the running. Say which you leave out, and why. Those kept for the final check are left to it.
+2. **Then the line `gbench case` prints**, `gbench try <version> --cases all`, with its judging agent beside it: it replays the new ones on the original too, and judges only what is new. One such line for each version still in the running. Say which you leave out, and why. Those kept for the final check are left to it.
 
 ## A run recorded earlier
 
