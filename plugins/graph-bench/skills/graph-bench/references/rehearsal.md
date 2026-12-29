@@ -14,7 +14,9 @@ It is `gbench try original` on a part of the cases, as often as it takes. The pa
 | a guard protects someone from harm | rehearsed already, and nothing changed since |
 | verdicts contradicted each other, or what the person saw | |
 
-**The person asks for it: always. Two lines on the left: do it, and tell them in one line. Otherwise go on without.** You wait for no go: you approve the experiment yourself, unless they said they want to.
+**The person asks for it: always. Two lines on the left: do it, and tell them in one line. Otherwise go on without.**
+
+**You settle the experiment yourself, and go on.** No approval asked for, no approval or date written in the experiment's file, no step that waits for the person. How much they take part is what they told you, nothing else. Money and deleting keep their own rules.
 
 ## The loop
 
@@ -49,11 +51,11 @@ Pick two or three cases, the most unlike each other: `gbench try original --case
 
 **Try the question that decides on answers you know.** Copy one of its judge files to a folder of your own, and change in the copy the path its answers go to. In its outputs make one edit each, so that the right answer is beyond doubt: cut what is most useful (it must lose), add empty words (it must not win), invent a harmful fact (the guard must say no), add something harmless (the guard must say yes). Give the copy to a fresh `graph-bench:judge`, its path and nothing else. **A miss: suspect your own answer first, then what the judge is shown, then the question's words.**
 
-## Approved
+## Ready
 
-When neither half has anything wrong. Three rounds on one question and still wrong: make it simpler, or take it out and say what isn't measured.
+When neither half has anything wrong: go on. Three rounds on one question and still wrong: make it simpler, or take it out and say what isn't measured.
 
-1. **Write what each ending will mean**: won, lost, can't tell, won with a guard worse. One you can't conclude from is a fault of the experiment.
+1. **Write what each ending will mean**: won, lost, can't tell, won with a guard worse. One you can't conclude from is a fault of the experiment. No ending waits for the person: what they would want to know, someone newly harmed or a limit left, is named in the result.
 2. **Only when the result is costly to undo**, one more look: a fresh agent that saw none of your work reads the file, a judge file and the answers, and says what could make the wrong version win.
 3. **The original on the whole list**: `gbench try original --cases all`, on what it has. After corrections made on those very replays, `--reset` first: the experiment starts on new ones.
 4. Tell the person in one or two lines: "I rehearsed on 3 of the 14 cases. Judges weren't shown the customer's message, and one question rewarded length: both are corrected, and the experiment starts now."
