@@ -45,7 +45,7 @@ Any line may stand under either: where it stands says who decided it. `gbench st
 
 **A judge stands in for a real person.** It is asked what that person would decide, never whether the output follows your idea of a good one: an output can follow every rule and be the one nobody would choose.
 
-1. **Read ten of the original's outputs first**, not three (`gbench show original/<case>`), and beside one case's input a real run's. Note what is wrong with each. `gbench start` and `gbench try` name the fields every case leaves empty; only you can tell which of them real use fills. One that it does makes the comparison unfair: record cases that have it.
+1. **Read ten of the original's outputs first**, not three (`gbench show original/<case>`), and beside one case's input a real run's. Note what is wrong with each. Then read in the step's code every field it takes in, the optional ones too, and find for each a case that has it. **One that real use fills and no case has makes the comparison unfair**: a version that makes it up itself wins. Nothing recorded shows it, so the bench can't tell you. Record cases that have it, or tell the person before you go on.
 2. **Name the person, and the moment**: the customer, opening the reply. For what must be true, someone who checks it against the sources.
 3. **Show the judge what that person has in hand, no more and no less.** The customer has the reply as it is sent: later steps rewrite it, so the reader takes it after them. The checker has everything the step was given and nothing it wasn't, and is told that what the output leaves out is no error.
 4. **Ask for their decision, in one plain sentence.** `Which would you rather receive?` decides. Add a question only for what this one can't tell: why, or a harm.
