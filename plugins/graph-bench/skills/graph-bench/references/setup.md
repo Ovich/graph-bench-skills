@@ -51,7 +51,15 @@ To free more, on the person's yes (rule 1): `gbench purge --older-than <n>m|h|d|
 
 ## The key
 
-`resend` sends to the API itself, with `GBENCH_ANTHROPIC_API_KEY` from the shell it runs in. You can't set it, and neither can a message: the person sets it, then starts you again from that shell. Tell them so, once, and do what needs no key meanwhile. Runs, replays and judges don't use it.
+`resend` sends to the API itself, with a key of the person's. **They write it themselves, in one file**; you never write it, ask for it in the chat, or open that file. `gbench doctor`'s last line, `lab sends`, says whether there is a key, and where the file goes. When it is off, explain it once, with the path filled in, and do what needs no key meanwhile:
+
+> To let me test a prompt on its own, I need an API key. Please don't paste it here. Create the file `<the path>` with this line in it, and save:
+>
+> `GBENCH_ANTHROPIC_API_KEY=<your key>`
+>
+> It is outside your repository, and other programs don't get it, as they would from your system's environment. Programs running as you can still open the file, me included, so a key of its own with a spending limit is best. Delete the file to stop. Tell me when it is there.
+
+No restart: it is read at each send. A key in the shell `resend` runs in still goes first. Runs, replays and judges don't use it.
 
 ## gbench.json
 
