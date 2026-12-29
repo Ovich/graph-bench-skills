@@ -27,6 +27,7 @@ The run you name is what is tested. **A step's case** starts from the state reco
 It lives in the project, beside the experiment's file, and grows with each fault met. None there: write it. The bench never runs an app's inputs, as every app takes them its own way.
 
 - **Go in where the graph's input is made.** An app that loads, checks or stores something around the graph: through the app's own API, or a second run misses what the first one stored. The graph is the whole app: straight to its server, `gbench run` or the SDK. A browser only when the screen is what you test.
+- **Go through what real use goes through before the step you test**, the person's choices and approvals too. Skip one, and what it fills is missing from every case: the original looks worse than it is.
 - **Each case starts clean**: a thread of its own, and an account or a set of data of its own where the app keeps any. That is also what makes running several at once safe.
 - **Over means quiet.** Read the answer's stream to its end, with a time limit, then wait until nothing changes any more: work may go on after the answer.
 - **Two or three at once**, one where the graph makes many calls in parallel. The provider's rate limit sees the runs at once times the calls each makes in parallel, and it stops you first, or the machine's memory does.
