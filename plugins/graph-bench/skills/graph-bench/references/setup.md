@@ -71,6 +71,7 @@ Versions are served from the bench's own copies. Each gets the packages of the p
 - `copy` is for files git doesn't hold, the usual reason a version doesn't start.
 - `replay.<graph>.requires` names what a recorded run must hold to be replayed.
 - `replay: { "at once": 2 }`: replays in flight at most, 8 when not said: the bench starts at 4 and goes up while the model's API answers every one. Lower it when the account's rate limit is shared: the bench already slows down on a 429 or 529.
+- `lab: { "key": "MY_API_KEY", "base url": "MY_BASE_URL" }`: what the app's env file calls the key and base URL a call lab's Run sends with, when they aren't `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL`. Names, never the values.
 
 The bench reads `gbench.json`, its tags program and the experiment's readers and checks from the working copy: nothing needs committing. Its store keys, for whole-graph cases ([whole-graph.md](whole-graph.md)):
 
