@@ -52,7 +52,7 @@ Any line may stand under either: where it stands says who decided it. `gbench st
 5. **A grade is one impression, clearly told**, how far that person is won over, small faults allowed at 4. Never a list of faults: one slip then costs a whole grade, and different outputs get the same one.
    - no: `3: the day is missing, or the apology is too long, or the next step is unclear`
    - yes: `3: my answer is in there, but I have to look for it`
-6. **Try to cheat it.** Take a good output and cut something useful, then pad it with empty words. If either could do as well, word it again. "Nothing superfluous" is won by cutting.
+6. **Try to cheat it, and tell the person how it went.** Take one good output: cut something useful from it, then pad it with empty words. Would either do as well or better under your question? Then word it again. "Nothing superfluous" is won by cutting.
 7. **Read one judge file whole**, of the first the bench writes: `gbench show compare:<n>` names them while they wait. Anything missing, extra, or not as the person would see it?
 8. **Test it on the first judged pairs, before you believe a verdict.** Choose between five yourself, both outputs whole, a short one against a full one among them, then look at the judges' choice. The person's choice counts over yours: ask for theirs, or offer the pairs the page has for them to label, blind. Where you differ from the judges, suspect the question, then what they were shown, and only then the version. Correct it now: it is still cheap, the replays are kept.
 
