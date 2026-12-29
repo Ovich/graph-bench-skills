@@ -45,7 +45,7 @@ Any line may stand under either: where it stands says who decided it. `gbench st
 
 **A judge stands in for a real person.** It is asked what that person would decide, never whether the output follows your idea of a good one: an output can follow every rule and be the one nobody would choose.
 
-1. **Read ten of the original's outputs first**, not three (`gbench show original/<case>`), and beside one case's input a real run's. Note what is wrong with each. A field that real use fills and every case leaves empty makes the comparison unfair: record cases that have it.
+1. **Read ten of the original's outputs first**, not three (`gbench show original/<case>`), and beside one case's input a real run's. Note what is wrong with each. `gbench start` and `gbench try` name the fields every case leaves empty; only you can tell which of them real use fills. One that it does makes the comparison unfair: record cases that have it.
 2. **Name the person, and the moment**: the customer, opening the reply. For what must be true, someone who checks it against the sources.
 3. **Show the judge what that person has in hand, no more and no less.** The customer has the reply as it is sent: later steps rewrite it, so the reader takes it after them. The checker has everything the step was given and nothing it wasn't, and is told that what the output leaves out is no error.
 4. **Ask for their decision, in one plain sentence.** `Which would you rather receive?` decides. Add a question only for what this one can't tell: why, or a harm.
@@ -53,7 +53,7 @@ Any line may stand under either: where it stands says who decided it. `gbench st
    - no: `3: the day is missing, or the apology is too long, or the next step is unclear`
    - yes: `3: my answer is in there, but I have to look for it`
 6. **Try to cheat it, and tell the person how it went.** Take one good output: cut something useful from it, then pad it with empty words. Would either do as well or better under your question? Then word it again. "Nothing superfluous" is won by cutting.
-7. **Read one judge file whole**, of the first the bench writes: `gbench show compare:<n>` names them while they wait. Anything missing, extra, or not as the person would see it?
+7. **Read one judge file whole**, of the first the bench writes: `gbench try` gives its path. Anything missing, extra, or not as the person would see it?
 8. **Test it on the first judged pairs, before you believe a verdict.** Choose between five yourself, both outputs whole, a short one against a full one among them, then look at the judges' choice. The person's choice counts over yours: ask for theirs, or offer the pairs the page has for them to label, blind. Where you differ from the judges, suspect the question, then what they were shown, and only then the version. Correct it now: it is still cheap, the replays are kept.
 
 Until the question that decides has answered, there is no result, whatever the others say. A win is the whole version's: judges' reasons may suggest which of its changes did it, only a version with that one alone shows it.
