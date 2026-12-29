@@ -59,6 +59,8 @@ To free more, on the person's yes (rule 1): `gbench purge --older-than <n>m|h|d|
 >
 > It is outside your repository, and other programs don't get it, as they would from your system's environment. Programs running as you can still open the file, me included, so a key of its own with a spending limit is best. Delete the file to stop. Tell me when it is there.
 
+On a Mac or Linux, add: "then run `chmod 600 <the path>`, so that other accounts of the machine can't read it".
+
 No restart: it is read at each send. A key in the shell `resend` runs in still goes first. Runs, replays and judges don't use it.
 
 ## gbench.json
