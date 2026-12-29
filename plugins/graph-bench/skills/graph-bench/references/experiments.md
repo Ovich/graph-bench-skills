@@ -16,7 +16,8 @@ It runs the whole graph for real: a step that sends an email sends it. Read ever
 2. **Write the file**, the list of its cases first: `gbench start <graph> '<the goal>'` drafts it, [experiment-file.md](experiment-file.md) says how to fill it. No rubric yet is fine: replays run, nothing is judged.
 3. **`gbench start <file>`** opens it, measured from today's commit. It sends nothing. The page shows the list, each case with no run yet: the person can say what is missing.
 4. **Run the cases, then name them**: [recording-cases.md](recording-cases.md). One first, timed. A run recorded earlier may do.
-5. **Read the original's answers before any change**: `gbench try original --cases all`, then `gbench show original/<case>`. Write the questions from them ([what makes one trustworthy](experiment-file.md#questions-a-judge-can-be-trusted-with)); the one that decides is tried against your own choices on the first judged pairs, before you believe any verdict. Open the file again only once that line is over: `gbench start` can end it early. With questions in it, `try original` has its judging agent beside it. It is judged against itself too, from the first case with two replays: how far chance alone moves it, and how often each yes or no question holds.
+5. **Rehearse it first, when it is worth it**: the original on two or three cases, the questions written from those outputs, then judged against itself, again until the cases replay as real use does and the judges judge what matters. [rehearsal.md](rehearsal.md) says when, and how. The person asks for it: always.
+6. **Read the original's answers before any change**: `gbench try original --cases all`, then `gbench show original/<case>`. Write the questions from them ([what makes one trustworthy](experiment-file.md#questions-a-judge-can-be-trusted-with)); the one that decides is tried against your own choices on the first judged pairs, before you believe any verdict. Open the file again only once that line is over: `gbench start` can end it early. With questions in it, `try original` has its judging agent beside it. It is judged against itself too, from the first case with two replays: how far chance alone moves it, and how often each yes or no question holds.
 
 Whose fix is it? Checking a commit they made: `original:` in the file is the commit before it, and their commit is the version.
 
@@ -74,7 +75,7 @@ The questions were tried on the first pairs; now they have met real versions. On
    - the original has nothing of what it asks about: beating it there means nothing. Compare with the first version that has it, `--against`
    - the fault they name comes from another step, or the input supports what they call wrong: say so in the question
    - a fault you saw that no question caught: add one
-4. **Show the person** two or three of those pairs, what the judges said, and what you would change. Taking a guard out, or changing the question that decides, is theirs to accept. Left to work alone, change it and tell them, with the result under the old questions and under the new.
+4. **Change it and tell the person**: two or three of those pairs, what the judges said, what you changed, and the result under the old questions and under the new. A guard taken out, or another question that decides, is named first. You wait for them only where they said they want to decide.
 5. **Pick which versions to judge again, never all of them.** At the least the last one, or the one running, and those it depends on: the version it is judged against, and so on back to the original. Add another only if you may still go on from it. `gbench try <version>` for each: its replays are kept, nothing is sent again. The rest keep their result, marked `earlier rubric`.
 
 Nothing to change is a good answer: say so in one line, with the pairs you read. From then on the question that decides is frozen: [Changing the rubric](experiment-file.md#changing-the-rubric).
@@ -109,7 +110,7 @@ The version stays a commit in your folder. Taking it into their branch is theirs
 `try`, once the file has a rubric, and `finish <version> --confirm` are **two things launched in the same message, both in the background**:
 
 1. the line itself.
-2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.7 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
+2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.9 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
 
 Without it, the line waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed. **It answers that it can't launch agents**: [judging-without-it.md](judging-without-it.md).
 
