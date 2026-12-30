@@ -110,9 +110,11 @@ The version stays a commit in your folder. Taking it into their branch is theirs
 `try`, once the file has a rubric, and `finish <version> --confirm` are **two things launched in the same message, both in the background**:
 
 1. the line itself.
-2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.14 judge` ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
+2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.15 judge`. It waits for files of saved outputs and lists them, and changes no code; a fresh graph-bench:judge reads each, not told which version wrote what. ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
 
-Without it, the line waits for judges that never come. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed. **It answers that it can't launch agents**: [judging-without-it.md](judging-without-it.md).
+Without it, the line waits a minute for a judging agent, then ends with exit 4, `no judging agent asked for them`: the replays are kept, nothing is judged. Run the line bare: behind a pipe (`| tail`) the exit code is the pipe's. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed. **It answers that it can't launch agents, or that it was refused**: [judging-without-it.md](judging-without-it.md).
+
+**It passes on a `saw: …` line**: that judge started with words from your conversation, or a commit, on what changed or what is hoped for. Tell the person, with the question and the words: its answers may lean that way. While judges run, don't write which version you expect to win.
 
 - **A line holds `--wait <minutes>`**, 8 when not given, then exit 3 and the work goes on. The same line joins it.
 - **Another line stops the one at work**: nothing more of it is sent. Tell the person: no judge asked of it yet, its version stands crossed out in the list, with what it had. Its own line goes on with it.
