@@ -23,7 +23,6 @@ agent:                           # yours; a line moves up when they decide it
   at the final step:
     better: { leaves-no-question: Which message leaves the customer with no question to ask? }
   good enough: the day in 9 replies of 10, nothing worse
-  may pay for: [claude-haiku-5-5]
   safe to replay: [write_reply, send_reply]
 ```
 
