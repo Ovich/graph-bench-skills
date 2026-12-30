@@ -54,7 +54,7 @@ A chosen case told in other words confirms nothing.
 
 **A random fault shows with more replays, a fault tied to one kind of input only with more cases.** A rare one skips the one case: seen once in ten replays, 3 replays of one case miss it 7 times out of 10, and a perfect repair reads better on 8 cases 1 time in 7. Take 24 cases, or 8 at 10 replays, and a final check as large.
 
-**What to try**: three to five ideas different in kind, not five wordings of one: what the call is given, its instructions, the model (a version like any other, named under `may pay for`), splitting the step, taking it out. Most change nothing or lose. Two without a gain on one idea: change the idea.
+**What to try**: three to five ideas different in kind, not five wordings of one: what the call is given, its instructions, the model (a version like any other: the budget alone limits it, and the verdict says which each side called), splitting the step, taking it out. Most change nothing or lose. Two without a gain on one idea: change the idea.
 
 **A replay shows one place.** What only shows over several runs of a thread is tried in the app, and said as not measured.
 
@@ -110,7 +110,7 @@ The version stays a commit in your folder. Taking it into their branch is theirs
 `try`, once the file has a rubric, and `finish <version> --confirm` are **two things launched in the same message, both in the background**:
 
 1. the line itself.
-2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.15 judge`. It waits for files of saved outputs and lists them, and changes no code; a fresh graph-bench:judge reads each, not told which version wrote what. ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
+2. the agent `graph-bench:judging-agent`, launched with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.16 judge`. It waits for files of saved outputs and lists them, and changes no code; a fresh graph-bench:judge reads each, not told which version wrote what. ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
 
 Without it, the line waits a minute for a judging agent, then ends with exit 4, `no judging agent asked for them`: the replays are kept, nothing is judged. Run the line bare: behind a pipe (`| tail`) the exit code is the pipe's. The line's answer wakes you. On exit 3, the line again, and the judging agent if the last one ended. Tell it nothing of what you changed. **It answers that it can't launch agents, or that it was refused**: [judging-without-it.md](judging-without-it.md).
 

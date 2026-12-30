@@ -43,7 +43,7 @@ It writes a line in the server's env file (Node) or a `.pth` in its virtual envi
 
 ## Disk
 
-`gbench projects` lists every project home on this machine, each one's size split by what holds it, and what goes on its own and when. At each start the bench drops, each said once: capture files and the captured calls of no kept run after 7 days (`gbench capture --retention <days>`), a version's worktree no unfinished experiment needs after 14 unused days, a gather's copies after 30, an upgrade's after 90, and a home that holds nothing. A kept run's calls and store capture go with the run, and the store of a root call with no run in its tree with the capture files.
+`gbench projects` lists every project home on this machine, each one's size split by what holds it, and what goes on its own and when. At each start the bench drops, each said once: capture files and the captured calls of no kept run after 7 days (`capture`, `"keep days"` in `gbench.json`), a version's worktree no unfinished experiment needs after 14 unused days, a gather's copies after 30, an upgrade's after 90, and a home that holds nothing. A kept run's calls and store capture go with the run, and the store of a root call with no run in its tree with the capture files.
 
 **Versions live as git worktrees of the person's repository**, under the bench home: `git worktree list` shows them. `gbench purge --versions` stops the version servers and removes them now, with no `--ok`: no record, spend or experiment goes. **Cleaning up after a scratch home**: `gbench finish` (free, it ends the experiment the version servers still run), `gbench purge --versions`, then `gbench --stop`, and the home is a plain folder you can delete.
 
@@ -63,25 +63,36 @@ On a Mac or Linux, add: "then run `chmod 600 <the path>`, so that other accounts
 
 No restart: it is read at each send. A key in the shell `resend` runs in still goes first. Runs, replays and judges don't use it.
 
-## gbench.json
+## gbench.json, the project's settings
 
-Versions are served from the bench's own copies. Each gets the packages of the project's lockfile, the server command of `langgraph.json`, and its env file. Only when that isn't enough, a `gbench.json` beside `langgraph.json` or above says the rest, on the person's yes. It is found walking up from the served folder and never moves the project: the budget, recording and records stay.
+**One file, beside `langgraph.json` or above, for every setting of the project**, a section a subject, each optional, written on the person's yes. `gbench doctor`'s `settings:` line says where it is, or where it would go, which sections it has, and any name the bench doesn't know. Two things stand elsewhere: the budget (`gbench budget`, on their words), and the key's value (above: it is never written in the repository).
+
+Versions are served from the bench's own copies. Each gets the packages of the project's lockfile, the server command of `langgraph.json`, and its env file. Only when that isn't enough, `versions` says the rest. The file is found walking up from the served folder and never moves the project: the budget, recording and records stay.
 
 ```json
 {
   "versions": {
     "install": "npm ci",
     "serve": "npx @langchain/langgraph-cli dev --port {port} --no-browser",
-    "copy": [".env", "fixtures/private"]
+    "copy": [".env", "fixtures/private"],
+    "minutes at most": 10
   },
-  "replay": { "writer": { "requires": ["configurable.user_id"] } }
+  "replay": { "at once": 4, "minutes at most": 10, "writer": { "requires": ["configurable.user_id"] } },
+  "prices": {
+    "house-model-7": { "input": 1, "output": 5, "cache_read": 0.1, "write_5m": 1.25, "write_1h": 2 }
+  },
+  "capture": { "keep days": 14 },
+  "lab": { "key": "MY_API_KEY", "base url": "MY_BASE_URL" }
 }
 ```
 
 - `copy` is for files git doesn't hold, the usual reason a version doesn't start.
 - `replay.<graph>.requires` names what a recorded run must hold to be replayed.
 - `replay: { "at once": 2 }`: replays in flight at most, 8 when not said: the bench starts at 4 and goes up while the model's API answers every one. Lower it when the account's rate limit is shared: the bench already slows down on a 429 or 529.
-- `lab: { "key": "MY_API_KEY", "base url": "MY_BASE_URL" }`: what the app's env file calls the key and base URL a call lab's Run sends with, when they aren't `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL`. Names, never the values.
+- `replay: { "minutes at most": 10 }`: how long one replay may run, 5 when not said. Set it when `it ran past 5 min` ends one of a graph that is slow by nature. `versions: { "minutes at most": 10 }`: how long an install, then a server's start, may each take, 5 when not said.
+- `capture: { "keep days": 14 }`: how many days captured calls of no kept run stay, 7 when not said.
+- `prices`: a model the bench has no price for, or priced otherwise for the person, in $ per million tokens. Never guess one: from the provider's price page, or the person. A model with none stops the line, since the budget couldn't count it. Those in an older `.graph-bench/prices.json` are still read: move them here.
+- `lab: { "key": "MY_API_KEY", "base url": "MY_BASE_URL" }`: what the app's env file calls the key and base URL a call lab's Run sends with, when they aren't `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL`. Names, never the values.
 
 The bench reads `gbench.json`, its tags program and the experiment's readers and checks from the working copy: nothing needs committing. Its store keys, for whole-graph cases ([whole-graph.md](whole-graph.md)):
 
