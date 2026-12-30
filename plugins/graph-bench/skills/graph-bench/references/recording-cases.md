@@ -9,7 +9,7 @@ cases:
   empty-order:    { shows: nothing to work on }
 ```
 
-**No budget left? Ask for it before you run anything**: the first replay needs it.
+**No daily budget, or none left today? Ask before you run anything**: the first replay needs it.
 
 1. **Write the list first**, in the file, each with a name that says it (`second-late-parcel`, not `test-3`) and what it should show: the usual input, the hard ones, the one that goes wrong. Close to real use, and unlike each other. **Balance them**: for a behaviour you want, a case where it must happen and one where it must not, or a version that always does it wins. Six make a verdict possible, 8 may hold one loss, the final check needs others again. `gbench start <file>` shows the list on the page, each with no run yet.
 2. **Have the runs kept.** Runs on an attached server are. An app that calls its graphs itself: a Node app started with `gbench record -- <its command>`, in a background shell of its own, no yes needed. A Python app needs exact capture, which takes the person's yes ([setup.md](setup.md#exact-capture)).
