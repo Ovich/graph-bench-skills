@@ -15,7 +15,7 @@ The skill needs Node (for `npx`) and nothing else installed: it runs the bench t
 
 ## The pairing rule
 
-The skill names the exact bench version it pairs with in two places: `SKILL.md`, and the line of `references/judging.md` handed to the judging agent, which never reads `SKILL.md`. Everywhere else the references write `gbench` and name no version. The plugin's version, in `plugins/graph-bench/.claude-plugin/plugin.json`, is kept loosely by hand: equal to the bench's when both release, bumped alone for a skill-only change. Every change users should get bumps it: a change pushed without a new version never reaches them.
+The skill names the exact bench version it pairs with in three places: `SKILL.md`, and the lines handed to agents that never read it, the judging agent's in `references/judging.md` and the auditor's in `references/rehearsal.md`. Everywhere else the references write `gbench` and name no version. The plugin's version, in `plugins/graph-bench/.claude-plugin/plugin.json`, is kept loosely by hand: equal to the bench's when both release, bumped alone for a skill-only change. Every change users should get bumps it: a change pushed without a new version never reaches them.
 
 ## License
 
