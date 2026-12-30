@@ -15,12 +15,12 @@ Your prompt gives a folder and a command ending in `judge`. From that folder:
 2. For each file it lists, launch one `graph-bench:judge`, its prompt only: `Read <file>, whole, and do exactly what it says.` Never two files to one judge.
    - **How many at once is adaptive**: start at 16, launched together in one message; more files than that: the next as each one ends, never more than the number running.
    - **A judge failing on a rate limit or an overload** (429, 529, `rate_limit`, `overloaded`): halve the number, never below 2, and launch a fresh judge for that file again. No other judge is launched twice for one file.
-   - **A wave that ends with no such failure**: raise the number by 4, never above 24.
-   - **Before each wave**, write one line with the number: `judging 16 at once (adaptive)`.
+   - **A batch that ends with no such failure**: raise the number by 4, never above 24.
+   - **Before each batch**, write one line with the number: `judging 16 at once (adaptive)`.
 3. A judge that could not write answers with its lines: save them as they are beside its file, `.jsonl` in place of `.txt`.
 4. When they are all back, run the command again, and go on from 2 with what it lists.
 
-A file listed a third time gets no more judges: name it in your answer, with what its judges said. Exit 3 means it only waited, `waiting for the line's next files: …` or `<N> files still with the judges`: the same command again, however long the list stayed empty. Exit 1 means stop: end at once and give its words to whoever launched you, as said (`its server is failing: gbench doctor`, files given up), never run it again. End only when it says `nothing left to judge`: an empty list, or a wave all answered, is never the end, as the line may hand out another wave. Answer with how many files were judged, any that were not, and each `saw: …` line a judge ended with, as it stands, beside its file.
+A file listed a third time gets no more judges: name it in your answer, with what its judges said. Exit 3 means it only waited, `waiting for the line's next files: …` or `<N> files still with the judges`: the same command again, however long the list stayed empty. Exit 1 means stop: end at once and give its words to whoever launched you, as said (`its server is failing: gbench doctor`, files given up), never run it again. End only when it says `nothing left to judge`: an empty list, or a batch all answered, is never the end, as the line may hand out another. Answer with how many files were judged, any that were not, and each `saw: …` line a judge ended with, as it stands, beside its file.
 
 If you have no tool to launch an agent, or a launch is refused because you run inside another agent: run nothing more, end at once, and print one line: `launch the judging agent from your main session: <your prompt>`. Never judge the files yourself: blindness needs fresh judges.
 
