@@ -2,25 +2,21 @@
 
 A **pilot**: the original against itself (an A/A test), on two or three cases, before any version. You are testing the experiment, not the app. Two things must be right before it can say anything: **the cases replay as real use does**, and **the judges judge what matters**. What you correct now costs minutes; found after five versions, it costs all five.
 
-It is `gbench try original` on a part of the cases, as often as it takes. The page says `rehearsal` until the original runs on the rest, or a version is tried.
+**Every experiment starts with it**, and it ends when a fresh auditor finds nothing that must be corrected. The page says `Rehearsal` in amber until the original runs on the rest of the cases.
 
-## Whether to
-
-| Rehearse | Don't |
-|---|---|
-| the question that decides is new, and a matter of judgment: writing, advice, tone | a program can tell |
-| the result decides something hard to undo: a model, an architecture, a release | a change one commit reverts |
-| several versions will be measured with this setup | one quick look at an idea |
-| a guardrail protects someone from harm | rehearsed already, and nothing changed since |
-| verdicts contradicted each other, or what the person saw | |
-
-**The person asks for it: always. Two reasons on the left hold: do it, and tell them in one line. Otherwise go on without.**
+**Skip it only when** programs alone decide (every criterion is a check), or this very setup was rehearsed already and nothing changed since: the same cases, criteria, readers and checks. Tell the person which, in one line. With three cases or fewer, those are the rehearsal: the same loop, on all of them.
 
 **You settle the experiment yourself, and go on.** No approval asked for, no approval or date written in the experiment's file, no step that waits for the person. How much they take part is what they told you, nothing else. Money and deleting keep their own rules.
 
 ## The loop
 
-Pick two or three cases, the most unlike each other: `gbench try original --cases '<case>,<case>,<case>' --replays 2`, its judging agent beside it. No questions yet: the line alone first, write them from what it gives, then the same line with its judging agent. Go through both halves below, correct what is wrong, and go round again:
+1. **Replay**: two or three cases, the most unlike each other: `gbench try original --cases '<case>,<case>,<case>' --replays 2`. No criteria yet: the line alone, read what it gives, write them from it ([rubric.md](rubric.md)).
+2. **Judge**: the same line, its judging agent beside it ([judging.md](judging.md)). Go through the two halves below yourself, and correct what you see.
+3. **Audit**: launch a fresh `graph-bench:experiment-auditor` from your main session, told only: ``Audit the rehearsal in <the folder you run from>: `npx -y graph-bench@0.4.20`, experiment <n>, compare:<c>. The person asked: "<their words>".`` From the second round on, add `Changed since: <the names of the criteria, readers, checks or cases>.` **Never your reasons, your doubts, nor what the last one found**: it would look where you look.
+4. **Correct**: open each finding's proof first. One that doesn't hold is dropped, and you say why in your result. Correct every other `must fix`, and the `minor` ones that cost nothing.
+5. **Round again**, from the line the table gives, with a new auditor. **It ends when one says `validated`**, or when every `must fix` left was dropped on its proof.
+
+**Three rounds at most.** A criterion still wrong: make it simpler, or take it out and say what isn't measured. Cases that still don't replay as real use does: stop there, and tell the person what is missing.
 
 | You changed | Then | It costs |
 |---|---|---|
@@ -31,7 +27,7 @@ Pick two or three cases, the most unlike each other: `gbench try original --case
 
 **Change the rubric as often as it needs**: until a version is tried it is reworked in place, with no versions of it. What judges said before a change is still read by its address, `gbench show compare:<n>`: compare the two to see that the correction worked. A reset deletes nothing and asks nobody; what the replays cost stays counted.
 
-## First half: do the cases replay as real use does?
+## The first half: do the cases replay as real use does?
 
 | Look at | Wrong when |
 |---|---|
@@ -39,7 +35,7 @@ Pick two or three cases, the most unlike each other: `gbench try original --case
 | **The inputs**: every field the step reads, in its code, against `gbench show original/<case>` | real use fills one, and no case does |
 | **The replays**: their outputs, beside what the app gave in the recorded run | a replay fails, or lacks something the app had then: a setting, a stored value, a tool |
 
-## Second half: do the judges judge what matters?
+## The second half: do the judges judge what matters?
 
 | Look at | Wrong when |
 |---|---|
@@ -51,7 +47,7 @@ Pick two or three cases, the most unlike each other: `gbench try original --case
 
 ### The known-answer test
 
-For the question that decides, and each guardrail:
+The auditor runs it, on the question that decides and on each guardrail. You run it when none can be launched, or when you doubt a judge later:
 
 1. Copy one of its judge files to a folder of your own, and change in the copy the path its answers go to.
 2. Make one edit in each output, so that the right answer is beyond doubt:
@@ -68,11 +64,14 @@ For the question that decides, and each guardrail:
 
 ## Ready
 
-When neither half has anything wrong: go on. Three rounds on one question and still wrong: make it simpler, or take it out and say what isn't measured.
+Once validated:
 
 1. **Write the decision rule**, what each ending will lead to: won, lost, can't tell, won with a guardrail worse. One you can't conclude from is a fault of the experiment. No ending waits for the person: what they would want to know, someone newly harmed or a limit left, is named in the result.
-2. **Only when the result is costly to undo**, one more look: a fresh agent that saw none of your work reads the file, a judge file and the answers, and says what could make the wrong version win.
-3. **The original on the whole list**: `gbench try original --cases all`, on what it has. After corrections made on those very replays, `--reset` first: the experiment starts on new ones.
-4. Tell the person in one or two lines: "I rehearsed on 3 of the 14 cases. Judges weren't shown the customer's message, and one question rewarded length: both are corrected, and the experiment starts now."
+2. **The original on the whole list**: `gbench try original --cases all`, on what it has. After corrections made on those very replays, `--reset` first: the experiment starts on new ones.
+3. Tell the person in one or two lines: "I rehearsed on 3 of the 14 cases. Judges weren't shown the customer's message, and one question rewarded length: both are corrected, and the experiment starts now."
 
 **It says nothing of any version**, and what you corrected on these cases isn't proven by them: the final check on held-out cases does that.
+
+## It can't launch the auditor
+
+You run inside another agent, or the launch was refused. Refused: the decision is theirs, as for judges ([judging.md](judging.md#it-was-refused)). Otherwise go through both halves and the known-answer test yourself, and say in your result that nobody else checked the experiment.
