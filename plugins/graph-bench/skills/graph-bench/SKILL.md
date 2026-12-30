@@ -9,17 +9,17 @@ A local bench for LangGraph apps, Python or JS. You drive it with `gbench`, the 
 
 ## The command
 
-Every `gbench …`, here and in the bench's answers, runs as `npx -y graph-bench@0.4.20 …`, from the folder holding `langgraph.json` in your checkout: the folder decides the project. First:
+Every `gbench …`, here and in the bench's answers, runs as `npx -y graph-bench@0.4.21 …`, from the folder holding `langgraph.json` in your checkout: the folder decides the project. First:
 
 ```sh
-npx -y graph-bench@0.4.20
+npx -y graph-bench@0.4.21
 ```
 
 It starts or joins the bench, attaches this checkout's server (else `gbench attach <its url>`), and prints the page's address and its one status: servers, pools, experiment, budget. **When unsure, run bare `gbench`.** No `langgraph.json`, the app calls its graphs itself: [app-projects.md](references/app-projects.md).
 
 - **The page**: open it for the person once (the OS's open command), at your first `gbench` in the project in this conversation, from its `page` line, and give it as a link. Not when they are away, nor when another agent launched you: then the link goes in your answer. Over SSH or in a container: [setup.md](references/setup.md).
 - **The bench says what comes next**: `next:` is a line to run, `hint:` what to do where no line does it. `gbench <verb> --help` has every form, `gbench show --help` every address.
-- **Exit codes**: 0 done · 1 failed · 2 refused · 3 not finished · 4 no progress, or no judging agent came · 5 no server · 6 the run waits for an answer.
+- **Exit codes**: 0 done · 1 failed · 2 refused · 3 not finished · 4 no progress, or no judging panel came · 5 no server · 6 the run waits for an answer.
 - **On exit 3**, run its `next:` line: for `start`, `try`, `finish` and `judge` the same line, which goes on. **Not for `gbench run`**, where it starts and pays for a second run: `gbench wait <graph>/<run>`. A moving count (`7 of 18 replays in, about 4 min left`) is progress. **The same reason twice, nothing moved: stop, and say it.** Except while the bench upgrades its records after a new version, minutes on large ones: the same line, until it answers.
 - Quote `'@last'` and any address with brackets, and give JSON from a file or stdin: a shell breaks them.
 
