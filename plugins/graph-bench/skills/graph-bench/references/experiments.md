@@ -4,7 +4,7 @@ A **paired comparison**: the code before and after a change, on the same real in
 
 **You work alone, from the goal to the final check**, and wait for no go. The person says so if they want to take part, and how much. What they say wins over any number here: "all of them", "one replay each", "three ideas before you show me".
 
-**Only the budget is theirs.** Use what is left. When it is spent, stop, and say where it stands and what more would buy.
+**Only the budget is theirs.** Use what is left of the day. When it is spent, nothing more is sent: say where it stands, what is left to run and what an extension for today would buy. With no answer, the same line goes on after midnight, on the new day's budget: say that too.
 
 **Running a case is for real.** It runs the whole graph: a step that sends an email sends it. Read every step first. Look for the project's local stub, its test account, its sandbox key, and run with those. None there: stop each run before that step ([running.md](running.md)), or leave it out and say so.
 
@@ -40,7 +40,7 @@ Whose fix is it? Checking a commit they made: `original:` in the file is the com
    - **a clear gain, or one worth proving**: the rest, `--cases all`. A loss repaired runs on the same cases: that says it holds.
    - **no clear gain**: say so, and go to the next version, made from what the answers show. The rest stays untried, and you say how many.
 
-   Each stop is the person's to decide if they take part. Left to work alone, you decide by this same rule. The budget is the limit: when it stops you, say what is left.
+   Each stop is the person's to decide if they take part. Left to work alone, you decide by this same rule. The day's budget is the limit: when it stops you, say what is left.
 
 **They say wait, doubt the change, or have another idea while a version runs: stop it first, then talk.** `gbench try v3 --stop`: nothing more is sent or paid for, and it counts in nothing, crossed out in their list under its own number. The experiment and the original's replays stay. What you then agree on, committed, is the next version, from 0 replays. One already judged keeps its result.
 

@@ -1,11 +1,12 @@
 # gbench.json, the project's settings
 
-**One file, beside `langgraph.json` or above, for every setting of the project**, a section a subject, each optional, written on the person's yes. `gbench doctor`'s `settings:` line says where it is, or where it would go, which sections it has, and any name the bench doesn't know. Two things stand elsewhere: the budget (`gbench budget`, on their words), and the key's value ([setup.md](setup.md#the-key): it is never written in the repository).
+**One file, beside `langgraph.json` or above, for every setting of the project**, a section a subject, each optional, written on the person's yes. `gbench doctor`'s `settings:` line says where it is, or where it would go, which sections it has, and any name the bench doesn't know. One thing stands elsewhere: the key's value ([setup.md](setup.md#the-key): it is never written in the repository).
 
 Versions are served from the bench's own copies. Each gets the packages of the project's lockfile, the server command of `langgraph.json`, and its env file. Only when that isn't enough, `versions` says the rest. The file is found walking up from the served folder and never moves the project: the budget, recording and records stay.
 
 ```json
 {
+  "budget": { "dollars a day": 15 },
   "versions": {
     "install": "npm ci",
     "serve": "npx @langchain/langgraph-cli dev --port {port} --no-browser",
@@ -21,6 +22,7 @@ Versions are served from the bench's own copies. Each gets the packages of the p
 }
 ```
 
+- `budget`: what may be spent a day. **`gbench budget 15 --ok '<their words>'` writes it: never change it in the file yourself.** The person may, and it counts as it stands. An extension is a day's, and isn't written here.
 - `copy` is for files git doesn't hold, the usual reason a version doesn't start.
 - `replay.<graph>.requires` names what a recorded run must hold to be replayed.
 - `replay: { "at once": 2 }`: replays in flight at most, 8 when not said: the bench starts at 4 and goes up while the model's API answers every one. Lower it when the account's rate limit is shared: the bench already slows down on a 429 or 529.

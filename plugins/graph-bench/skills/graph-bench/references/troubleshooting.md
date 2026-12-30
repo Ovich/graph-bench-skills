@@ -5,7 +5,8 @@
 - **A run fails `Anthropic API key not found`.** The bench says `the graph's server has no ANTHROPIC_API_KEY`, in the run's `hint:` and under that server in `doctor`. The person puts it in the project's `.env` (or that server's environment) and restarts the server. Never the key yourself (rule 4): tell them, and do what needs no run meanwhile.
 - **`v3 not ready: … its log: <path>`.** The line says what is missing, else the log does. A file git doesn't hold goes under `copy`, a package under `install` ([settings.md](settings.md)).
 - **A run was not kept.** The bench was down, and the app ran without the hook: its variables were missing when it started.
-- **Over the budget.** The answer gives the line that raises it. It goes to the person, with what you would do with the money. Meanwhile, everything that only reads is free.
+- **Over the budget.** The answer gives the line that extends today's. It goes to the person, with what you would do with the money. Without it, the budget starts again at midnight and the same line goes on. Meanwhile, everything that only reads is free.
+- **`given before had no end`.** The project's budget dates from before budgets were a day's. Ask for a daily one once, proposing $15: the old amount was a total, never a day's.
 - **The API refused.** A rate limit or an overload is tried again by itself. A replay the service failed isn't counted, and the same line sends it again. One that failed in the version's own code counts against that version.
 - **This project's bench runs a newer gbench.** It refuses this one. Something else on this machine uses it, so tell the person before any `gbench --stop`.
 - **Port 2024 twice.** A JS server listens on `[::1]`, a Python one on `127.0.0.1`: both can hold it. Bare `gbench` says which address it attached.
