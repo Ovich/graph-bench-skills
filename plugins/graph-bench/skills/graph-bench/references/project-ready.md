@@ -64,7 +64,7 @@ Search the modules `langgraph.json` names and what they import. Links are Python
 **9. What the import needs** · blocks
 - Find: clients built at module level, secrets fetched at import, files `git check-ignore` names, two versions in `pnpm why @langchain/langgraph`.
 - Hurts: the graph fails its import on a version, which holds the commit and the env file only.
-- Fix: keys in the env file `langgraph.json` names, clients made on first use, untracked files under `copy` ([setup.md](setup.md)), one LangGraph through `overrides`. [CLI](https://docs.langchain.com/langsmith/cli)
+- Fix: keys in the env file `langgraph.json` names, clients made on first use, untracked files under `copy` ([settings.md](settings.md)), one LangGraph through `overrides`. [CLI](https://docs.langchain.com/langsmith/cli)
 
 **10. Values that aren't data in state or input** · blocks, for that step
 - Find: functions, clients, class instances or `Map`s in state, input or `configurable`.

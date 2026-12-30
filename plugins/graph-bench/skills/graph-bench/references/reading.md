@@ -17,13 +17,7 @@ Every line of an answer carries an address you can give back to `gbench show`. S
 
 `gbench show --help` narrows each of them.
 
-## From a wrong sentence to its cause
-
-1. `gbench find` gives the call that wrote it, or the one that was given it.
-2. Read what that call was given. If the mistake is already there, it comes from before: `--find` the words in the run's state, and go back to the step that wrote them.
-3. If what it was given is right, the cause is in the prompt or the model. Ask the call itself, as a lead and never as proof: [labs.md](labs.md).
-
-Say the cause to the person with the words that show it, from the call.
+**From a wrong sentence to its cause**: [error-analysis.md](error-analysis.md), steps 3 and 4.
 
 ## Two runs, one costs three times the other
 

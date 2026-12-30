@@ -1,6 +1,6 @@
 # A whole graph as the case
 
-A whole-graph case is an invocation of a served graph that the hook kept, with the store it read before it wrote: its **seed**. A replay runs every step on a private store seeded from it. Judges read what the final state changed, then the store's changes.
+A whole-graph case is an invocation of a served graph that the hook kept, with the store it read before it wrote: its **seed** (the store a replay starts on, not a random seed). A replay runs every step on a private store seeded from it. Judges read what the final state changed, then the store's changes.
 
 **It needs store capture**: the hook in the process that runs the graph, on Node 22.15+ (23.5 on 23). Python and Bun have none: step cases only. `gbench doctor` says which.
 
@@ -18,7 +18,7 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
 ```
 
 - **A namespace keyed by the run's own thread or run id** names it by placeholder, `"{configurable.thread_id}"` or `"{configurable.run_id}"`: each replay reads its own. A kept run's seed does so already. `--thread <id>` with `--seed` gives the seeded run that thread id.
-- **What a seed holds**: an undeclared touch seeds only what its call returned, a get its item or its absence, a search the items it returned. A prefix declared under `store.seed` ([setup.md](setup.md)) is walked whole at its first touch, up to 2,000 items, past which it says `seed of <prefix> cut at 2000 items`. Declare a namespace a version may search more widely than the original read: `try` and its miss say `a version's search on <namespace> may need items the original never read: declare it under store.seed`.
+- **What a seed holds**: an undeclared touch seeds only what its call returned, a get its item or its absence, a search the items it returned. A prefix declared under `store.seed` ([settings.md](settings.md)) is walked whole at its first touch, up to 2,000 items, past which it says `seed of <prefix> cut at 2000 items`. Declare a namespace a version may search more widely than the original read: `try` and its miss say `a version's search on <namespace> may need items the original never read: declare it under store.seed`.
 - **A store that can't list** seeds only the keys its calls touch, and `gbench record` says `store.seed <declaration>: this store can't list, so only touched keys are seeded`. Cases recorded before that are seeded once from their recorded reads, said once: `<n> app cases seeded from their recorded reads`.
 - **`hook error ×<n>: <first message>`** in `gbench record`, `doctor` or the page: the hook's own error: the call it concerned went through untouched, uncaptured. Read the first message, and say with your result what it left out. After an upgrade, `gbench record` and `doctor` name a process still on an older hook, `pid <n> runs the hook of <old>; restart it to load <new>'s`: restart that app or server.
 
@@ -33,7 +33,7 @@ A whole-graph case is an invocation of a served graph that the hook kept, with t
   safe to replay: all
 ```
 
-- `cases`: each a name and what it shows, filled by `gbench case` ([recording-cases.md](recording-cases.md)). Tags come from the project's own program ([setup.md](setup.md), gbench.json): the bench infers none.
+- `cases`: each a name and what it shows, filled by `gbench case` ([recording-cases.md](recording-cases.md)). Tags come from the project's own program ([settings.md](settings.md)): the bench infers none.
 - **`safe to replay: all` is a claim**: every step runs again, and only the store is private. A mail, an API write or a database outside the store goes out at every replay. The draft names what the recorded runs reached outside (`its recorded runs reached outside: <host>`): stub it first ([project-ready.md](project-ready.md), check 8).
 - `gbench start` says what is recorded and can't be replayed, and why.
 - A check of a whole graph declares `export const nodes = "*"` ([experiment-file.md](experiment-file.md)).
