@@ -3,7 +3,7 @@
 `gbench try`, once the file has questions, and `gbench finish <version> --confirm` are **two things launched in the same message, both in the background**:
 
 1. **The line itself**, bare: behind a pipe (`| tail`) the exit code is the pipe's.
-2. **The agent `graph-bench:judging-agent`**, with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.19 judge`. It waits for files of saved outputs and lists them, and changes no code; a fresh graph-bench:judge reads each, not told which version wrote what. ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
+2. **The agent `graph-bench:judging-agent`**, with your agent tool, told only: ``Judge for <the folder you run the line from>: `npx -y graph-bench@0.4.20 judge`. It waits for files of saved outputs and lists them, and changes no code; a fresh graph-bench:judge reads each, not told which version wrote what. ``. **From your main session**: one launched by a subagent can't launch its judges. The line prints the command it needs, with a `GBENCH_HOME=<home>` before it when the home is not the person's: hand it over as printed.
 
 **Never tell it what you changed, nor write which version you expect to win while judges run.** Your words can reach the judges, who are blind.
 
