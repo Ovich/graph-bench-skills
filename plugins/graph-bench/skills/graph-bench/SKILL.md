@@ -9,10 +9,10 @@ A local bench for LangGraph apps, Python or JS. You drive it with `gbench`, the 
 
 ## The command
 
-Every `gbench …`, here and in the bench's answers, runs as `npx -y graph-bench@0.4.18 …`, from the folder holding `langgraph.json` in your checkout: the folder decides the project. First:
+Every `gbench …`, here and in the bench's answers, runs as `npx -y graph-bench@0.4.19 …`, from the folder holding `langgraph.json` in your checkout: the folder decides the project. First:
 
 ```sh
-npx -y graph-bench@0.4.18
+npx -y graph-bench@0.4.19
 ```
 
 It starts or joins the bench, attaches this checkout's server (else `gbench attach <its url>`), and prints the page's address and its one status: servers, pools, experiment, budget. **When unsure, run bare `gbench`.** No `langgraph.json`, the app calls its graphs itself: [app-projects.md](references/app-projects.md).
@@ -39,7 +39,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 | write an experiment's file | [experiment-file.md](references/experiment-file.md) |
 | choose its cases, run them, name them, or know whether an earlier run will do | [recording-cases.md](references/recording-cases.md) |
 | write its questions, review them, or doubt a verdict | [rubric.md](references/rubric.md) |
-| test the experiment itself before any version | [rehearsal.md](references/rehearsal.md) |
+| rehearse the experiment and have it audited, before any version | [rehearsal.md](references/rehearsal.md) |
 | launch `try` or `finish --confirm` with judges, or judging was refused | [judging.md](references/judging.md) |
 | read a verdict, and tell the person | [results.md](references/results.md) |
 | a whole graph's result, a graph using the store, a run on a seeded store | [whole-graph.md](references/whole-graph.md), after experiments.md |
