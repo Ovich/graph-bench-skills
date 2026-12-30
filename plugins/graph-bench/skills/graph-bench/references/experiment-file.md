@@ -4,7 +4,8 @@ An experiment is one file in the project: `gbench start <graph>` drafts `experim
 
 ```yaml
 person:                          # what they said, changed only when they say so
-  see: Customers learn when their order arrives, in a reply they'd want to receive
+  # they said: customers should learn when their order arrives, in a reply they'd want to receive
+  see: Replies say when orders arrive
 
 agent:                           # yours; a line moves up when they decide it
   final: support/send_reply      # the step whose output they look at; here it only writes the state
@@ -28,6 +29,7 @@ agent:                           # yours; a line moves up when they decide it
 
 Any line may stand under either: where it stands says who decided it. `gbench start --help` has every line, and how to write a check, a reader and references. What it can't tell you:
 
+- **`see:` is the experiment's name on the page: five words at most, understood at first glance** by someone who has not followed your work. Say the result they will see, in everyday words: `Replies say when orders arrive`, `Shorter answers`. Never the change you try, a step's or a field's name, or a term of yours: not `Grounded synthesis with tiered evidence`. What they said in full stays in a comment over it, and your questions carry it. One already long or unclear: edit the line, then `gbench start <file>`.
 - **What to ask, what the judge is shown, how grades are worded**: [Questions a judge can be trusted with](#questions-a-judge-can-be-trusted-with), before you write one.
 - **Names the person understands alone**, as they read them on the page without the question beside: three words at least, `outsider-understands-section` and not `clear`. The same for the cases: `second-late-parcel`, never a date, a number or a piece of an id.
 - **One thing a question**: a judge knows nothing of your change. What it is shown is the step's output, or what a **reader**, a small program, makes of it: only a part, what the customer asked beside it, the text after later steps. A question about one part of a long output names a reader of its own, `opens-well: { which: Which opening makes you read on?, read: ./readers/opening.mjs }` (`read:` goes beside `yes or no` and `grade` too): its judges see that part alone, the others the file's `read:` or the whole output. A reader gives a text, `{ markdown: "…" }`, which the page shows formatted, or `{ json: <value> }`, shown as a tree. Only a part of a JSON output matters: a reader of one line, `export default ({ nodes: [{ output }] }) => ({ json: output.experience })`.
