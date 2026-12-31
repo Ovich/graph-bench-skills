@@ -11,7 +11,7 @@
 **You read what the person sees on their page**, in the same order: a version, then a pair you pick. The rest you ask for, one question a line.
 
 1. **`gbench show v1`**: the criteria with their score and interval, then the cases, a line each, a column a criterion, a sign a replay, and why it lost, in the judges' words. What was lost comes first. One reason alone reads like chance; three alike are the next version.
-2. **`gbench show v1 --sent`**, once a version, before you decide the next: what it changed in what the model is sent. Words `gone` that you did not mean to take out: the version is not the one you think, correct it before you read its result. `gbench try` says them too, before the judging.
+2. **`gbench show v1 --sent`**, once a version, before you decide the next: what it changed in what the model is sent. Words `no longer said to the model` that you did not mean to take out: the version is not the one you think, correct it before you read its result. `gbench try` says them too, before the judging, and `gbench show v1` after.
 3. **`gbench show v1/<case>/<replay>`** on the pairs that puzzle you: each judgement with its reasons, then what the judges read, both sides.
 
 | To find out | Ask |
