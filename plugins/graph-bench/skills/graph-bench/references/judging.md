@@ -11,7 +11,7 @@
 | the line's answer | it wakes you: [results.md](results.md) |
 | exit 3 | the line again: it joins the work under way |
 | exit 4, `not judged, no result to read yet: <why>` | the panel stopped short: below |
-| exit 4, `no judging panel asked for them` | none came within a minute. `npx -y graph-bench@0.4.21 judge --panel` says what keeps it from starting; then the same line |
+| exit 4, `no judging panel asked for them` | none came within a minute. `npx -y graph-bench@0.4.22 judge --panel` says what keeps it from starting; then the same line |
 
 - **A line holds `--wait <minutes>`**, 8 when not given, then exit 3 and the work goes on. The same line joins it.
 - **Another line stops the one at work**: nothing more of it is sent. Tell the person: no judge asked of it yet, its version stands crossed out in the list, with what it had. Its own line goes on with it.
