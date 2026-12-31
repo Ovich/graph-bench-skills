@@ -14,9 +14,9 @@ A **paired comparison**: the code before and after a change, on the same real in
 2. **Write the file**, its cases first: `gbench start <graph> '<the goal, five words at most>'` drafts it, [experiment-file.md](experiment-file.md) says how to fill it. No questions yet is fine: replays run, nothing is judged.
 3. **`gbench start <file>`** opens it, measured from today's commit. It sends nothing. The page shows the list, each case with no run yet: the person can say what is missing.
 4. **Run the cases, then name them**: [recording-cases.md](recording-cases.md). One first, timed. A run recorded earlier may do.
-5. **Rehearse**: the original on two or three cases, never the whole list first: `gbench try original --cases '<case>,<case>,<case>' --replays 2`. Steps 6 and 7 are done on those, then a fresh auditor checks the experiment, and you correct it until nothing must be fixed: [rehearsal.md](rehearsal.md), which says the two reasons to skip it. **Then only** `gbench try original --cases all`, with its judging agent, and v1.
+5. **Rehearse**: the original on two or three cases, never the whole list first: `gbench try original --cases '<case>,<case>,<case>' --replays 2`. Steps 6 and 7 are done on those, then a fresh auditor checks the experiment, and you correct it until nothing must be fixed: [rehearsal.md](rehearsal.md), which says the two reasons to skip it. **Then only** `gbench try original --cases all`, with its judging panel, and v1.
 6. **Read its answers before any change**, `gbench show original/<case>`, and write the questions from them: [rubric.md](rubric.md). Open the file again only once the line of step 5 is over: `gbench start` can end it early.
-7. **Judge the original against itself**, an **A/A test**: the same line again, now with its judging agent ([judging.md](judging.md)). Its replays are kept, only the judging is new. From the first case with two replays it gives the noise band, how far chance alone moves each question, and how often each yes or no question holds. On its first judged pairs, check the judges: the known-answer test, then the spot check ([rubric.md](rubric.md#questions-a-judge-can-be-trusted-with)).
+7. **Judge the original against itself**, an **A/A test**: the same line again, now judged ([judging.md](judging.md)). Its replays are kept, only the judging is new. From the first case with two replays it gives the noise band, how far chance alone moves each question, and how often each yes or no question holds. On its first judged pairs, check the judges: the known-answer test, then the spot check ([rubric.md](rubric.md#questions-a-judge-can-be-trusted-with)).
 
 Whose fix is it? Checking a commit they made: `original:` in the file is the commit before it, and their commit is the version.
 
@@ -33,7 +33,7 @@ Whose fix is it? Checking a commit they made: `original:` in the file is the com
 **Choose the technique from the fault**: [techniques.md](techniques.md), before each version.
 
 1. **Change one thing and commit it** in a working folder of your own, the worktree the `next:` line gives, never in the checkout the person works in. The subject says the change in plain words: it names the version on their page.
-2. **On one case**: `gbench try <folder> --cases '<case>'`, 3 replays. **With questions in the file, never launch it alone**: the line and its judging agent go in the same message, both in the background ([judging.md](judging.md)). Read what changed: `gbench show v1 --diff`. Not what you meant: fix that first.
+2. **On one case**: `gbench try <folder> --cases '<case>'`, 3 replays. In the background: the judging panel judges it by itself ([judging.md](judging.md)). Read what changed: `gbench show v1 --diff`. Not what you meant: fix that first.
 3. **The same line with `--replays 10`** sends 7 more. For a good result as for a bad one: 3 replays mislead both ways. Drop only what crashes, or misses its own target.
 4. **Then a first wave, about six more**: `gbench try v1 --cases 6`, those picked by name not counted in the six, without being asked, once the cases are recorded. Only a clearly bad first look stops you here: drop it, and say why.
 5. **Then stop and look**, with what was lost read ([results.md](results.md)):
@@ -70,7 +70,7 @@ Replays make one case surer; they never stand for more cases. **One or two cases
 
 ## The final check
 
-A **held-out test**: `gbench finish v3 --confirm --cases 8`, its judging agent beside it, runs the version and the original on cases no version ran on.
+A **held-out test**: `gbench finish v3 --confirm --cases 8` runs the version and the original on cases no version ran on.
 
 - **Every case tried already**: add a few new ones and run them, with no `try` on them. On cases already met it says so, and proves less.
 - **Settle first which version it is for**, and never tune on those cases and confirm on them.
@@ -84,7 +84,7 @@ The version stays a commit in your folder. Taking it into their branch is theirs
 
 `gbench start <file>` ends the experiment that is open. **`gbench start <file> --beside`** leaves it going and opens this one apart: its own versions, servers and judges. Only the budget and the cases' runs are shared. Give each a branch of its own, and an idea that starts from the original again a side branch: an idea that failed then needs no undoing.
 
-With several open, `--exp 2` says which one a line is about. The lines gbench prints carry it already: copy them whole, the judging agent's too. A line that doesn't say is answered with the open ones and the line for each.
+With several open, `--exp 2` says which one a line is about. The lines gbench prints carry it already: copy them whole. A line that doesn't say is answered with the open ones and the line for each.
 
 **A step further down the graph**: improve the earlier step first, judged `at the final step` too. Only if the end is still not good enough, a second experiment on the later step, its `original:` the first one's version. Its cases are new runs of the app on that version: the ones recorded before hold what the old step gave it.
 
