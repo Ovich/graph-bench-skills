@@ -8,10 +8,22 @@
 | **better in 3 of 3: refund-refused (kind)** | that case won every replay, on that question. A count: among ten cases one does by chance. Read the case; it is no reason to keep the version |
 | **earlier rubric** | judged before you changed it: `gbench try <version>` judges it on today's |
 
-1. **Start with the reasons**: `gbench show v1 --no`, why each yes or no question got a no, then `gbench show v1/<case>` on the case it lost most, what the judges chose and why. The line's `next:` names both. `gbench show v1 --diff` then has the lines that differ, a case at a time.
-2. **Read what each call was sent before you decide the next version**: `gbench show v1/<case>` opens with it (`Sent: original vs v1`), the changed lines only. A change you did not write is often an earlier call's new answer: it is marked `from call <n>`.
-3. **Read the raw answers before you call a loss chance**, a case lost in one replay of three above all: that is how a bug hides.
-4. **The questions look wrong, not the version**: the reasons praise length, or the judges contradict each other: [rubric.md](rubric.md#review-the-rubric-at-v2-or-v3).
+**You read what the person sees on their page**, in the same order: a version, then a pair you pick. The rest you ask for, one question a line.
+
+1. **`gbench show v1`**: the criteria with their score and interval, then the cases, a line each, a column a criterion, a sign a replay, and why it lost, in the judges' words. What was lost comes first. One reason alone reads like chance; three alike are the next version.
+2. **`gbench show v1 --sent`**, once a version, before you decide the next: what it changed in what the model is sent. Words `no longer said to the model` that you did not mean to take out: the version is not the one you think, correct it before you read its result. `gbench try` says them too, before the judging, and `gbench show v1` after.
+3. **`gbench show v1/<case>/<replay>`** on the pairs that puzzle you: each judgement with its reasons, then what the judges read, both sides.
+
+| To find out | Ask |
+|---|---|
+| what this pair's calls were sent, line by line; a change marked `from call <n>` is an earlier answer's | `gbench show v1/<case>/<replay> --sent` |
+| which step wrote the words | `gbench show v1/<case>/<replay> --calls all` |
+| which lines of the outputs differ | `gbench show v1 --diff` |
+| why each no to a yes or no criterion | `gbench show v1 --no` |
+| every reason it lost | `gbench show v1 --lost` |
+
+4. **Read the raw answers before you call a loss chance**, a case lost in one replay of three above all: that is how a bug hides.
+5. **The questions look wrong, not the version**: the reasons praise length, or the judges contradict each other: [rubric.md](rubric.md#review-the-rubric-at-v2-or-v3).
 
 - **An empty output can pass every guardrail**: have a check that something is there, `{ check: words 5-200 }` with bounds from real outputs.
 - **Until the question that decides has answered, there is no result**, whatever the others say. A win is the whole version's: judges' reasons may suggest which of its changes did it, only a version with that one alone shows it.
