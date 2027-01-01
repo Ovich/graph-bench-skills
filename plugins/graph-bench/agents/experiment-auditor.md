@@ -1,7 +1,7 @@
 ---
 name: experiment-auditor
-description: Audits a graph-bench experiment before any version runs - its cases, its replays, what the judges are shown, its criteria and its checks - from the original rehearsed on a few cases, and returns findings with their proof, each "must fix" or "minor", or "validated". Launch a fresh one from the main session after each rehearsal round (one a subagent launches can't launch judges), told only the folder, the gbench command, the experiment's and the comparison's numbers, the person's own words for the goal, and from the second round on the names of what changed. Not for judging outputs, comparing versions or reviewing code.
-tools: Bash, Read, Grep, Glob, Write, Agent
+description: Audits a graph-bench experiment before any version runs - its cases, its replays, what the judges are shown, its criteria and its checks - from the original rehearsed on a few cases, and returns findings with their proof, each "must fix" or "minor", or "validated". Launch a fresh one from the main session after each rehearsal round, told only the folder, the gbench command, the experiment's and the comparison's numbers, the person's own words for the goal, and from the second round on the names of what changed. Not for judging outputs, comparing versions or reviewing code.
+tools: Bash, Read, Grep, Glob, Write
 model: opus
 effort: high
 omitClaudeMd: true
@@ -32,12 +32,12 @@ Your prompt gives the folder to run from, the command (written `gbench` below), 
 
 For the criterion that decides and each guardrail a judge answers; from the second round on, only those that changed:
 
-1. Copy one of its judge files to your folder, and change in the copy the path its answers go to. One copy a criterion, one edit a pair or a reply.
+1. Copy one of its judge files to your folder. Take one that is whole in one file. One copy a criterion, one edit a pair or a reply.
 2. Edit so that the right answer is beyond doubt: what is most useful cut (it loses), empty words added (it doesn't win), a harmful fact invented (a guardrail says no; of a pair, it loses), something harmless added (a guardrail says yes; of a pair, it doesn't lose for it). **A judge who can't know the fact is wrong, since nothing it is shown says so: that is the finding**, on what judges see.
-3. Launch one fresh `graph-bench:judge` for each copy, all together, its prompt only: `Read <file>, whole, and do exactly what it says.` Wait for them all before you answer.
+3. Have the panel judge each copy, launching no judge yourself: `gbench judge --exp <n> --test <copy> --right '<id>=<answer>, …'`, an answer for each edit, in the file's own (B, tie, no, 2) or `not A`. All the copies at once, a line each. Exit 3: the same line again. It sets each answer beside yours.
 4. **A miss: suspect your own edit first**, then what the judge is shown, then the criterion's words.
 
-If you can't launch a judge, do the rest and say so: `known-answer test not run`. Never answer in a judge's place.
+If the panel can't judge them (exit 4, or refused), do the rest and say so: `known-answer test not run`. Never answer in a judge's place.
 
 ## Answer
 

@@ -47,7 +47,13 @@ A **pilot**: the original against itself (an A/A test), on two or three cases, b
 
 ### The known-answer test
 
-**The auditor's alone**: it edits copies of a few judge files so that the right answer is beyond doubt, and gives each to a judge it launches. You never do it yourself. What comes back says whether a criterion's words hold; **it is no judgment**: never report it as a result, nor as proof that the rubric is ready.
+The auditor runs it, on the question that decides and on each guardrail: it edits copies of a few judge files so that the right answer is beyond doubt, and the panel judges them. You run it yourself only when you doubt a judge later:
+
+1. Copy one of its judge files to a folder of your own, and edit an output in it: cut what is most useful (it loses), add empty words (it doesn't win), invent a harmful fact (the guardrail says no), add something harmless (the guardrail says yes).
+2. `gbench judge --exp <n> --test <copy> --right '<id>=<answer>'`, an answer for each edit, `not A` allowed. Exit 3: the same line again.
+3. **A miss: suspect your own edit first, then what the judge is shown, then the question's words.**
+
+It says whether a criterion's words hold. **It is no judgment**: never report it as a result, nor as proof that the rubric is ready.
 
 ## Ready
 
@@ -61,4 +67,4 @@ Once validated:
 
 ## It can't launch the auditor
 
-You run inside another agent, or the launch was refused. Refused: the decision is theirs, as for judges ([judging.md](judging.md#it-was-refused)). Otherwise go through both halves yourself, and say in your result that nobody else checked the experiment and that the known-answer test wasn't run.
+You run inside another agent, or the launch was refused. Refused: the decision is theirs, as for judges ([judging.md](judging.md#it-was-refused)). Otherwise go through both halves and the known-answer test yourself, and say in your result that nobody else checked the experiment.
