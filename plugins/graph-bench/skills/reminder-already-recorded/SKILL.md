@@ -1,5 +1,5 @@
 ---
-name: preparing-for-graph-bench
+name: reminder-already-recorded
 description: "Use whenever you think of preparing something for graph-bench (gbench): recording an app, collecting runs, inputs or model calls, or writing a script for it. A reminder of what the bench already does."
 ---
 
