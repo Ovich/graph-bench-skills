@@ -14,6 +14,6 @@ Unnamed graphs show under `app`. `{ metadata: { graph_id: "<name>" } }` in the i
 
 **From what a user saw to the call behind it**: `gbench find "<their words>"`, or by the time, `gbench record <n> --from 14:10 --to 14:30`. Then as for any run ([reading.md](reading.md)).
 
-These runs have calls only: no state, no drawing, no step case. Once the graphs are also served by an Agent Server ([setup.md](setup.md)), the app's invocations of them, captured on Node with the store, are whole-graph cases ([whole-graph.md](whole-graph.md)). Else **no experiment**.
+A Node app's run keeps its steps (`gbench show <run> --state`), a Python app's its calls only. Neither has a drawing or fills a step's case. Once the graphs are also served by an Agent Server ([setup.md](setup.md)), the app's invocations of them, captured on Node with the store, are whole-graph cases ([whole-graph.md](whole-graph.md)). Else **no experiment**.
 
 Request files alone, with no app to run, need none of this: `gbench lab --from-request <folder> --tag <t>` ([labs.md](labs.md)).
