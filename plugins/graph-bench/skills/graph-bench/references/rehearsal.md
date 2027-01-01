@@ -12,7 +12,7 @@ A **pilot**: the original against itself (an A/A test), on two or three cases, b
 
 1. **Replay**: two or three cases, the most unlike each other: `gbench try original --cases '<case>,<case>,<case>' --replays 2`. No criteria yet: the line alone, read what it gives, write them from it ([rubric.md](rubric.md)).
 2. **Judge**: the same line, judged now ([judging.md](judging.md)). Go through the two halves below yourself, and correct what you see.
-3. **Audit**: launch a fresh `graph-bench:experiment-auditor` from your main session, told only: ``Audit the rehearsal in <the folder you run from>: `npx -y graph-bench@0.4.28`, experiment <n>, compare:<c>. The person asked: "<their words>".`` From the second round on, add `Changed since: <the names of the criteria, readers, checks or cases>.` **Never your reasons, your doubts, nor what the last one found**: it would look where you look.
+3. **Audit**: launch a fresh `graph-bench:experiment-auditor` from your main session, told only: ``Audit the rehearsal in <the folder you run from>: `npx -y graph-bench@0.4.29`, experiment <n>, compare:<c>. The person asked: "<their words>".`` From the second round on, add `Changed since: <the names of the criteria, readers, checks or cases>.` **Never your reasons, your doubts, nor what the last one found**: it would look where you look.
 4. **Correct**: open each finding's proof first. One that doesn't hold is dropped, and you say why in your result. Correct every other `must fix`, and the `minor` ones that cost nothing.
 5. **Round again**, from the line the table gives, with a new auditor. **It ends when one says `validated`**, or when every `must fix` left was dropped on its proof.
 
