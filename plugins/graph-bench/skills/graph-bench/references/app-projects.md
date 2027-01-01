@@ -1,8 +1,8 @@
 # An app that calls its graphs itself
 
-No `langgraph.json`, and an API, a worker or a script invokes the compiled graphs in its own process. There is no server to attach. A hook loaded in the app gives the bench its model calls: the app runs, the bench reads.
+An API, a worker or a script invokes the compiled graphs in its own process. The same graphs may also be served from a `langgraph.json`: an attached server gives the bench its own runs only, never the app's. A hook loaded in the app gives the bench its model calls: the app runs, the bench reads.
 
-**Node**, when you start the app: `gbench record -- <your app's start command>`, from the app's folder, the form the bench prints. It runs the app with the hook ([setup.md](setup.md)), and ends its whole process tree with the record. Its output, exit code and Ctrl+C pass through. Refused with `NODE_ENV=production`.
+**Node**, when you start the app: `gbench record -- <your app's start command>`, from the app's folder, the form the bench prints. It runs the app with the hook ([setup.md](setup.md)), and ends its whole process tree with the record. Its output, exit code and Ctrl+C pass through. Refused with `NODE_ENV=production`. **No yes to ask**: it writes nothing in the project. Each call is kept whole, tool definitions and effort included, as exact capture keeps a server's.
 
 **Python, or a Node app started elsewhere**:
 

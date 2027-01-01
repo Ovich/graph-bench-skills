@@ -15,7 +15,7 @@ Every `gbench …`, here and in the bench's answers, runs as `npx -y graph-bench
 npx -y graph-bench@0.4.24
 ```
 
-It starts or joins the bench, attaches this checkout's server (else `gbench attach <its url>`), and prints the page's address and its one status: servers, pools, experiment, budget. **When unsure, run bare `gbench`.** No `langgraph.json`, the app calls its graphs itself: [app-projects.md](references/app-projects.md).
+It starts or joins the bench, attaches this checkout's server (else `gbench attach <its url>`), and prints the page's address and its one status: servers, pools, experiment, budget. **When unsure, run bare `gbench`.** Never write a script of your own to record, save or count what the bench can: look here first. An app that calls its graphs itself, with a `langgraph.json` beside it or not: [app-projects.md](references/app-projects.md).
 
 - **The page**: open it for the person once (the OS's open command), at your first `gbench` in the project in this conversation, from its `page` line, and give it as a link. Not when they are away, nor when another agent launched you: then the link goes in your answer. Over SSH or in a container: [setup.md](references/setup.md).
 - **The bench says what comes next**: `next:` is a line to run, `hint:` what to do where no line does it. `gbench <verb> --help` has every form, `gbench show --help` every address.
@@ -46,6 +46,7 @@ It starts or joins the bench, attaches this checkout's server (else `gbench atta
 | read a run: its calls, state, cost, cache | [reading.md](references/reading.md) |
 | run a graph or one step, continue a thread, answer an interrupt | [running.md](references/running.md) |
 | try a quick what-if on one call's prompt, or ask a call why | [labs.md](references/labs.md) |
+| use the real app and have its runs recorded: a walk, a demo, a bug seen on screen | [app-projects.md](references/app-projects.md) |
 | nothing served yet, the page, record, capture exact calls, the disk it takes, the key | [setup.md](references/setup.md) |
 | `gbench.json`: a version that won't start, limits, prices, seeds, tags | [settings.md](references/settings.md) |
 | whether a project's code is ready, or why the bench refused a graph's shape | [project-ready.md](references/project-ready.md) |
