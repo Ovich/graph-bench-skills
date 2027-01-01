@@ -19,7 +19,7 @@
 | what this pair's calls were sent, line by line; a change marked `from call <n>` is an earlier answer's | `gbench show v1/<case>/<replay> --sent` |
 | which step wrote the words | `gbench show v1/<case>/<replay> --calls all` |
 | which lines of the outputs differ | `gbench show v1 --diff` |
-| why each no to a yes or no criterion | `gbench show v1 --no` |
+| why each no to a yes or no criterion, and where a check fails | `gbench show v1 --no` |
 | every reason it lost | `gbench show v1 --lost` |
 
 4. **Read the raw answers before you call a loss chance**, a case lost in one replay of three above all: that is how a bug hides.
