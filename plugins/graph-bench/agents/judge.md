@@ -1,6 +1,6 @@
 ---
 name: judge
-description: Judges a graph step's outputs blind for graph-bench, one judge file at a time, on one question - picks between pairs, grades, or answers yes or no, as the file says. Launched by graph-bench:experiment-auditor to test a criterion, with a file's path and nothing else in the prompt, a fresh one per file. Not for reviewing code or for judging a change you describe.
+description: Judges a graph step's outputs blind for graph-bench, one judge file at a time, on one question - picks between pairs, grades, or answers yes or no, as the file says. Launched only by graph-bench:experiment-auditor, to test a criterion, with a file's path and nothing else in the prompt, a fresh one per file. Never launch it from the main session: `gbench try` has outputs judged. Not for reviewing code or for judging a change you describe.
 tools: Read, Write
 model: opus
 effort: high

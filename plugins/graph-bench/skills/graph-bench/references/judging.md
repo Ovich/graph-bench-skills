@@ -6,7 +6,9 @@
 
 **The panel only judges.** It reports nothing to you, and knows nothing of the change. Reading the result, finding why, and deciding what comes next is your work: [results.md](results.md).
 
-**You never judge.** Never send the panel a message, never have outputs judged by agents you launch, never run `gbench judge`: it is refused to you. Your words would reach the judges, who are blind. An unclear criterion is corrected in the experiment's file, never explained to them.
+**You never judge, and never launch a judge**, for a real result or to try a criterion out. `graph-bench:judge` is the auditor's alone, for its [known-answer test](rehearsal.md#the-known-answer-test). Never send the panel a message, never run `gbench judge`: it is refused to you. Your words would reach the judges, who are blind. An unclear criterion is corrected in the experiment's file, never explained to them.
+
+**To try a criterion, give it to the panel**: write it in the experiment's file, then `gbench try original` with two or three cases, or `gbench try <version>` once there is one. The replays are kept, and only what changed is judged.
 
 | You see | Do |
 |---|---|
