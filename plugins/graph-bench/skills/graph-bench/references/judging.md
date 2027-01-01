@@ -6,14 +6,16 @@
 
 **The panel only judges.** It reports nothing to you, and knows nothing of the change. Reading the result, finding why, and deciding what comes next is your work: [results.md](results.md).
 
-**You never judge.** Never send the panel a message, never have outputs judged by agents you launch, never run `gbench judge`: it is refused to you. Your words would reach the judges, who are blind. An unclear criterion is corrected in the experiment's file, never explained to them.
+**You never judge, and never launch a judge**, for a real result or to try a criterion out. Whatever an agent you launched says of an output is no judgment: gbench counts only what the panel was handed, and puts any other answer aside. Never send the panel a message, never run `gbench judge`: it is refused to you. Your words would reach the judges, who are blind. An unclear criterion is corrected in the experiment's file, never explained to them.
+
+**To try a criterion, give it to the panel**: write it in the experiment's file, then `gbench try original` with two or three cases, or `gbench try <version>` once there is one. The replays are kept, and only what changed is judged.
 
 | You see | Do |
 |---|---|
 | the line's answer | it wakes you: [results.md](results.md) |
 | exit 3 | the line again: it joins the work under way |
 | exit 4, `not judged, no result to read yet: <why>` | the panel stopped short: below |
-| exit 4, `no judging panel asked for them` | none came within a minute. `npx -y graph-bench@0.4.26 judge --panel` says what keeps it from starting; then the same line |
+| exit 4, `no judging panel asked for them` | none came within a minute. `npx -y graph-bench@0.4.27 judge --panel` says what keeps it from starting; then the same line |
 
 - **A line holds `--wait <minutes>`**, 8 when not given, then exit 3 and the work goes on. The same line joins it.
 - **Another line stops the one at work**: nothing more of it is sent. Tell the person: no judge asked of it yet, its version stands crossed out in the list, with what it had. Its own line goes on with it.

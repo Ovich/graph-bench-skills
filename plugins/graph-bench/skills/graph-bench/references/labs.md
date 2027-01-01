@@ -34,4 +34,4 @@ Read several samples of both: the same prompt sent twice gives two answers, so o
 
 - A lab from an `exact` call starts from the bytes sent. Any other is `approximate`: its tools, `tool_choice` and thinking are unknown. Fill them from the code, or say so.
 - A request captured elsewhere: `gbench lab --from-request <file> --as <name>`.
-- One change on many calls: give their labs a `--tag <t>`, then `gbench resend --tag <t>`. Each such line is a new round, paid again.
+- One change on many calls: edit each lab's files and send each with `gbench resend <name>`. Opened with the same `--tag <t>`, `gbench show tag:<t>` reads them all, and `gbench resend --tag <t>` sends again what each sent last, never an edit: a new round, paid again.

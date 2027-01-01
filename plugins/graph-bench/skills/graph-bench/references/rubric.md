@@ -16,6 +16,7 @@ The **rubric** is the file's questions together. Each question is one criterion,
 - **Five questions for judges at most**, each a cost at every replay. As many checks as you like.
 - **Offer the person a grade when you propose the rubric**, for the output they care about most, beside the comparison that decides: which-is-better never says how good it is, only how often a version wins, and small gains don't always move a grade. They read the five grades before they count.
 - **One thing a question**: a judge knows nothing of your change.
+- **Trying a question out is the panel's work too** ([judging.md](judging.md)): launch no judge of your own, not even on a draft.
 
 ## Questions a judge can be trusted with
 
@@ -28,7 +29,7 @@ The **rubric** is the file's questions together. Each question is one criterion,
 5. **A grade is one impression, clearly told**, how far that person is won over, small faults allowed at 4. Never a list of faults: one slip then costs a whole grade, and different outputs get the same one.
    - no: `3: the day is missing, or the apology is too long, or the next step is unclear`
    - yes: `3: my answer is in there, but I have to look for it`
-6. **Try to cheat it.** Take one good output: cut something useful from it, then pad it with empty words. Would either do as well or better under your question? Then word it again. "Nothing superfluous" is won by cutting. Once a judge file is written, let a judge tell: the [known-answer test](rehearsal.md#the-known-answer-test), rehearsing or not. Tell the person how it went.
+6. **Try to cheat it.** Take one good output: cut something useful from it, then pad it with empty words. Would either do as well or better under your question? Then word it again. "Nothing superfluous" is won by cutting.
 7. **Read one judge file whole**, of the first the bench writes: `gbench try` gives its path. Anything missing, extra, or not as the person would see it?
 8. **Spot-check the judges on the first judged pairs, before you believe a verdict**, at best on the original against itself, before any version.
    - Choose between five pairs yourself, both outputs whole, a short one against a full one among them. Only then look at what the judges chose.
