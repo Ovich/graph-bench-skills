@@ -9,10 +9,10 @@ A local bench for LangGraph apps, Python or JS. You drive it with `gbench`, the 
 
 ## The command
 
-Every `gbench …`, here and in the bench's answers, runs as `npx -y graph-bench@0.4.28 …`, from the folder holding `langgraph.json` in your checkout: the folder decides the project. First:
+Every `gbench …`, here and in the bench's answers, runs as `npx -y graph-bench@0.4.29 …`, from the folder holding `langgraph.json` in your checkout: the folder decides the project. First:
 
 ```sh
-npx -y graph-bench@0.4.28
+npx -y graph-bench@0.4.29
 ```
 
 It starts or joins the bench, attaches this checkout's server (else `gbench attach <its url>`), and prints the page's address and its one status: servers, pools, experiment, budget. **When unsure, run bare `gbench`.** An app that calls its graphs itself, with a `langgraph.json` beside it or not: [app-projects.md](references/app-projects.md).

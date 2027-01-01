@@ -32,7 +32,7 @@ Whose fix is it? Checking a commit they made: `original:` in the file is the com
 
 **Choose the technique from the fault**: [techniques.md](techniques.md), before each version.
 
-1. **Change one thing and commit it** in a working folder of your own, the worktree the `next:` line gives, never in the checkout the person works in. The subject says the change in plain words: it names the version on their page.
+1. **Change one thing and commit it** in a working folder of your own, the worktree the `next:` line gives, never in the checkout the person works in. One folder does for every version, each a commit in it: make no other, each holds the whole project with its packages. The subject says the change in plain words: it names the version on their page.
 2. **On one case**: `gbench try <folder> --cases '<case>'`, 3 replays. In the background: the judging panel judges it by itself ([judging.md](judging.md)). Read what changed: `gbench show v1 --diff`. Not what you meant: fix that first.
 3. **The same line with `--replays 10`** sends 7 more. For a good result as for a bad one: 3 replays mislead both ways. Drop only what crashes, or misses its own target.
 4. **Then a first wave, about six more**: `gbench try v1 --cases 6`, those picked by name not counted in the six, without being asked, once the cases are recorded. Only a clearly bad first look stops you here: drop it, and say why.
